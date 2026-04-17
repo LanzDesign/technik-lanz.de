@@ -8,7 +8,7 @@ const FAQ = () => {
     {
       question: "Was kostet eine professionelle Website?",
       answer:
-        "Die Kosten variieren je nach Umfang und Anforderungen. Eine einfache Website startet ab 1.500€, während umfangreichere Projekte mit CMS und individuellen Features ab 3.500€ beginnen. Ich erstelle dir gerne ein individuelles Angebot nach einem kostenlosen Erstgespräch.",
+        "Die Kosten variieren je nach Umfang, Anforderungen und Komplexität des Projekts. Nach einem kostenlosen Erstgespräch erstelle ich dir ein transparentes, individuelles Angebot – ganz ohne versteckte Kosten.",
     },
     {
       question: "Wie lange dauert die Entwicklung einer Website?",
@@ -18,12 +18,12 @@ const FAQ = () => {
     {
       question: "Welche Technologien verwendest du?",
       answer:
-        "Ich spezialisiere mich auf moderne Technologien wie React, Next.js für das Frontend und Django, Node.js für das Backend. Für CMS-Lösungen setze ich auf Sanity CMS oder WordPress. Alle Projekte sind responsive und SEO-optimiert.",
+        "Ich spezialisiere mich auf moderne Technologien wie React, Next.js für das Frontend und Django, Node.js für das Backend. Für CMS-Lösungen setze ich auf Sanity CMS oder WordPress. Bei individuellen Software-Projekten wähle ich die Technologie, die am besten zu deinen Anforderungen passt. Alle Projekte sind responsive und SEO-optimiert.",
     },
     {
       question: "Bietest du auch Wartung und Support an?",
       answer:
-        "Ja, ich biete umfassende Wartungs- und Support-Pakete ab 150€/Monat an. Diese umfassen regelmäßige Updates, Backups, Security-Patches, Performance-Optimierung und technischen Support bei Problemen.",
+        "Ja, ich biete individuelle Wartungs- und Support-Pakete an. Diese umfassen regelmäßige Updates, Backups, Security-Patches, Performance-Optimierung und technischen Support. Der Umfang richtet sich nach deinen Bedürfnissen.",
     },
     {
       question: "Wo bist du tätig?",
@@ -44,6 +44,11 @@ const FAQ = () => {
       question: "Bietest du auch E-Commerce Lösungen an?",
       answer:
         "Ja! Ich entwickle moderne E-Commerce-Websites mit Stripe-Integration, Produktverwaltung, Warenkorb-System und sicherer Zahlungsabwicklung. Ideal für Online-Shops und digitale Produkte.",
+    },
+    {
+      question: "Entwickelst du auch individuelle Software?",
+      answer:
+        "Ja! Neben klassischen Websites entwickle ich auch maßgeschneiderte Software-Lösungen: interne Tools, Verwaltungssysteme, Automatisierungen, Datenverarbeitungs-Anwendungen und komplexe Businesslösungen. Jede Software wird exakt auf deine Anforderungen zugeschnitten.",
     },
     {
       question: "Wie sieht der Projektablauf aus?",

@@ -11,12 +11,11 @@ const Services = () => {
         "Moderne, responsive Websites mit React, Next.js und den neuesten Technologien. Von der Landingpage bis zur komplexen Webanwendung.",
       features: [
         "Responsive Design für alle Geräte",
-        "SEO-optimiert",
+        "SEO-optimiert & barrierefrei",
         "Schnelle Ladezeiten",
         "Moderne Technologien (React, Next.js)",
         "Content Management System",
       ],
-      price: "ab 1.500€",
       link: "#kontakt",
     },
     {
@@ -29,14 +28,28 @@ const Services = () => {
         "Django/Node.js Backend",
         "PostgreSQL/MongoDB Datenbank",
         "REST API Entwicklung",
-        "User Authentication",
-        "Admin Dashboard",
+        "User Authentication & Rollen",
+        "Skalierbare Architektur",
       ],
-      price: "ab 3.500€",
       link: "#kontakt",
     },
     {
       id: 3,
+      icon: "💡",
+      name: "Individuelle Software-Lösungen",
+      description:
+        "Maßgeschneiderte Software für dein Unternehmen. Von internen Tools über Automatisierungen bis hin zu komplexen Businessanwendungen – alles nach deinen genauen Anforderungen entwickelt.",
+      features: [
+        "Anforderungsanalyse & Beratung",
+        "Maßgeschneiderte Entwicklung",
+        "Systemintegration & APIs",
+        "Automatisierungen & Workflows",
+        "Langfristiger Support",
+      ],
+      link: "#kontakt",
+    },
+    {
+      id: 4,
       icon: "🎨",
       name: "UI/UX Design",
       description:
@@ -48,15 +61,14 @@ const Services = () => {
         "Design System",
         "Responsive Layouts",
       ],
-      price: "ab 800€",
       link: "#kontakt",
     },
     {
-      id: 4,
+      id: 5,
       icon: "🔧",
       name: "Wartung & Support",
       description:
-        "Zuverlässige Betreuung deiner Website. Updates, Backups, Security-Patches und technischer Support.",
+        "Zuverlässige Betreuung deiner Website oder Anwendung. Updates, Backups, Security-Patches und technischer Support – damit du dich auf dein Business konzentrieren kannst.",
       features: [
         "Regelmäßige Updates",
         "Backup & Security",
@@ -64,15 +76,14 @@ const Services = () => {
         "Bug-Fixes",
         "Technischer Support",
       ],
-      price: "ab 150€/Monat",
       link: "#kontakt",
     },
     {
-      id: 5,
+      id: 6,
       icon: "📱",
       name: "CMS Integration",
       description:
-        "Headless CMS wie Sanity oder WordPress für einfache Content-Verwaltung. Du behältst die volle Kontrolle über deine Inhalte.",
+        "Headless CMS wie Sanity oder WordPress für einfache Content-Verwaltung. Du behältst die volle Kontrolle über deine Inhalte – ohne technische Kenntnisse.",
       features: [
         "Sanity CMS / WordPress",
         "Intuitive Bedienung",
@@ -80,15 +91,14 @@ const Services = () => {
         "Media Management",
         "Versionierung",
       ],
-      price: "ab 1.200€",
       link: "#kontakt",
     },
     {
-      id: 6,
+      id: 7,
       icon: "🚀",
       name: "Performance-Optimierung",
       description:
-        "Schnellere Ladezeiten, besseres Google-Ranking. Analyse und Optimierung deiner bestehenden Website.",
+        "Schnellere Ladezeiten, besseres Google-Ranking. Analyse und Optimierung deiner bestehenden Website oder Anwendung.",
       features: [
         "Speed-Optimierung",
         "SEO-Verbesserung",
@@ -96,7 +106,6 @@ const Services = () => {
         "Code-Optimierung",
         "Caching-Strategien",
       ],
-      price: "ab 600€",
       link: "#kontakt",
     },
   ];
@@ -135,7 +144,8 @@ const Services = () => {
           <h2 className="services-title">Meine Leistungen</h2>
           <p className="services-subtitle">
             Von der ersten Idee bis zum fertigen Produkt – ich biete dir
-            umfassende Webentwicklungs-Dienstleistungen aus einer Hand.
+            umfassende Webentwicklungs- und Software-Dienstleistungen aus einer
+            Hand.
           </p>
         </div>
 
@@ -152,10 +162,8 @@ const Services = () => {
                 ))}
               </ul>
 
-              <div className="service-price">{service.price}</div>
-
               <a href={service.link} className="service-link">
-                <span>Mehr erfahren</span>
+                <span>Jetzt anfragen</span>
                 <span>→</span>
               </a>
             </div>
