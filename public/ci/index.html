@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>technik-lanz_ — Corporate Identity v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0D0F12;
+    --ink-2: #15181D;
+    --wire: #1F2329;
+    --wire-2: #2A2F37;
+    --paper: #F4F1EA;
+    --paper-2: #EBE7DE;
+    --mute: #6B7280;
+    --mute-2: #9BA3AE;
+    --signal: #FFB020;
+    --signal-hi: #FFC961;
+    --ok: #22E584;
+    --err: #FF5E6C;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "cv11";
+    line-height: 1.5;
+  }
+
+  ::selection { background: var(--signal); color: var(--ink); }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ========== META BAR ========== */
+  .meta-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--ink);
+    color: var(--mute-2);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--wire);
+  }
+  .meta-bar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .meta-bar .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--signal);
+    border-radius: 50%;
+    margin-right: 8px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 1px 1px, var(--wire-2) 1px, transparent 0);
+    background-size: 28px 28px;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .hero .container { position: relative; z-index: 1; width: 100%; }
+
+  .hero-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--mute-2);
+    letter-spacing: 0.1em;
+    margin-bottom: 48px;
+    display: flex;
+    gap: 24px;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 8px; }
+  .hero-meta .arrow { color: var(--signal); }
+
+  .wordmark-hero {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(48px, 11vw, 160px);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    color: var(--paper);
+    display: inline-flex;
+    align-items: baseline;
+  }
+  .wordmark-hero .hyphen { color: var(--signal); }
+  .wordmark-hero .cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 0.95em;
+    background: var(--signal);
+    margin-left: 0.08em;
+    animation: blink 1.1s steps(2, end) infinite;
+    transform: translateY(0.08em);
+  }
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  .claim {
+    font-family: var(--mono);
+    font-size: clamp(18px, 2vw, 24px);
+    color: var(--mute-2);
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--wire);
+    max-width: 600px;
+  }
+  .claim .comment { color: var(--signal); }
+
+  .hero-footer {
+    position: absolute;
+    bottom: 32px;
+    left: 0;
+    right: 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--mute);
+    display: flex;
+    justify-content: space-between;
+  }
+  .hero-footer .container {
+    display: flex;
+    justify-content: space-between;
+  }
+  .scroll-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .scroll-hint::after {
+    content: '↓';
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  /* ========== SECTION HEADER ========== */
+  section { padding: 96px 0; }
+  section.dark { background: var(--ink); color: var(--paper); }
+  section.dark .section-num,
+  section.dark .section-meta { color: var(--mute-2); }
+  section.dark .section-title { color: var(--paper); }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 48px;
+    margin-bottom: 64px;
+    align-items: baseline;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--mute);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(32px, 4vw, 56px);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .section-title .dim { color: var(--mute); }
+  .section-meta {
+    grid-column: 2;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--mute);
+    margin-top: 16px;
+    max-width: 620px;
+    line-height: 1.6;
+  }
+
+  /* ========== CONCEPT GRID ========== */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+  .concept-text {
+    font-family: var(--sans);
+    font-size: 18px;
+    line-height: 1.65;
+    color: #2A2F37;
+  }
+  .concept-text p + p { margin-top: 20px; }
+  .concept-text strong { color: var(--ink); font-weight: 600; }
+
+  .kv-block {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 32px;
+    position: relative;
+  }
+  .kv-block::before {
+    content: '$ cat brand.json';
+    display: block;
+    color: var(--mute);
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--wire);
+  }
+  .kv-row {
+    display: flex;
+    padding: 6px 0;
+  }
+  .kv-key { color: var(--signal); width: 140px; flex-shrink: 0; }
+  .kv-val { color: var(--paper); }
+  .kv-comment { color: var(--mute); margin-left: 8px; }
+
+  /* ========== LOGO SYSTEM ========== */
+  .logo-specimens {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .specimen {
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .specimen.light { background: var(--paper-2); color: var(--ink); }
+  .specimen.dark { background: var(--ink); color: var(--paper); }
+  .specimen.signal { background: var(--signal); color: var(--ink); }
+  .specimen.wire {
+    background: var(--paper-2);
+    color: var(--ink);
+    border: 1px solid var(--wire-2);
+  }
+  .specimen-label {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    opacity: 0.6;
+  }
+  .specimen-size {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    font-family: var(--mono);
+    font-size: 10px;
+    opacity: 0.5;
+  }
+  .wordmark {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(28px, 5vw, 48px);
+    letter-spacing: -0.04em;
+    display: inline-flex;
+    align-items: baseline;
+  }
+  .wordmark .hyphen-accent { color: var(--signal); }
+  .specimen.signal .wordmark .hyphen-accent { color: var(--ink); }
+  .wordmark .underscore-accent {
+    display: inline-block;
+    width: 0.55em;
+    height: 0.12em;
+    background: currentColor;
+    margin-left: 0.06em;
+    transform: translateY(-0.08em);
+  }
+  .specimen.signal .wordmark .underscore-accent { background: var(--ink); }
+  .specimen.dark .wordmark .hyphen-accent { color: var(--signal); }
+  .specimen.dark .wordmark .underscore-accent { background: var(--signal); }
+
+  /* Construction grid */
+  .construction {
+    margin-top: 48px;
+    padding: 48px;
+    background: var(--paper-2);
+    position: relative;
+    overflow: hidden;
+  }
+  .construction::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(13,15,18,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(13,15,18,0.04) 1px, transparent 1px);
+    background-size: 16px 16px;
+    pointer-events: none;
+  }
+  .construction-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .construction .wordmark { font-size: clamp(32px, 5vw, 56px); }
+  .construction-caption {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--mute);
+    text-align: center;
+  }
+
+  /* Do / Don't */
+  .rules {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .rule {
+    padding: 24px;
+    border: 1px solid var(--wire-2);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .rule-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rule-tag.do { color: var(--ok); }
+  .rule-tag.dont { color: var(--err); }
+  .rule-tag::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .rule-sample {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper-2);
+  }
+  .rule-sample .wordmark { font-size: 28px; }
+  .rule-sample.bad .wordmark {
+    font-family: var(--sans);
+    letter-spacing: 0.05em;
+    font-weight: 400;
+  }
+  .rule-text {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--mute);
+    line-height: 1.6;
+  }
+
+  /* ========== COLORS ========== */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--wire-2);
+    border: 1px solid var(--wire-2);
+  }
+  .swatch {
+    aspect-ratio: 3 / 4;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+  }
+  .swatch-name {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .swatch-hex {
+    font-family: var(--mono);
+    font-size: 11px;
+    opacity: 0.7;
+  }
+  .swatch-role {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+    text-transform: uppercase;
+  }
+  .swatch.ink { background: var(--ink); color: var(--paper); }
+  .swatch.paper { background: var(--paper); color: var(--ink); }
+  .swatch.signal { background: var(--signal); color: var(--ink); }
+  .swatch.mute { background: var(--mute); color: var(--paper); }
+  .swatch.wire { background: var(--wire); color: var(--paper); }
+
+  .color-rules {
+    margin-top: 48px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--mute);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .color-rule-item {
+    padding: 16px 20px;
+    border-left: 2px solid var(--signal);
+    background: var(--paper-2);
+  }
+  .color-rule-item strong {
+    color: var(--ink);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ========== TYPOGRAPHY ========== */
+  .type-specimen {
+    padding: 48px 0;
+    border-top: 1px solid var(--wire-2);
+  }
+  .type-specimen:first-child { border-top: none; padding-top: 0; }
+  .type-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 32px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--mute);
+    letter-spacing: 0.05em;
+  }
+  .type-name { color: var(--ink); font-weight: 700; font-size: 14px; }
+  .type-display-mono {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(40px, 7vw, 96px);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .type-display-sans {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: clamp(36px, 6vw, 80px);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .type-pangram {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--mute);
+    margin-top: 16px;
+  }
+  .type-scale {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 24px;
+    margin-top: 32px;
+    font-family: var(--mono);
+    font-size: 12px;
+    border-top: 1px solid var(--wire-2);
+    padding-top: 24px;
+  }
+  .type-scale-row {
+    display: contents;
+  }
+  .type-scale-row > * {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--wire-2);
+  }
+  .type-scale-label { color: var(--mute); }
+
+  /* ========== TONE OF VOICE ========== */
+  .tone-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .tone-column {
+    padding: 32px;
+    border: 1px solid var(--wire-2);
+  }
+  .tone-column.positive { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .tone-column.positive .tone-header { color: var(--ok); }
+  .tone-column.negative .tone-header { color: var(--err); }
+  .tone-header {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tone-header::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .tone-example {
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 16px 0;
+    border-top: 1px solid var(--wire);
+  }
+  .tone-column.negative .tone-example { border-top-color: var(--wire-2); }
+  .tone-example:first-of-type { border-top: none; padding-top: 0; }
+
+  /* ========== CLAIMS ========== */
+  .claims-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--wire-2);
+  }
+  .claim-item {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--wire-2);
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 32px;
+    align-items: center;
+    transition: background 0.2s;
+  }
+  .claim-item:hover { background: var(--paper-2); padding-left: 16px; padding-right: 16px; }
+  .claim-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--mute);
+  }
+  .claim-text {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: clamp(18px, 2.4vw, 28px);
+    letter-spacing: -0.02em;
+  }
+  .claim-text .comment-syntax { color: var(--signal); }
+  .claim-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--mute);
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border: 1px solid var(--wire-2);
+  }
+
+  /* ========== APPLICATIONS ========== */
+  .apps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .app-card {
+    background: var(--paper-2);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+  }
+  .app-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--mute);
+    letter-spacing: 0.1em;
+  }
+
+  /* Business card */
+  .biz-card {
+    aspect-ratio: 85 / 55;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .biz-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, var(--wire-2) 1px, transparent 0);
+    background-size: 20px 20px;
+    opacity: 0.4;
+  }
+  .biz-card > * { position: relative; }
+  .biz-card .wordmark { font-size: 28px; }
+  .biz-card .wordmark .hyphen-accent { color: var(--signal); }
+  .biz-card .wordmark .underscore-accent { background: var(--signal); }
+  .biz-card .biz-contact {
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--mute-2);
+  }
+  .biz-card .biz-contact strong { color: var(--paper); display: block; margin-bottom: 8px; font-weight: 500; }
+  .biz-card .biz-contact .sig-line { color: var(--signal); }
+
+  /* Email signature */
+  .email-sig {
+    background: var(--paper);
+    padding: 24px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--ink);
+    border-left: 2px solid var(--signal);
+  }
+  .email-sig .sig-wordmark {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 8px;
+    letter-spacing: -0.03em;
+  }
+  .email-sig .sig-wordmark .hyphen-accent { color: var(--signal); }
+  .email-sig .sig-divider {
+    display: block;
+    margin: 8px 0;
+    color: var(--mute);
+  }
+  .email-sig a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--mute); }
+
+  /* Favicon / Avatar */
+  .favicon-set {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    padding: 24px;
+    background: var(--paper);
+  }
+  .favicon-mark {
+    background: var(--ink);
+    color: var(--signal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-weight: 700;
+    position: relative;
+  }
+  .favicon-mark .fav-underscore {
+    display: inline-block;
+    width: 0.6em;
+    height: 0.12em;
+    background: var(--signal);
+  }
+  .favicon-mark.xl { width: 96px; height: 96px; font-size: 56px; }
+  .favicon-mark.lg { width: 64px; height: 64px; font-size: 36px; }
+  .favicon-mark.md { width: 40px; height: 40px; font-size: 22px; }
+  .favicon-mark.sm { width: 24px; height: 24px; font-size: 14px; }
+
+  /* Browser tab */
+  .browser-bar {
+    background: var(--paper-2);
+    border-radius: 8px 8px 0 0;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--wire-2);
+    border-bottom: none;
+  }
+  .browser-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .browser-dots span {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--mute-2);
+    opacity: 0.4;
+  }
+  .browser-tab {
+    background: var(--paper);
+    padding: 8px 12px 8px 10px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    margin-left: 16px;
+  }
+  .browser-tab .favicon-mark.sm { border-radius: 3px; }
+  .browser-url {
+    background: var(--paper);
+    padding: 8px 12px;
+    border-radius: 0 0 8px 8px;
+    border: 1px solid var(--wire-2);
+    border-top: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--mute);
+  }
+  .browser-url .path-hi { color: var(--ink); }
+
+  /* Social avatar */
+  .social-avatar {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .social-avatar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, var(--wire-2) 1px, transparent 0);
+    background-size: 24px 24px;
+    opacity: 0.5;
+  }
+  .social-avatar .sa-wordmark {
+    position: relative;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--paper);
+    letter-spacing: -0.03em;
+  }
+  .social-avatar .sa-wordmark .hyphen-accent { color: var(--signal); }
+  .social-avatar .sa-wordmark .underscore-accent {
+    display: inline-block;
+    width: 0.55em;
+    height: 0.12em;
+    background: var(--signal);
+    margin-left: 0.06em;
+    vertical-align: baseline;
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: var(--ink);
+    color: var(--mute-2);
+    padding: 64px 0 48px;
+    font-family: var(--mono);
+    font-size: 12px;
+    border-top: 1px solid var(--wire);
+  }
+  footer .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    align-items: end;
+  }
+  footer .foot-word {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--paper);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  footer .foot-word .hyphen-accent { color: var(--signal); }
+  footer .foot-word .underscore-accent {
+    display: inline-block;
+    width: 0.55em;
+    height: 0.1em;
+    background: var(--signal);
+    animation: blink 1.1s steps(2, end) infinite;
+  }
+  footer .foot-meta { color: var(--mute); }
+  footer .foot-end { text-align: right; color: var(--signal); }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 860px) {
+    .section-head { grid-template-columns: 1fr; gap: 16px; }
+    .section-meta { grid-column: 1; }
+    .concept-grid, .logo-specimens, .tone-grid, .apps-grid { grid-template-columns: 1fr; }
+    .color-grid { grid-template-columns: repeat(2, 1fr); }
+    .claim-item { grid-template-columns: 48px 1fr; }
+    .claim-tag { grid-column: 2; justify-self: start; }
+    .color-rules { grid-template-columns: 1fr; }
+    footer .container { grid-template-columns: 1fr; gap: 24px; text-align: left; }
+    footer .foot-end { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- META BAR -->
+<div class="meta-bar">
+  <div class="container">
+    <span><span class="dot"></span>BRAND SYSTEM / v1.0</span>
+    <span>technik-lanz.de · offenburg, de</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-meta">
+      <span><span class="arrow">&gt;</span> corporate identity</span>
+      <span>2026</span>
+      <span>full-stack web development</span>
+    </div>
+    <div class="wordmark-hero">
+      technik<span class="hyphen">-</span>lanz<span class="cursor"></span>
+    </div>
+    <div class="claim">
+      <span class="comment">//</span> Code aus der Ortenau.<br>
+      React, Django &amp; ein klarer Kopf.
+    </div>
+  </div>
+  <div class="hero-footer">
+    <div class="container">
+      <span>[01/09] — brand mark</span>
+      <span class="scroll-hint">weiterlesen</span>
+    </div>
+  </div>
+</section>
+
+<!-- 01 CONCEPT -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">$ 01_concept</div>
+      <div>
+        <h2 class="section-title">Das <span class="dim">Leitbild.</span></h2>
+        <p class="section-meta">Die Marke denkt wie ein Entwickler: präzise, lesbar, ohne Ballast. Was zählt, ist die Ausführung — nicht die Verpackung.</p>
+      </div>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-text">
+        <p><strong>technik-lanz</strong> ist kein Studio, keine Agentur, kein Hype. Es ist ein fokussierter Full-Stack-Entwickler aus Offenburg, der für regionale Unternehmen und Startups moderne Webanwendungen baut — mit <strong>React</strong> im Frontend und <strong>Django</strong> im Backend.</p>
+        <p>Die visuelle Identität spiegelt genau das wider: <strong>Terminal-Präzision</strong>. Keine Stock-Bilder, keine generischen Gradienten, kein Marketing-Theater. Stattdessen eine Ästhetik, die aus der Arbeit selbst kommt — der Monospace-Font des Editors, die Struktur eines Dateipfads, das Blinken eines Cursors.</p>
+        <p>Die Wortmarke <strong>technik-lanz_</strong> trägt das Signature-Element direkt im Namen: der Underscore als blinkender Cursor. Ein Zeichen für <em>bereit zum Arbeiten</em>.</p>
+      </div>
+      <div class="kv-block">
+        <div class="kv-row"><span class="kv-key">name</span><span class="kv-val">"technik-lanz"</span></div>
+        <div class="kv-row"><span class="kv-key">based_in</span><span class="kv-val">"offenburg, de"</span></div>
+        <div class="kv-row"><span class="kv-key">serves</span><span class="kv-val">["ortenau", "lahr", "remote"]</span></div>
+        <div class="kv-row"><span class="kv-key">stack</span><span class="kv-val">["react", "django", "python", "ts"]</span></div>
+        <div class="kv-row"><span class="kv-key">role</span><span class="kv-val">"full-stack developer"</span></div>
+        <div class="kv-row"><span class="kv-key">principle</span><span class="kv-val">"klar. präzise. pragmatisch."</span></div>
+        <div class="kv-row"><span class="kv-key">anti</span><span class="kv-val">"bullshit, bloat, bingo"</span><span class="kv-comment">// no buzzwords</span></div>
+        <div class="kv-row"><span class="kv-key">signature</span><span class="kv-val">"_"</span><span class="kv-comment">// the cursor</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 LOGO -->
+<section class="dark">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">$ 02_logo_system</div>
+      <div>
+        <h2 class="section-title">Die <span class="dim">Wortmarke.</span></h2>
+        <p class="section-meta">Reine Typografie. Monospace. Lowercase. Der Bindestrich in Signal-Amber als visueller Anker, der Underscore als Cursor — das unverwechselbare Kennzeichen.</p>
+      </div>
+    </div>
+
+    <div class="logo-specimens">
+      <div class="specimen dark">
+        <span class="specimen-label">01 — PRIMARY</span>
+        <span class="wordmark">technik<span class="hyphen-accent">-</span>lanz<span class="underscore-accent"></span></span>
+        <span class="specimen-size">ink + signal</span>
+      </div>
+      <div class="specimen light">
+        <span class="specimen-label">02 — REVERSED</span>
+        <span class="wordmark">technik<span class="hyphen-accent">-</span>lanz<span class="underscore-accent"></span></span>
+        <span class="specimen-size">paper bg</span>
+      </div>
+      <div class="specimen signal">
+        <span class="specimen-label">03 — SIGNAL</span>
+        <span class="wordmark">technik<span class="hyphen-accent">-</span>lanz<span class="underscore-accent"></span></span>
+        <span class="specimen-size">amber bg</span>
+      </div>
+      <div class="specimen wire">
+        <span class="specimen-label">04 — MONO</span>
+        <span class="wordmark" style="color: var(--ink)">technik-lanz<span class="underscore-accent" style="background: var(--ink)"></span></span>
+        <span class="specimen-size">b/w only</span>
+      </div>
+    </div>
+
+    <div class="construction" style="background: var(--ink-2); color: var(--paper);">
+      <div class="construction-inner">
+        <span class="wordmark">technik<span class="hyphen-accent">-</span>lanz<span class="underscore-accent" style="background: var(--signal)"></span></span>
+        <span class="construction-caption">Konstruktion: JetBrains Mono 700 · letter-spacing -0.04em · Cap-height = 1x · Mindestabstand ringsum = x/2</span>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="rule">
+        <span class="rule-tag do">DO</span>
+        <div class="rule-sample">
+          <span class="wordmark">technik<span class="hyphen-accent">-</span>lanz<span class="underscore-accent" style="background: var(--signal)"></span></span>
+        </div>
+        <div class="rule-text">Immer lowercase. Bindestrich in Signal-Amber. Underscore als Cursor animiert (wo technisch möglich).</div>
+      </div>
+      <div class="rule">
+        <span class="rule-tag dont">DON'T</span>
+        <div class="rule-sample bad">
+          <span class="wordmark" style="color: #6B7280">Technik Lanz</span>
+        </div>
+        <div class="rule-text">Keine Capitalization. Kein Serif- oder Sans-Font. Kein Leerzeichen statt Bindestrich. Kein Schatten, Outline, Gradient.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 COLOR -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">$ 03_color_system</div>
+      <div>
+        <h2 class="section-title">Die <span class="dim">Palette.</span></h2>
+        <p class="section-meta">Zwei Neutrale, ein Signal. Mehr braucht eine präzise Marke nicht. Signal-Amber ist die ownable Farbe — sie darf sparsam und entschieden eingesetzt werden, nie dekorativ.</p>
+      </div>
+    </div>
+
+    <div class="color-grid">
+      <div class="swatch ink">
+        <span class="swatch-role">01 — Primary</span>
+        <div>
+          <div class="swatch-name">Ink</div>
+          <div class="swatch-hex">#0D0F12</div>
+        </div>
+      </div>
+      <div class="swatch paper">
+        <span class="swatch-role">02 — Surface</span>
+        <div>
+          <div class="swatch-name">Paper</div>
+          <div class="swatch-hex">#F4F1EA</div>
+        </div>
+      </div>
+      <div class="swatch signal">
+        <span class="swatch-role">03 — Accent</span>
+        <div>
+          <div class="swatch-name">Signal</div>
+          <div class="swatch-hex">#FFB020</div>
+        </div>
+      </div>
+      <div class="swatch mute">
+        <span class="swatch-role">04 — Support</span>
+        <div>
+          <div class="swatch-name">Mute</div>
+          <div class="swatch-hex">#6B7280</div>
+        </div>
+      </div>
+      <div class="swatch wire">
+        <span class="swatch-role">05 — Divider</span>
+        <div>
+          <div class="swatch-name">Wire</div>
+          <div class="swatch-hex">#1F2329</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="color-rules">
+      <div class="color-rule-item">
+        <strong>60 / 35 / 5 Regel</strong>
+        Ink oder Paper dominieren (60%). Die andere Neutrale trägt (35%). Signal-Amber als Akzent (max. 5%).
+      </div>
+      <div class="color-rule-item">
+        <strong>Signal ist nie dekorativ</strong>
+        Amber markiert nur, was aktiv, wichtig oder interaktiv ist: Cursor, Hover-States, der Bindestrich im Logo, CTAs.
+      </div>
+      <div class="color-rule-item">
+        <strong>Dark-Mode first</strong>
+        Die Marke lebt auf Ink-Hintergrund. Paper ist für lange Lesetexte und Print-Anwendungen.
+      </div>
+      <div class="color-rule-item">
+        <strong>Keine Gradients, keine Schatten</strong>
+        Flache Flächen, harte Kanten. Tiefe entsteht durch Typografie und Raster, nicht durch Farbverläufe.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 TYPOGRAPHY -->
+<section class="dark">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">$ 04_typography</div>
+      <div>
+        <h2 class="section-title">Die <span class="dim">Schriften.</span></h2>
+        <p class="section-meta">Zwei Schriften, beide open-source. Der Display-Font spricht mit dem Editor, der Body-Font mit dem Leser.</p>
+      </div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-head">
+        <span class="type-name">JETBRAINS MONO — DISPLAY &amp; MARK</span>
+        <span>weights: 400, 500, 700</span>
+      </div>
+      <div class="type-display-mono">
+        technik<span style="color: var(--signal)">-</span>lanz<span style="display:inline-block; width: 0.55em; height: 0.95em; background: var(--signal); transform: translateY(0.08em); margin-left: 0.08em;"></span>
+      </div>
+      <div class="type-pangram">// The quick brown fox jumps over the lazy dog. 0123456789 &lt;&gt; {} [] =&gt; === !==</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-head">
+        <span class="type-name">GEIST SANS — BODY &amp; UI</span>
+        <span>weights: 300, 400, 500, 600</span>
+      </div>
+      <div class="type-display-sans">
+        Wir bauen Web&shy;anwendungen, die einfach funktionieren.
+      </div>
+      <div class="type-pangram">// Geist ist optimiert für lange Lesestrecken, UI-Kopien und Produkttexte.</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-head">
+        <span class="type-name">TYPE SCALE</span>
+        <span>modular, base 16px</span>
+      </div>
+      <div class="type-scale">
+        <div class="type-scale-row">
+          <span class="type-scale-label">h1 · 72px</span>
+          <span style="font-family: var(--mono); font-size: 32px; font-weight: 700;">Titel-Ebene</span>
+        </div>
+        <div class="type-scale-row">
+          <span class="type-scale-label">h2 · 40px</span>
+          <span style="font-family: var(--mono); font-size: 24px; font-weight: 700;">Sektions-Titel</span>
+        </div>
+        <div class="type-scale-row">
+          <span class="type-scale-label">h3 · 24px</span>
+          <span style="font-family: var(--sans); font-size: 18px; font-weight: 600;">Unter-Titel</span>
+        </div>
+        <div class="type-scale-row">
+          <span class="type-scale-label">body · 16px</span>
+          <span style="font-family: var(--sans); font-size: 14px;">Fließtext für UI und Website-Content</span>
+        </div>
+        <div class="type-scale-row">
+          <span class="type-scale-label">meta · 12px</span>
+          <span style="font-family: var(--mono); font-size: 12px; color: var(--mute-2);">// caption, label, code-block, tag</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 TONE -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">$ 05_tone_of_voice</div>
+      <div>
+        <h2 class="section-title">Die <span class="dim">Sprache.</span></h2>
+        <p class="section-meta">Kurze Sätze. Konkrete Begriffe. Keine leeren Versprechen. Die Marke redet wie ein kompetenter Kollege am Whiteboard — nicht wie ein Sales-Pitch.</p>
+      </div>
+    </div>
+
+    <div class="tone-grid">
+      <div class="tone-column positive">
+        <div class="tone-header">SO KLINGT TECHNIK-LANZ</div>
+        <div class="tone-example">"Full-Stack aus einer Hand. React im Frontend, Django im Backend. Keine Patchwork-Lösungen."</div>
+        <div class="tone-example">"Sie bekommen einen Entwickler, keinen Projektmanager-Zwischenhändler."</div>
+        <div class="tone-example">"Erste Version steht in zwei Wochen. Produktiv in sechs."</div>
+        <div class="tone-example">"Code, der in drei Jahren noch wartbar ist."</div>
+      </div>
+      <div class="tone-column negative">
+        <div class="tone-header">SO NICHT</div>
+        <div class="tone-example" style="color: var(--mute);">"Wir transformieren Ihre digitale Vision in skalierbare Synergie-Lösungen."</div>
+        <div class="tone-example" style="color: var(--mute);">"Innovative, maßgeschneiderte End-to-End-Services auf höchstem Niveau."</div>
+        <div class="tone-example" style="color: var(--mute);">"State-of-the-Art-Technologien für Ihren digitalen Erfolg."</div>
+        <div class="tone-example" style="color: var(--mute);">"Ihr Partner für die digitale Zukunft."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 CLAIMS -->
+<section class="dark">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">$ 06_claims</div>
+      <div>
+        <h2 class="section-title">Die <span class="dim">Claims.</span></h2>
+        <p class="section-meta">Ein primärer Claim, drei Alternativen für verschiedene Kontexte. Alle arbeiten mit Code-Syntax (`//` für Kommentar, `$` für Prompt) — konsistent mit der Mark.</p>
+      </div>
+    </div>
+
+    <div class="claims-list" style="border-color: var(--wire);">
+      <div class="claim-item" style="border-color: var(--wire);">
+        <span class="claim-num">[01]</span>
+        <span class="claim-text"><span class="comment-syntax">//</span> Code aus der Ortenau.</span>
+        <span class="claim-tag" style="border-color: var(--wire); color: var(--signal)">PRIMARY</span>
+      </div>
+      <div class="claim-item" style="border-color: var(--wire);">
+        <span class="claim-num">[02]</span>
+        <span class="claim-text">Full-Stack. Kein Bullshit.</span>
+        <span class="claim-tag" style="border-color: var(--wire)">BOLD</span>
+      </div>
+      <div class="claim-item" style="border-color: var(--wire);">
+        <span class="claim-num">[03]</span>
+        <span class="claim-text">React. Django. Ergebnisse.</span>
+        <span class="claim-tag" style="border-color: var(--wire)">STACK</span>
+      </div>
+      <div class="claim-item" style="border-color: var(--wire);">
+        <span class="claim-num">[04]</span>
+        <span class="claim-text">Saubere Technik. Ehrliche Arbeit.</span>
+        <span class="claim-tag" style="border-color: var(--wire)">CRAFT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 APPLICATIONS -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">$ 07_applications</div>
+      <div>
+        <h2 class="section-title">Die <span class="dim">Anwendungen.</span></h2>
+        <p class="section-meta">So sieht die Marke im Einsatz aus. Visitenkarte, E-Mail-Signatur, Favicon, Browser-Tab, Social-Avatar.</p>
+      </div>
+    </div>
+
+    <div class="apps-grid">
+      <!-- Business Card -->
+      <div class="app-card">
+        <span class="app-label">// visitenkarte · 85 × 55 mm</span>
+        <div class="biz-card">
+          <span class="wordmark">technik<span class="hyphen-accent">-</span>lanz<span class="underscore-accent"></span></span>
+          <div class="biz-contact">
+            <strong>Daniel Lanz</strong>
+            Full-Stack Developer<br>
+            <span class="sig-line">—</span><br>
+            daniel@technik-lanz.de<br>
+            technik-lanz.de<br>
+            77652 Offenburg · DE
+          </div>
+        </div>
+      </div>
+
+      <!-- Email Signature -->
+      <div class="app-card">
+        <span class="app-label">// e-mail signatur</span>
+        <div class="email-sig">
+          <div class="sig-wordmark">technik<span class="hyphen-accent">-</span>lanz<span style="display:inline-block; width:0.5em; height:0.1em; background: var(--signal); margin-left:0.06em;"></span></div>
+          <strong>Daniel Lanz</strong> · Full-Stack Developer<br>
+          <span class="sig-divider">—</span>
+          <a href="mailto:daniel@technik-lanz.de">daniel@technik-lanz.de</a><br>
+          <a href="https://technik-lanz.de">technik-lanz.de</a> · Offenburg, DE<br>
+          <span class="sig-divider" style="color: var(--signal)">// React · Django · Full-Stack</span>
+        </div>
+      </div>
+
+      <!-- Favicon Set -->
+      <div class="app-card">
+        <span class="app-label">// favicon · monogramm-fallback</span>
+        <div class="favicon-set">
+          <div class="favicon-mark xl">_</div>
+          <div class="favicon-mark lg">_</div>
+          <div class="favicon-mark md">_</div>
+          <div class="favicon-mark sm">_</div>
+        </div>
+      </div>
+
+      <!-- Browser Tab -->
+      <div class="app-card">
+        <span class="app-label">// browser · tab &amp; url</span>
+        <div class="browser-bar">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-tab">
+            <div class="favicon-mark sm">_</div>
+            technik-lanz_
+          </div>
+        </div>
+        <div class="browser-url" style="border-radius: 0; margin-top: -1px;">
+          https://<span class="path-hi">technik-lanz.de</span>/projekte
+        </div>
+      </div>
+
+      <!-- Social Avatar -->
+      <div class="app-card">
+        <span class="app-label">// social avatar · 400 × 400</span>
+        <div class="social-avatar">
+          <span class="sa-wordmark">t<span class="hyphen-accent">-</span>l<span class="underscore-accent"></span></span>
+        </div>
+      </div>
+
+      <!-- Terminal Card -->
+      <div class="app-card">
+        <span class="app-label">// website hero · terminal-stil</span>
+        <div class="biz-card" style="aspect-ratio: 85/55; padding: 20px;">
+          <div style="font-family: var(--mono); font-size: 11px; color: var(--mute-2);">
+            <div style="color: var(--signal);">$ whoami</div>
+            <div style="margin-top: 4px;">daniel@offenburg:~</div>
+            <div style="margin-top: 8px; color: var(--signal);">$ cat about.md</div>
+            <div style="margin-top: 4px; color: var(--paper);">Full-Stack Webentwickler.<br>React &amp; Django.</div>
+            <div style="margin-top: 8px; color: var(--signal);">$ ls services/</div>
+            <div style="margin-top: 4px; color: var(--paper);">frontend/  backend/  consulting/<span style="display:inline-block; width:0.55em; height:0.9em; background: var(--signal); margin-left:2px; vertical-align: middle; animation: blink 1.1s steps(2, end) infinite;"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div>
+      <div class="foot-word">technik<span class="hyphen-accent">-</span>lanz<span class="underscore-accent"></span></div>
+      <div class="foot-meta" style="margin-top: 12px;">Corporate Identity · v1.0 · 2026</div>
+    </div>
+    <div class="foot-meta">
+      // Offenburg, Ortenau, DE<br>
+      // React · Django · Full-Stack<br>
+      // technik-lanz.de
+    </div>
+    <div class="foot-end">
+      [end_of_file]
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

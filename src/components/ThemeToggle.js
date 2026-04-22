@@ -1,41 +1,72 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./ThemeToggle.css";
-import { MdLightMode, MdDarkMode } from "react-icons/md";
+
+const THEMES = [
+  { key: "dark",     label: "dark",     icon: "●" },
+  { key: "light",    label: "light",    icon: "○" },
+  { key: "terminal", label: "terminal", icon: "_" },
+];
 
 const ThemeToggle = () => {
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [theme, setTheme] = useState("dark");
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "light") {
-      setIsDarkMode(false);
-      document.body.classList.add("light-mode");
-    }
+    const saved = localStorage.getItem("theme") || "dark";
+    applyTheme(saved);
+    setTheme(saved);
   }, []);
 
-  const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode);
+  useEffect(() => {
+    const handler = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
 
-    if (isDarkMode) {
-      document.body.classList.add("light-mode");
-      localStorage.setItem("theme", "light");
-    } else {
-      document.body.classList.remove("light-mode");
-      localStorage.setItem("theme", "dark");
-    }
+  const applyTheme = (t) => {
+    document.body.classList.remove("light-mode", "terminal-mode");
+    if (t === "light")    document.body.classList.add("light-mode");
+    if (t === "terminal") document.body.classList.add("terminal-mode");
   };
 
+  const switchTheme = (t) => {
+    applyTheme(t);
+    setTheme(t);
+    localStorage.setItem("theme", t);
+    setOpen(false);
+  };
+
+  const current = THEMES.find((t) => t.key === theme) || THEMES[0];
+
   return (
-    <button
-      className="theme-toggle"
-      onClick={toggleTheme}
-      aria-label={
-        isDarkMode ? "Zu hellem Modus wechseln" : "Zu dunklem Modus wechseln"
-      }
-      title={isDarkMode ? "Hell" : "Dunkel"}
-    >
-      {isDarkMode ? <MdLightMode /> : <MdDarkMode />}
-    </button>
+    <div className="theme-picker" ref={ref}>
+      <button
+        className={`theme-toggle theme-toggle--${theme}`}
+        onClick={() => setOpen((o) => !o)}
+        aria-label="Theme wechseln"
+        title={`Aktuell: ${theme}`}
+      >
+        <span className="theme-toggle__icon">{current.icon}</span>
+      </button>
+
+      {open && (
+        <div className="theme-menu">
+          <div className="theme-menu__label">// theme</div>
+          {THEMES.map((t) => (
+            <button
+              key={t.key}
+              className={`theme-menu__item${theme === t.key ? " theme-menu__item--active" : ""}`}
+              onClick={() => switchTheme(t.key)}
+            >
+              <span className="theme-menu__item-icon">{t.icon}</span>
+              {t.label}
+              {theme === t.key && <span className="theme-menu__item-cursor">_</span>}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 };
 

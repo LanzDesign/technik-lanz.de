@@ -1,0 +1,290 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+/* ===== TERMINAL THEME (body.terminal-mode) ===== */
+
+body.terminal-mode {
+  background: #0D0F12 !important;
+  color: #F4F1EA !important;
+  font-family: "JetBrains Mono", ui-monospace, monospace !important;
+}
+
+body.terminal-mode .App {
+  background: #0D0F12 !important;
+  position: relative;
+}
+body.terminal-mode .App::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, #2A2F37 1px, transparent 0);
+  background-size: 28px 28px;
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.terminal-mode .nav {
+  background: rgba(13,15,18,0.95) !important;
+  border-color: #1F2329 !important;
+  backdrop-filter: blur(8px);
+}
+body.terminal-mode .nav-link {
+  color: #9BA3AE !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 0.85em !important;
+  letter-spacing: 0.05em !important;
+  text-transform: lowercase !important;
+}
+body.terminal-mode .nav-link:hover,
+body.terminal-mode .nav-link.active {
+  color: #FFB020 !important;
+}
+body.terminal-mode .nav-link.active::after {
+  background: #FFB020 !important;
+}
+
+body.terminal-mode .home,
+body.terminal-mode .projects-section,
+body.terminal-mode .services-section,
+body.terminal-mode .about-section,
+body.terminal-mode .contact-section,
+body.terminal-mode .faq-section,
+body.terminal-mode .legal-section {
+  background: #0D0F12 !important;
+}
+
+body.terminal-mode h1,
+body.terminal-mode h2,
+body.terminal-mode h3,
+body.terminal-mode h4,
+body.terminal-mode h5,
+body.terminal-mode h6,
+body.terminal-mode .projects-title,
+body.terminal-mode .services-title,
+body.terminal-mode .about-title,
+body.terminal-mode .contact-title,
+body.terminal-mode .faq-title,
+body.terminal-mode .legal-title,
+body.terminal-mode .project-name,
+body.terminal-mode .service-name,
+body.terminal-mode .info-title,
+body.terminal-mode .step-title,
+body.terminal-mode .process-title,
+body.terminal-mode .skill-category-title,
+body.terminal-mode .faq-question,
+body.terminal-mode .about-subtitle {
+  color: #F4F1EA !important;
+  font-family: "JetBrains Mono", monospace !important;
+  background: none !important;
+  -webkit-text-fill-color: #F4F1EA !important;
+  text-shadow: none !important;
+}
+
+body.terminal-mode .typed,
+body.terminal-mode .hero-title {
+  color: #F4F1EA !important;
+  background: none !important;
+  -webkit-text-fill-color: #F4F1EA !important;
+  animation: none !important;
+  filter: none !important;
+}
+
+body.terminal-mode p,
+body.terminal-mode span,
+body.terminal-mode li,
+body.terminal-mode label,
+body.terminal-mode .projects-subtitle,
+body.terminal-mode .services-subtitle,
+body.terminal-mode .about-description,
+body.terminal-mode .contact-subtitle,
+body.terminal-mode .faq-subtitle,
+body.terminal-mode .project-description,
+body.terminal-mode .service-description,
+body.terminal-mode .step-description,
+body.terminal-mode .skill-item {
+  color: #9BA3AE !important;
+  font-family: "JetBrains Mono", monospace !important;
+}
+
+body.terminal-mode .trust-number {
+  color: #FFB020 !important;
+  background: none !important;
+  -webkit-text-fill-color: #FFB020 !important;
+}
+body.terminal-mode .trust-label { color: #6B7280 !important; }
+
+body.terminal-mode .project-card,
+body.terminal-mode .service-card,
+body.terminal-mode .info-card,
+body.terminal-mode .faq-item,
+body.terminal-mode .legal-card,
+body.terminal-mode .skill-category,
+body.terminal-mode .process-step {
+  background: #15181D !important;
+  border: 1px solid #2A2F37 !important;
+  box-shadow: none !important;
+}
+body.terminal-mode .project-card:hover,
+body.terminal-mode .service-card:hover {
+  border-color: #FFB020 !important;
+  box-shadow: 0 0 0 1px #FFB020 !important;
+}
+
+body.terminal-mode .glowing-btn,
+body.terminal-mode .project-link,
+body.terminal-mode .service-link,
+body.terminal-mode .form-button,
+body.terminal-mode .faq-cta-btn,
+body.terminal-mode .featured-btn,
+body.terminal-mode .cta-btn,
+body.terminal-mode .load-more-btn {
+  background: transparent !important;
+  border: 1px solid #FFB020 !important;
+  color: #FFB020 !important;
+  box-shadow: none !important;
+  font-family: "JetBrains Mono", monospace !important;
+  letter-spacing: 0.05em !important;
+  animation: none !important;
+  text-transform: lowercase !important;
+}
+body.terminal-mode .glowing-btn:hover,
+body.terminal-mode .project-link:hover,
+body.terminal-mode .service-link:hover,
+body.terminal-mode .form-button:hover,
+body.terminal-mode .faq-cta-btn:hover,
+body.terminal-mode .featured-btn:hover,
+body.terminal-mode .cta-btn:hover {
+  background: #FFB020 !important;
+  color: #0D0F12 !important;
+}
+body.terminal-mode .glowing-btn::before,
+body.terminal-mode .glowing-btn::after { display: none !important; }
+body.terminal-mode .glowing-txt { text-shadow: none !important; animation: none !important; }
+
+body.terminal-mode .tech-tag,
+body.terminal-mode .tech-tag-large {
+  background: #1F2329 !important;
+  border-color: #2A2F37 !important;
+  color: #9BA3AE !important;
+  font-family: "JetBrains Mono", monospace !important;
+}
+body.terminal-mode .project-category { color: #FFB020 !important; }
+body.terminal-mode .status-live {
+  background: rgba(34,229,132,0.15) !important;
+  border-color: #22E584 !important;
+  color: #22E584 !important;
+}
+body.terminal-mode .status-development {
+  background: rgba(255,176,32,0.15) !important;
+  border-color: #FFB020 !important;
+  color: #FFB020 !important;
+}
+body.terminal-mode .featured-badge,
+body.terminal-mode .required-badge {
+  background: #FFB020 !important;
+  color: #0D0F12 !important;
+}
+
+body.terminal-mode .filter-btn {
+  background: transparent !important;
+  border: 1px solid #2A2F37 !important;
+  color: #6B7280 !important;
+  font-family: "JetBrains Mono", monospace !important;
+}
+body.terminal-mode .filter-btn:hover,
+body.terminal-mode .filter-btn.active {
+  border-color: #FFB020 !important;
+  color: #FFB020 !important;
+  background: rgba(255,176,32,0.08) !important;
+}
+
+body.terminal-mode .contact-form {
+  background: #15181D !important;
+  border: 1px solid #2A2F37 !important;
+}
+body.terminal-mode .form-label {
+  color: #9BA3AE !important;
+  font-family: "JetBrains Mono", monospace !important;
+}
+body.terminal-mode .form-input,
+body.terminal-mode .form-textarea {
+  background: #0D0F12 !important;
+  border: 1px solid #2A2F37 !important;
+  color: #F4F1EA !important;
+  font-family: "JetBrains Mono", monospace !important;
+}
+body.terminal-mode .form-input:focus,
+body.terminal-mode .form-textarea:focus {
+  border-color: #FFB020 !important;
+  outline: none !important;
+}
+body.terminal-mode .form-input::placeholder,
+body.terminal-mode .form-textarea::placeholder { color: #6B7280 !important; }
+
+body.terminal-mode .step-number {
+  background: transparent !important;
+  border: 1px solid #FFB020 !important;
+  color: #FFB020 !important;
+}
+
+body.terminal-mode .logo-hero { filter: none !important; }
+
+body.terminal-mode .footer {
+  background: #15181D !important;
+  border-top: 1px solid #1F2329 !important;
+}
+body.terminal-mode .footer h3,
+body.terminal-mode .footer h4 {
+  color: #F4F1EA !important;
+  -webkit-text-fill-color: #F4F1EA !important;
+}
+body.terminal-mode .footer p,
+body.terminal-mode .footer-links a,
+body.terminal-mode .footer-contact-item,
+body.terminal-mode .footer-bottom p { color: #6B7280 !important; }
+body.terminal-mode .footer-links a:hover,
+body.terminal-mode .footer-social-link:hover { color: #FFB020 !important; }
+body.terminal-mode .footer-social-link { color: #9BA3AE !important; }
+
+body.terminal-mode .scroll-to-top-btn {
+  background: transparent !important;
+  border: 1px solid #2A2F37 !important;
+  color: #9BA3AE !important;
+}
+body.terminal-mode .scroll-to-top-btn:hover {
+  border-color: #FFB020 !important;
+  color: #FFB020 !important;
+}
+
+body.terminal-mode .cookie-settings-panel,
+body.terminal-mode .accessibility-panel {
+  background: #15181D !important;
+  border: 1px solid #2A2F37 !important;
+}
+body.terminal-mode .cookie-settings-header,
+body.terminal-mode .accessibility-header {
+  background: #15181D !important;
+  border-bottom-color: #1F2329 !important;
+}
+body.terminal-mode .cookie-settings-header h3,
+body.terminal-mode .accessibility-header h3 { color: #F4F1EA !important; }
+body.terminal-mode .cookie-option {
+  background: #1F2329 !important;
+  border-color: #2A2F37 !important;
+}
+body.terminal-mode .close-btn { color: #9BA3AE !important; }
+body.terminal-mode .close-btn:hover { color: #FFB020 !important; }
+body.terminal-mode .cookie-btn.primary {
+  background: #FFB020 !important;
+  color: #0D0F12 !important;
+  border-color: #FFB020 !important;
+}
+body.terminal-mode .cookie-btn.secondary {
+  background: transparent !important;
+  border-color: #2A2F37 !important;
+  color: #9BA3AE !important;
+}
+body.terminal-mode .option-title,
+body.terminal-mode .option-description,
+body.terminal-mode .accessibility-option label { color: #9BA3AE !important; }
+body.terminal-mode .button-group span { color: #FFB020 !important; }
