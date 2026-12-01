@@ -1,0 +1,20 @@
+{
+  "_hinweis": "Automatisch erzeugt aus check24-werbemittel.txt – nicht von Hand bearbeiten.",
+  "tracking": {
+    "technik-lanz.de": null,
+    "webguard-pro": null
+  },
+  "dsl": {
+    "rechner": null,
+    "impressum": null,
+    "direktlink": null,
+    "banner": null
+  },
+  "mobilfunk": {
+    "rechner": null,
+    "impressum": null,
+    "direktlink": null,
+    "banner": null
+  },
+  "partner": {}
+}

@@ -1,5 +1,6 @@
 import React from "react";
 import "./Legal.css";
+import werbemittel from "../werbemittel.json";
 
 /**
  * Kopfzeile mit Navigation. Die Logo‑Platzhalter kann von
@@ -148,6 +149,23 @@ const Impressum = () => {
               Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
               teilzunehmen.
             </p>
+          </div>
+
+          <div className="legal-card" id="vergleichsrechner">
+            <h2>Hinweise zu Vergleichsrechnern</h2>
+            <p>
+              Die Vergleichsrechner im Ratgeber dieser Website werden
+              bereitgestellt von der TARIFCHECK24 GmbH, Zollstr. 11b, 21465
+              Wentorf bei Hamburg (powered by TARIFCHECK24 GmbH).
+            </p>
+            {["dsl", "mobilfunk"].map((k) =>
+              werbemittel[k] && werbemittel[k].impressum ? (
+                <div
+                  key={k}
+                  dangerouslySetInnerHTML={{ __html: werbemittel[k].impressum }}
+                />
+              ) : null
+            )}
           </div>
 
           <div className="legal-footer">

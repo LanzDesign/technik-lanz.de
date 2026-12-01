@@ -220,6 +220,54 @@ const Datenschutz = () => {
             </p>
           </div>
 
+          <div className="legal-card" id="vergleichsrechner">
+            <h2>4a. Vergleichsrechner und Affiliate-Links im Ratgeber</h2>
+            <p>
+              Im Ratgeber unter technik-lanz.de/ratgeber/ binden wir Werbemittel
+              des Partnerprogramms von CHECK24 ein (Vergleichsrechner, Banner und
+              Links). Die Vergleichsrechner werden bereitgestellt von der
+              TARIFCHECK24 GmbH, Zollstr. 11b, 21465 Wentorf bei Hamburg
+              („powered by TARIFCHECK24 GmbH“). Für die Verarbeitung der Daten,
+              die Sie in einen Vergleichsrechner eingeben oder nach dem Klick auf
+              ein Werbemittel beim Anbieter angeben, ist der jeweilige Betreiber
+              des Vergleichs verantwortlich; es gelten dessen
+              Datenschutzhinweise.
+            </p>
+            <h3>Eingesetzte Vergleichsrechner je Bereich</h3>
+            <ul>
+              <li>
+                <strong>Internet (DSL, Kabel, Glasfaser):</strong> DSL-Vergleichsrechner
+                auf den Seiten Glasfaser, DSL &amp; Kabel, Geschwindigkeit messen
+                sowie den Seiten zur Region Ortenau – bereitgestellt von der
+                TARIFCHECK24 GmbH.
+              </li>
+              <li>
+                <strong>Mobilfunk:</strong> Mobilfunk-Vergleichsrechner auf der
+                Seite Mobilfunk – bereitgestellt von der TARIFCHECK24 GmbH.
+              </li>
+            </ul>
+            {/* TODO: Datenschutztexte je Sparte aus dem Partnerportal (Abschnitt „AGB & Datenschutz“) ergänzen, sobald vorhanden. */}
+            <h3>Laden erst nach Einwilligung</h3>
+            <p>
+              Vergleichsrechner und Banner werden von Servern des Anbieters
+              geladen. Dabei werden unter anderem Ihre IP-Adresse und
+              Geräteinformationen übertragen, und der Anbieter kann Cookies
+              setzen, um eine Vermittlung zuzuordnen. Wir laden diese Inhalte
+              deshalb erst, wenn Sie auf „Rechner laden“ klicken oder im
+              Cookie-Banner der Kategorie „Marketing“ zugestimmt haben
+              (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Ihre Einwilligung
+              können Sie jederzeit über die Cookie-Einstellungen widerrufen.
+            </p>
+            <h3>Affiliate-Links und Provision</h3>
+            <p>
+              Kommt über ein Werbemittel ein verifizierter Vertragsabschluss
+              oder eine verifizierte Anfrage zustande, erhalten wir eine
+              Provision. Wir erhalten dabei keine personenbezogenen Daten von
+              Ihnen, sondern lediglich eine anonyme Abrechnung über die Anzahl
+              der Vermittlungen.
+            </p>
+          </div>
+
           <div className="legal-card">
             <h2>5. Ihre Rechte</h2>
 

@@ -132,6 +132,9 @@ function App() {
                 <li>
                   <a href="#kontakt">Kontakt</a>
                 </li>
+                <li>
+                  <a href="/ratgeber/">Ratgeber Internet &amp; Mobilfunk</a>
+                </li>
               </ul>
             </div>
 

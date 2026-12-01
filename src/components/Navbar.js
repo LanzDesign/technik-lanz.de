@@ -103,6 +103,9 @@ const Navbar = () => {
         >
           Über mich
         </a>
+        <a href="/ratgeber/" className="nav-link">
+          Ratgeber
+        </a>
         <a
           href="#kontakt"
           className={`nav-link ${activeSection === "kontakt" ? "active" : ""}`}

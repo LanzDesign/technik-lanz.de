@@ -5,7 +5,7 @@
   "description": "Ich entwickle und betreue Webseiten mit React und biete umfassende IT-Dienstleistungen.",
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build": "react-scripts build && node ratgeber/build.mjs",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
