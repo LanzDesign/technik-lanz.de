@@ -1,48 +1,21 @@
 {
-  "name": "technik-lanz-site",
-  "version": "1.0.0",
+  "name": "technik-lanz",
+  "version": "2.0.0",
   "private": true,
-  "description": "Ich entwickle und betreue Webseiten mit React und biete umfassende IT-Dienstleistungen.",
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build && node ratgeber/build.mjs",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "dev": "next dev",
+    "build": "next build",
+    "lint": "next lint"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
-    "@sanity/client": "^7.9.0",
-    "@sanity/image-url": "^1.1.0",
-    "ajv": "^8.17.1",
-    "emailjs": "^4.0.3",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-helmet": "^6.1.0",
-    "react-icons": "^5.5.0",
-    "react-router-dom": "^6.4.0",
-    "react-scripts": "^5.0.1",
-    "react-typed": "^2.0.12"
+    "next": "^14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
-  "keywords": [
-    "it",
-    "dienstleister",
-    "kleine unternehmen",
-    "nebengewerbe",
-    "react",
-    "technik-lanz"
-  ],
-  "author": "",
-  "license": "MIT",
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5"
   }
 }
