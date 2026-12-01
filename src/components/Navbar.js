@@ -32,40 +32,27 @@ const Navbar = () => {
   };
 
   useEffect(() => {
-    // Nur auf der Home-Page Scroll-Detection aktivieren
     if (location.pathname !== "/") {
       setActiveSection("");
       return;
     }
 
     const handleScroll = () => {
-      const sections = [
-        "home",
-        "projekte",
-        "leistungen",
-        "über-uns",
-        "kontakt",
-      ];
-      const scrollPosition = window.scrollY + 200; // Offset für bessere Detection
+      const sections = ["home", "projekte", "leistungen", "über-uns", "kontakt"];
+      const scrollPosition = window.scrollY + 200;
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = document.getElementById(sections[i]);
-        if (section) {
-          const sectionTop = section.offsetTop;
-          if (scrollPosition >= sectionTop) {
-            setActiveSection(sections[i]);
-            break;
-          }
+        if (section && scrollPosition >= section.offsetTop) {
+          setActiveSection(sections[i]);
+          break;
         }
       }
     };
 
     window.addEventListener("scroll", handleScroll);
-    handleScroll(); // Initial check
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
   }, [location.pathname]);
 
   return (
@@ -81,55 +68,45 @@ const Navbar = () => {
       </button>
 
       <nav className={`nav ${isMenuOpen ? "open" : ""}`}>
+        <span
+          className="nav-brand"
+          onClick={() => handleNavigation("home")}
+          title="technik-lanz_"
+        >
+          &lt;TL/&gt;
+        </span>
         <a
           href="#home"
           className={`nav-link ${activeSection === "home" ? "active" : ""}`}
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavigation("home");
-          }}
+          onClick={(e) => { e.preventDefault(); handleNavigation("home"); }}
         >
           Home
         </a>
         <a
           href="#projekte"
           className={`nav-link ${activeSection === "projekte" ? "active" : ""}`}
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavigation("projekte");
-          }}
+          onClick={(e) => { e.preventDefault(); handleNavigation("projekte"); }}
         >
           Projekte
         </a>
         <a
           href="#leistungen"
-          className={`nav-link ${
-            activeSection === "leistungen" ? "active" : ""
-          }`}
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavigation("leistungen");
-          }}
+          className={`nav-link ${activeSection === "leistungen" ? "active" : ""}`}
+          onClick={(e) => { e.preventDefault(); handleNavigation("leistungen"); }}
         >
           Leistungen
         </a>
         <a
           href="#über-uns"
           className={`nav-link ${activeSection === "über-uns" ? "active" : ""}`}
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavigation("über-uns");
-          }}
+          onClick={(e) => { e.preventDefault(); handleNavigation("über-uns"); }}
         >
           Über mich
         </a>
         <a
           href="#kontakt"
           className={`nav-link ${activeSection === "kontakt" ? "active" : ""}`}
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavigation("kontakt");
-          }}
+          onClick={(e) => { e.preventDefault(); handleNavigation("kontakt"); }}
         >
           Kontakt
         </a>

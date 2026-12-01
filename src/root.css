@@ -1,159 +1,93 @@
-/*
- * Globale Farbvariablen
- *
- * Diese Variablen definieren das Farbschema der Webseite. Durch Anpassung
- * der Farbwerte können Sie das komplette Farbschema zentral verändern.
- * Es werden maximal fünf Farben verwendet, wie vom Nutzer gewünscht.
- */
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Geist:wght@300;400;500;600;700&display=swap");
 
 :root {
-  /* Primärfarbe: Akzentfarbe für Buttons und Links */
-  --primary-color: #232323;
-  /* Sekundärfarbe: ergänzende Akzentfarbe */
-  --secondary-color: #ff2121;
-  /* Highlight-Farbe: für Hervorhebungen und Call‑to‑Action */
-  --accent-color: #ff2121;
-  /* Hintergrundfarbe für Seiten */
-  --background-color: #323232;
-  /* Standardtextfarbe */
-  --text-color: #333333;
+  --ink:      #0D0F12;
+  --ink-2:    #15181D;
+  --wire:     #1F2329;
+  --wire-2:   #2A2F37;
+  --paper:    #F4F1EA;
+  --paper-2:  #EBE7DE;
+  --mute:     #6B7280;
+  --mute-2:   #9BA3AE;
+  --signal:   #FFB020;
+  --ok:       #22E584;
+  --err:      #FF5E6C;
 
-  --text-white: #ffffff;
+  /* legacy compat aliases */
+  --accent-color:      #FFB020;
+  --text-white:        #F4F1EA;
+  --background-color:  #0D0F12;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
-::selection{
-  background-color: #ff212130;
-  color: white;
-}
-::-moz-selection { /* Code for Firefox */
-  color: white;
-  background: #ff212130;
-}
-@font-face {
-  font-family: 'century';
-  src: url(./assets/centurygothic.ttf);
-}
-/* Baseline typografische Definitionen */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+::selection { background: var(--signal); color: var(--ink); }
+::-moz-selection { background: var(--signal); color: var(--ink); }
+
 body {
   margin: 0;
-  font-family: century;
-  background-color: var(--background-color);
-  color: var(--text-white);
-  font-size: large;
+  font-family: var(--sans);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--text-white);
+  color: var(--paper);
   text-decoration: none;
+  transition: color 0.2s;
 }
+a:hover { color: var(--signal); }
 
-a:hover {
-  color: var(--accent-color);
-}
-
+/* ── Glowing-btn → flat CI button ── */
 .glowing-btn {
-  position: relative;
-  color: var(--accent-color);
+  display: inline-block;
+  padding: 0.55em 1.4em;
+  background: transparent;
+  border: 1px solid var(--signal);
+  color: var(--signal);
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   cursor: pointer;
-  padding: 0.35em 1em;
-
-  background: none;
-  perspective: 2em;  
-  font-size: 2em;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  border: 0.1em solid var(--accent-color);
-  box-shadow:
-    inset 0 0 0.5em 0 var(--accent-color),
-    0 0 0.5em 0 var(--accent-color);
-
-  animation: border-flicker 2s linear infinite;
-  transition: color 100ms linear;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  animation: none;
+  box-shadow: none;
+  position: relative;
 }
-
-.glowing-txt {
-  display: inline-block;    /* statt float */
-  margin-right: -0.8em;
-  text-shadow:
-    0 0 0.125em hsl(0 0% 100% / 0.3),
-    0 0 0.45em var(--accent-color);
-  animation: text-flicker 3s linear infinite;
-}
-
-.faulty-letter {
-  opacity: 0.5;
-  animation: faulty-flicker 1s linear infinite;
-}
-
-
-
-.glowing-btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  z-index: -1;
-  background-color: var(--accent-color);
-  transition: opacity 100ms linear;
-}
-
-/* Hover-Zustand */
 .glowing-btn:hover {
-  color: rgba(0, 0, 0, 0.85);
+  background: var(--signal);
+  color: var(--ink);
   text-shadow: none;
-  animation: none;
+  box-shadow: none;
+  transform: none;
 }
-.glowing-btn:hover .glowing-txt {
-  animation: none;
-}
-.glowing-btn:hover .faulty-letter {
-  animation: none;
-  text-shadow: none;
-  opacity: 1;
-}
-.glowing-btn:hover::before {
-  filter: blur(1.5em);
-  opacity: 1;
-}
-.glowing-btn:hover::after {
-  opacity: 1;
-}
+.glowing-btn::before,
+.glowing-btn::after { display: none !important; }
+.glowing-txt { text-shadow: none !important; animation: none !important; }
 
-/* Keyframes */
-@keyframes faulty-flicker {
-  0%, 2% { opacity: 0.1; }
-  4%, 19% { opacity: 0.5; }
-  21% { opacity: 0.1; }
-  23% { opacity: 1; }
-  80% { opacity: 0.5; }
-  83% { opacity: 0.4; }
-  87% { opacity: 1; }
+/* ── Light mode ── */
+body.light-mode {
+  --text-white:       #0D0F12;
+  --background-color: #F4F1EA;
+  background: var(--paper);
+  color: var(--ink);
 }
-
-@keyframes text-flicker {
-  0% { opacity: 0.1; }
-  2% { opacity: 1; }
-  8% { opacity: 0.1; }
-  9% { opacity: 1; }
-  12% { opacity: 0.1; }
-  20% { opacity: 1; }
-  25% { opacity: 0.3; }
-  30% { opacity: 1; }
-  70% { opacity: 0.7; }
-  72% { opacity: 0.2; }
-  77% { opacity: 0.9; }
-  100% { opacity: 0.9; }
+body.light-mode a { color: var(--ink); }
+body.light-mode a:hover { color: var(--signal); }
+body.light-mode .glowing-btn {
+  border-color: var(--signal);
+  color: var(--signal);
 }
-
-@keyframes border-flicker {
-  0% { opacity: 0.1; }
-  2% { opacity: 1; }
-  4% { opacity: 0.1; }
-  8% { opacity: 1; }
-  70% { opacity: 0.7; }
-  100% { opacity: 1; }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  .glowing-btn { font-size: 1.2em; letter-spacing: 0.6em; }
+body.light-mode .glowing-btn:hover {
+  background: var(--signal);
+  color: var(--ink);
 }

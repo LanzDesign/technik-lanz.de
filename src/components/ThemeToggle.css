@@ -1,242 +1,56 @@
-/* ===== Theme Picker ===== */
-.theme-picker {
-  position: fixed !important;
-  bottom: 110px !important;
-  right: 30px !important;
-  z-index: 99999 !important;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-}
+/* ===== Theme Toggle — CI flat style ===== */
 
 .theme-toggle {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  border: 2px solid rgba(255,255,255,0.15);
-  cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  transition: transform 0.2s, box-shadow 0.2s;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  gap: 8px;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--wire-2);
+  color: var(--mute-2);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  border-radius: 0;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
 }
 .theme-toggle:hover {
-  transform: scale(1.08);
+  border-color: var(--signal);
+  color: var(--signal);
+  transform: none;
+  box-shadow: none;
 }
 .theme-toggle__icon {
-  font-size: 1.4rem;
+  font-size: 0.85rem;
   line-height: 1;
   user-select: none;
+  animation: cursorBlink 1.2s step-start infinite;
+}
+.theme-toggle__label {
+  font-size: 0.75rem;
+  text-transform: lowercase;
 }
 
-/* Per-theme button colours */
-.theme-toggle--dark {
-  background: #0D0F12;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
-  color: #F4F1EA;
-  border-color: #2A2F37;
+/* Light mode */
+body.light-mode .theme-toggle {
+  border-color: var(--paper-2);
+  color: var(--mute);
 }
-.theme-toggle--dark:hover {
-  box-shadow: 0 6px 24px rgba(0,0,0,0.7);
-}
-.theme-toggle--light {
-  background: #F4F1EA;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  color: #0D0F12;
-  border-color: #d0ccc2;
-}
-.theme-toggle--light:hover {
-  box-shadow: 0 6px 24px rgba(0,0,0,0.3);
-}
-.theme-toggle--terminal {
-  background: #0D0F12;
-  box-shadow: 0 4px 16px rgba(255,176,32,0.25);
-  color: #FFB020;
-  border-color: #FFB020;
-  font-family: "JetBrains Mono", monospace;
-  font-weight: 700;
-  font-size: 1.5rem;
-}
-.theme-toggle--terminal:hover {
-  box-shadow: 0 6px 24px rgba(255,176,32,0.45);
+body.light-mode .theme-toggle:hover {
+  border-color: var(--signal);
+  color: var(--signal);
 }
 
-/* Dropdown menu */
-.theme-menu {
-  background: #0D0F12;
-  border: 1px solid #2A2F37;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 130px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
-}
-.theme-menu__label {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
-  color: #6B7280;
-  letter-spacing: 0.08em;
-  padding: 4px 8px 8px;
-  border-bottom: 1px solid #1F2329;
-  margin-bottom: 4px;
-}
-.theme-menu__item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 13px;
-  color: #9BA3AE;
-  letter-spacing: 0.04em;
-  text-align: left;
-  transition: color 0.15s, background 0.15s;
-}
-.theme-menu__item:hover {
-  color: #F4F1EA;
-  background: #1F2329;
-}
-.theme-menu__item--active {
-  color: #FFB020 !important;
-}
-.theme-menu__item-icon {
-  font-size: 0.9rem;
-  width: 14px;
-  text-align: center;
-}
-.theme-menu__item-cursor {
-  color: #FFB020;
-  animation: tl-blink 1.1s steps(2, end) infinite;
-  margin-left: auto;
-  font-size: 1rem;
-}
-@keyframes tl-blink {
-  0%, 50%  { opacity: 1; }
-  51%, 100% { opacity: 0; }
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
 }
 
-/* Light-mode overrides for the picker itself */
-body.light-mode .theme-menu {
-  background: #ffffff;
-  border-color: #d0ccc2;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
-}
-body.light-mode .theme-menu__label { color: #9BA3AE; border-bottom-color: #EBE7DE; }
-body.light-mode .theme-menu__item { color: #6B7280; }
-body.light-mode .theme-menu__item:hover { color: #0D0F12; background: #F4F1EA; }
-body.light-mode .theme-menu__item--active { color: #FFB020 !important; }
-
-/* Responsive */
 @media (max-width: 768px) {
-  .theme-picker { right: 20px !important; bottom: 100px !important; }
-  .theme-toggle { width: 50px; height: 50px; }
+  .theme-toggle__label { display: none; }
+  .theme-toggle { padding: 8px 10px; }
 }
-@media (max-width: 480px) {
-  .theme-picker { right: 15px !important; bottom: 90px !important; }
-  .theme-toggle { width: 46px; height: 46px; }
-}
-
-/* Keep legacy light-mode body overrides from the original file working */
-body.light-mode {
-  --primary-color: #f5f5f5;
-  --background-dark: #ffffff;
-  --text-white: #1a1a1a;
-  --text-gray: #4a4a4a;
-}
-body.light-mode .App {
-  background: linear-gradient(180deg,rgba(255,255,255,0.98) 0%,rgba(240,240,245,1) 50%,rgba(255,255,255,0.98) 100%);
-}
-body.light-mode .home,
-body.light-mode .projects-section,
-body.light-mode .services-section,
-body.light-mode .about-section,
-body.light-mode .contact-section,
-body.light-mode .faq-section,
-body.light-mode .legal-section,
-body.light-mode .footer {
-  background: linear-gradient(180deg,rgba(255,255,255,0.95) 0%,rgba(240,240,245,0.98) 50%,rgba(255,255,255,0.95) 100%);
-}
-body.light-mode .nav { background: rgba(255,255,255,0.9); border-color: rgba(0,212,255,0.4); }
-body.light-mode .nav-link { color: #1a1a1a !important; }
-body.light-mode .nav-link:hover,body.light-mode .nav-link.active { color: #00d4ff !important; }
-body.light-mode .typed,body.light-mode .projects-title,body.light-mode .services-title,
-body.light-mode .about-title,body.light-mode .contact-title,body.light-mode .faq-title,body.light-mode .legal-title {
-  background: linear-gradient(135deg,#1a1a1a 0%,#00d4ff 50%,#0099ff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-body.light-mode p,body.light-mode span,body.light-mode div,body.light-mode li,
-body.light-mode a,body.light-mode label { color: rgba(26,26,26,0.8) !important; }
-body.light-mode h1,body.light-mode h2,body.light-mode h3,body.light-mode h4,
-body.light-mode h5,body.light-mode h6 { color: #1a1a1a !important; }
-body.light-mode .project-card,body.light-mode .service-card,body.light-mode .info-card,
-body.light-mode .faq-item,body.light-mode .legal-card,body.light-mode .skill-category,
-body.light-mode .process-step,body.light-mode .contact-form {
-  background: rgba(255,255,255,0.9);
-  border-color: rgba(0,212,255,0.3);
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-}
-body.light-mode .trust-number {
-  background: linear-gradient(135deg,#1a1a1a,#00d4ff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-body.light-mode .form-label { color: #1a1a1a !important; }
-body.light-mode .form-input,body.light-mode .form-textarea {
-  background: rgba(240,240,245,0.8);
-  border-color: rgba(0,212,255,0.3);
-  color: #1a1a1a !important;
-}
-body.light-mode .glowing-btn,body.light-mode .project-link,body.light-mode .service-link,
-body.light-mode .form-button,body.light-mode .faq-cta-btn,body.light-mode .featured-btn,
-body.light-mode .cta-btn,body.light-mode .load-more-btn {
-  color: #ffffff !important;
-  background: linear-gradient(135deg,#00d4ff,#0099ff) !important;
-  border-color: #00d4ff !important;
-}
-body.light-mode .filter-btn {
-  background: rgba(0,212,255,0.15) !important;
-  border-color: rgba(0,212,255,0.4) !important;
-  color: #1a1a1a !important;
-}
-body.light-mode .filter-btn:hover,body.light-mode .filter-btn.active {
-  background: linear-gradient(135deg,#00d4ff,#0099ff) !important;
-  color: #ffffff !important;
-}
-body.light-mode .tech-tag,body.light-mode .tech-tag-large {
-  background: rgba(0,212,255,0.2) !important;
-  border-color: rgba(0,212,255,0.5) !important;
-  color: #1a1a1a !important;
-}
-body.light-mode .footer {
-  background: linear-gradient(180deg,rgba(240,240,245,0.95) 0%,rgba(255,255,255,0.98) 100%);
-  border-top-color: rgba(0,212,255,0.3);
-}
-body.light-mode .scroll-to-top-btn {
-  background: linear-gradient(135deg,rgba(0,212,255,0.2),rgba(0,153,255,0.1)) !important;
-  border-color: rgba(0,212,255,0.5) !important;
-  color: #1a1a1a !important;
-}
-body.light-mode .cookie-settings-panel,body.light-mode .accessibility-panel {
-  background: rgba(255,255,255,0.98) !important;
-  border-color: rgba(0,212,255,0.4) !important;
-}
-body.light-mode .cookie-settings-header,body.light-mode .accessibility-header {
-  background: rgba(255,255,255,0.98) !important;
-  border-bottom-color: rgba(0,212,255,0.3) !important;
-}
-body.light-mode .cookie-settings-header h3,body.light-mode .accessibility-header h3 { color: #1a1a1a !important; }
-body.light-mode .cookie-option { background: rgba(0,212,255,0.08) !important; border-color: rgba(0,212,255,0.3) !important; }
-body.light-mode .close-btn { color: #1a1a1a !important; }
-body.light-mode .close-btn:hover { color: #00d4ff !important; }
-body.light-mode .cookie-btn.primary { background: linear-gradient(135deg,#00d4ff,#0099ff) !important; color: #ffffff !important; }
-body.light-mode .cookie-btn.secondary { background: rgba(0,212,255,0.15) !important; border-color: rgba(0,212,255,0.5) !important; color: #1a1a1a !important; }
-body.light-mode .logo-hero { filter: drop-shadow(0 0 30px rgba(0,153,255,0.5)) !important; }

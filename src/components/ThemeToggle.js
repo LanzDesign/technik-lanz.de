@@ -1,72 +1,33 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import "./ThemeToggle.css";
 
-const THEMES = [
-  { key: "dark",     label: "dark",     icon: "●" },
-  { key: "light",    label: "light",    icon: "○" },
-  { key: "terminal", label: "terminal", icon: "_" },
-];
-
 const ThemeToggle = () => {
-  const [theme, setTheme] = useState("dark");
-  const [open, setOpen] = useState(false);
-  const ref = useRef(null);
+  const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
     const saved = localStorage.getItem("theme") || "dark";
-    applyTheme(saved);
-    setTheme(saved);
+    const dark = saved !== "light";
+    setIsDark(dark);
+    document.body.classList.toggle("light-mode", !dark);
   }, []);
 
-  useEffect(() => {
-    const handler = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
-
-  const applyTheme = (t) => {
-    document.body.classList.remove("light-mode", "terminal-mode");
-    if (t === "light")    document.body.classList.add("light-mode");
-    if (t === "terminal") document.body.classList.add("terminal-mode");
+  const toggle = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.body.classList.toggle("light-mode", !next);
+    localStorage.setItem("theme", next ? "dark" : "light");
   };
-
-  const switchTheme = (t) => {
-    applyTheme(t);
-    setTheme(t);
-    localStorage.setItem("theme", t);
-    setOpen(false);
-  };
-
-  const current = THEMES.find((t) => t.key === theme) || THEMES[0];
 
   return (
-    <div className="theme-picker" ref={ref}>
-      <button
-        className={`theme-toggle theme-toggle--${theme}`}
-        onClick={() => setOpen((o) => !o)}
-        aria-label="Theme wechseln"
-        title={`Aktuell: ${theme}`}
-      >
-        <span className="theme-toggle__icon">{current.icon}</span>
-      </button>
-
-      {open && (
-        <div className="theme-menu">
-          <div className="theme-menu__label">// theme</div>
-          {THEMES.map((t) => (
-            <button
-              key={t.key}
-              className={`theme-menu__item${theme === t.key ? " theme-menu__item--active" : ""}`}
-              onClick={() => switchTheme(t.key)}
-            >
-              <span className="theme-menu__item-icon">{t.icon}</span>
-              {t.label}
-              {theme === t.key && <span className="theme-menu__item-cursor">_</span>}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+    <button
+      className={`theme-toggle theme-toggle--${isDark ? "dark" : "light"}`}
+      onClick={toggle}
+      aria-label="Theme wechseln"
+      title={isDark ? "light mode" : "dark mode"}
+    >
+      <span className="theme-toggle__icon">{isDark ? "○" : "●"}</span>
+      <span className="theme-toggle__label">{isDark ? "light" : "dark"}</span>
+    </button>
   );
 };
 

@@ -7,7 +7,7 @@ import Impressum from "./components/Impressum";
 import Datenschutz from "./components/Datenschutz";
 import AGB from "./components/AGB";
 import "./App.css";
-import "./terminal-theme.css";
+import "./ci-design.css";
 import logoImage from "./assets/logo.png";
 import CookieBanner from "./components/CookieBanner";
 import CookieSettings from "./components/CookieSettings";
