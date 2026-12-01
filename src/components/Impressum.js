@@ -158,14 +158,9 @@ const Impressum = () => {
               bereitgestellt von der TARIFCHECK24 GmbH, Zollstr. 11b, 21465
               Wentorf bei Hamburg (powered by TARIFCHECK24 GmbH).
             </p>
-            {["dsl", "mobilfunk"].map((k) =>
-              werbemittel[k] && werbemittel[k].impressum ? (
-                <div
-                  key={k}
-                  dangerouslySetInnerHTML={{ __html: werbemittel[k].impressum }}
-                />
-              ) : null
-            )}
+            {[...new Set(["dsl", "mobilfunk"].map((k) => werbemittel[k] && werbemittel[k].impressum).filter(Boolean))].map((html) => (
+              <div key={html} dangerouslySetInnerHTML={{ __html: html }} />
+            ))}
           </div>
 
           <div className="legal-footer">

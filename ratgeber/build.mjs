@@ -16,6 +16,7 @@ const SPARTEN = { dsl: "DSL- und Glasfaser-Tarife", mobilfunk: "Handytarife" };
 const ZIELSEITE = { dsl: "/ratgeber/glasfaser/", mobilfunk: "/ratgeber/mobilfunk/" };
 
 // ---------- Werbemittel ----------
+const linkUrl = (key) => WM[key]?.direktlink?.match(/https?:\/\/[^\s"'<>]+/)?.[0] || null;
 function rechner(key) {
   const code = WM[key]?.rechner;
   const titel = SPARTEN[key];
@@ -26,6 +27,14 @@ function rechner(key) {
         <p>Der Vergleichsrechner für ${titel} wird von einem externen Anbieter geladen. Dabei können Cookies gesetzt und Daten an den Anbieter übertragen werden (siehe <a href="/datenschutz">Datenschutz</a>).</p>
         <button type="button" class="btn wm-laden">Rechner laden</button>
         <label><input type="checkbox" class="wm-immer"> Externe Vergleichsrechner künftig automatisch laden</label>
+      </div>`
+    : linkUrl(key)
+    ? `<!-- TODO CHECK24 CODE: ${key}.rechner (Direktlink als Ersatz) -->
+      <div class="wm-platz">
+        <p><strong>Tarife für Ihre Adresse vergleichen</strong></p>
+        <p>Der Vergleich zeigt nach Eingabe Ihrer Daten, welche ${titel} verfügbar sind.</p>
+        <a class="btn" href="${esc(linkUrl(key))}" rel="sponsored nofollow noopener" target="_blank">${titel} vergleichen →</a>
+        <p style="margin-top:10px;font-size:.8rem">Der Vergleich öffnet sich in einem neuen Tab bei CHECK24.</p>
       </div>`
     : `<!-- TODO CHECK24 CODE: ${key}.rechner -->
       <div class="wm-platz">
@@ -55,8 +64,8 @@ function stoerer(key, text) {
 
 function direktlink(key, text) {
   const code = WM[key]?.direktlink;
-  const m = code && code.match(/https?:\/\/[^\s"'<>]+/);
-  if (!m) return `<!-- TODO CHECK24 CODE: ${key}.direktlink --><a href="${ZIELSEITE[key]}#vergleich">${text}</a>`;
+  const m = code && [linkUrl(key)];
+  if (!m || !m[0]) return `<!-- TODO CHECK24 CODE: ${key}.direktlink --><a href="${ZIELSEITE[key]}#vergleich">${text}</a>`;
   return `<a href="${esc(m[0])}" rel="sponsored nofollow noopener" target="_blank">${text}</a>`;
 }
 

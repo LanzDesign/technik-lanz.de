@@ -30,6 +30,7 @@
       alt.parentNode.replaceChild(neu, alt);
     });
     ziel.querySelectorAll("iframe").forEach(function (f) { f.setAttribute("loading", "lazy"); });
+    ziel.querySelectorAll("a").forEach(function (a) { a.setAttribute("rel", "sponsored nofollow noopener"); a.setAttribute("target", "_blank"); });
     box.classList.add("wm-aktiv");
   }
 
