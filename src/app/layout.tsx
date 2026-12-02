@@ -29,12 +29,26 @@ const Marke = ({ hell = false }: { hell?: boolean }) => (
 )
 
 // LocalBusiness mit Angaben aus dem Impressum (NAP)
+const ORTE = ['Offenburg', 'Oberkirch', 'Appenweier', 'Willstätt', 'Gengenbach', 'Schutterwald', 'Neuried', 'Kehl', 'Lahr']
 const LOCAL_BUSINESS = {
-  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'Technik-Lanz', url: 'https://technik-lanz.de/',
-  image: 'https://technik-lanz.de/logo.png', telephone: '+49-174-263-8614', email: BETRIEB.email,
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': 'https://technik-lanz.de/#betrieb',
+  name: 'Technik-Lanz', alternateName: 'Technik-Lanz – IT-Hilfe Offenburg', url: 'https://technik-lanz.de/',
+  description: 'IT-Hilfe vor Ort in Offenburg und Umgebung: PC-Hilfe, WLAN und Router einrichten, Drucker, Datensicherung, Smartphone und Tablet. Dazu Ratgeber und Vergleiche für Internet- und Handytarife.',
+  image: 'https://technik-lanz.de/logo.png', logo: 'https://technik-lanz.de/logo.png',
+  telephone: '+49-174-263-8614', email: BETRIEB.email,
   founder: { '@type': 'Person', name: BETRIEB.inhaber },
   address: { '@type': 'PostalAddress', streetAddress: BETRIEB.strasse, postalCode: '77656', addressLocality: 'Offenburg', addressRegion: 'Baden-Württemberg', addressCountry: 'DE' },
-  areaServed: [{ '@type': 'City', name: 'Offenburg' }, { '@type': 'City', name: 'Lahr' }, { '@type': 'AdministrativeArea', name: 'Ortenaukreis' }],
+  geo: { '@type': 'GeoCoordinates', latitude: 48.4721, longitude: 7.9416 },
+  areaServed: [...ORTE.map((n) => ({ '@type': 'City', name: n })), { '@type': 'AdministrativeArea', name: 'Ortenaukreis' }],
+  knowsAbout: ['WLAN einrichten', 'Mesh-WLAN', 'Router einrichten', 'Glasfaser', 'DSL', 'PC-Hilfe', 'Windows', 'Datensicherung', 'Drucker einrichten', 'Smartphone einrichten'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog', name: 'IT-Hilfe vor Ort',
+    itemListElement: [
+      ['PC-Hilfe', '/it-hilfe/pc-hilfe-offenburg/'], ['WLAN einrichten', '/it-hilfe/wlan-einrichten-offenburg/'],
+      ['Router einrichten', '/it-hilfe/router-einrichten-offenburg/'], ['Kostenlose telefonische Ersteinschätzung', '/it-hilfe/'],
+    ].map(([n, u]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, url: 'https://technik-lanz.de' + u } })),
+  },
+  contactPoint: { '@type': 'ContactPoint', telephone: '+49-174-263-8614', email: BETRIEB.email, contactType: 'customer service', availableLanguage: ['de'], areaServed: 'DE' },
   sameAs: ['https://github.com/LanzDesign', 'https://facebook.com/techniklanz', 'https://instagram.com/technik.lanz', 'https://youtube.com/@techniklanz'],
 }
 
@@ -91,19 +105,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p className="fuss-titel">Region Ortenau</p>
               <ul>
                 <li><Link href="/ratgeber/ortenau/">Breitband Ortenau</Link></li><li><Link href="/ratgeber/ortenau/offenburg/">Offenburg</Link></li>
-                <li><Link href="/ratgeber/ortenau/oberkirch/">Oberkirch</Link></li><li><Link href="/it-hilfe/">IT-Hilfe vor Ort</Link></li>
+                <li><Link href="/ratgeber/ortenau/oberkirch/">Oberkirch</Link></li><li><Link href="/ratgeber/ortenau/kehl/">Kehl</Link></li>
+                <li><Link href="/ratgeber/ortenau/lahr/">Lahr</Link></li>
               </ul>
             </div>
             <div>
-              <p className="fuss-titel">Mehr</p>
+              <p className="fuss-titel">IT-Hilfe</p>
               <ul>
-                <li><a href={`${WEBGUARD}/`}>Strom, Gas &amp; Reise: WebGuard Pro</a></li>
-                <li><Link href="/werbehinweis/">Werbehinweis</Link></li><li><Link href="/impressum/">Impressum</Link></li>
-                <li><Link href="/datenschutz/">Datenschutz</Link></li>
+                <li><Link href="/it-hilfe/pc-hilfe-offenburg/">PC-Hilfe Offenburg</Link></li>
+                <li><Link href="/it-hilfe/wlan-einrichten-offenburg/">WLAN einrichten</Link></li>
+                <li><Link href="/it-hilfe/router-einrichten-offenburg/">Router einrichten</Link></li>
+                <li><a href={`${WEBGUARD}/`}>Strom, Gas &amp; Reise ↗</a></li>
               </ul>
             </div>
           </div>
-          <p className="fuss-unten">© {new Date().getFullYear()} Technik-Lanz, Offenburg · Alle Ratgebertexte sind eigene Inhalte. Vergleichsrechner powered by TARIFCHECK24 GmbH.</p>
+          <p className="fuss-unten">© {new Date().getFullYear()} Technik-Lanz, Offenburg · <Link href="/impressum/">Impressum</Link> · <Link href="/datenschutz/">Datenschutz</Link> · <Link href="/werbehinweis/">Werbehinweis</Link> · Alle Ratgebertexte sind eigene Inhalte. Vergleichsrechner powered by TARIFCHECK24 GmbH.</p>
         </footer>
       </body>
     </html>

@@ -3,7 +3,7 @@
 // Unbelegte Fakten: als <!-- TODO ... --> markieren, nicht sichtbar behaupten.
 
 export const SITE = 'https://technik-lanz.de'
-export const STAND = '2026-12-01'
+export const STAND = '2026-12-02'
 export const BETRIEB = {
   name: 'Technik-Lanz', inhaber: 'Daniel Lanz', ort: 'Offenburg',
   strasse: 'Vogelbeerweg 5', plzOrt: '77656 Offenburg', telefon: '+49 174 263 8614', email: 'info@technik-lanz.de',
@@ -25,6 +25,7 @@ export type Seite = {
   inhalt: string
   faq?: [string, string][]
   weiter?: string[]
+  service?: string
 }
 
 const R: Crumb = { name: 'Ratgeber', path: '/ratgeber/' }
@@ -39,7 +40,7 @@ export const seiten: Seite[] = [
     h1: "Ratgeber: Internet & Mobilfunk",
     kurz: "Ratgeber", crumbs: [R],
     inhalt: `
-<p class="lead">Ich bin IT-Dienstleister in Offenburg und richte täglich Router, WLAN-Netze und Telefonanlagen ein. Dabei bekomme ich immer wieder dieselben Fragen gestellt: Lohnt sich Glasfaser? Reicht DSL noch? Welcher Handytarif passt? Die Antworten habe ich hier gesammelt – so, wie ich sie auch meinen Kunden gebe.</p>
+<p class="lead">Ich bin IT-Dienstleister in Offenburg. Rund um Internet und Handy stellen sich immer wieder dieselben Fragen: Lohnt sich Glasfaser? Reicht DSL noch? Welcher Handytarif passt? Aus der Praxis mit Routern, WLAN und Netzwerken weiß ich, worauf es dabei ankommt – die Antworten habe ich hier verständlich zusammengefasst.</p>
 
 <h2>Themen</h2>
 <div class="karten">
@@ -96,8 +97,8 @@ export const seiten: Seite[] = [
   <li><strong>Freischaltung:</strong> Erst dann läuft Ihr Tarif. Planen Sie die Kündigung des alten Anschlusses entsprechend.</li>
 </ol>
 
-<div class="box"><h3>Praxistipp aus der Installation</h3>
-<p>Der Abschlusspunkt landet meist dort, wo die Leitung ins Haus kommt – oft im Keller oder Hauswirtschaftsraum. Damit das WLAN im ganzen Haus funktioniert, sollte vorher geplant werden, wie das Signal in die Wohnräume kommt: per LAN-Kabel, Mesh-System oder Powerline. Diese Frage wird bei der Bestellung fast nie gestellt und sorgt hinterher für die meisten Beschwerden.</p></div>
+<div class="box"><h3>Praxistipp</h3>
+<p>Der Abschlusspunkt landet meist dort, wo die Leitung ins Haus kommt – oft im Keller oder Hauswirtschaftsraum. Damit das WLAN im ganzen Haus funktioniert, sollte vorher geplant werden, wie das Signal in die Wohnräume kommt: per LAN-Kabel, Mesh-System oder Powerline. Diese Frage wird bei der Bestellung oft vergessen und sorgt hinterher für Ärger.</p></div>
 
 <h2>Worauf Sie beim Glasfaser-Tarif achten sollten</h2>
 <ul>
@@ -227,7 +228,7 @@ export const seiten: Seite[] = [
     kurz: "Geschwindigkeit messen", teaser: "Richtig messen, Rechte nutzen", crumbs: [R, { name: "Geschwindigkeit messen", path: "/ratgeber/internetgeschwindigkeit-messen/" }],
     weiter: ["/ratgeber/dsl/", "/ratgeber/glasfaser/"],
     inhalt: `
-<p class="lead">„Das Internet ist so langsam“ ist der Satz, den ich als IT-Dienstleister am häufigsten höre. In mehr als der Hälfte der Fälle liegt es nicht am Anschluss, sondern am WLAN oder an einem alten Gerät. So finden Sie heraus, woran es wirklich liegt.</p>
+<p class="lead">„Das Internet ist so langsam“ – hinter diesem Satz steckt erstaunlich oft nicht der Anschluss, sondern das WLAN oder ein älteres Gerät. Aus der Praxis weiß ich: Mit der richtigen Messung lässt sich das schnell klären. So finden Sie heraus, woran es wirklich liegt.</p>
 
 <h2>Schritt 1: Richtig messen</h2>
 <ol>
@@ -257,7 +258,7 @@ export const seiten: Seite[] = [
   <li>Alte Geräte mit WLAN-Standard 802.11n bremsen das Netz; aktuelle Geräte nutzen Wi-Fi 6 oder neuer.</li>
   <li>Bei Störungen durch Nachbarnetze den Kanal wechseln oder das 5-GHz-Band bevorzugen.</li>
 </ul>
-<p>Wenn Sie in Offenburg oder der Ortenau wohnen und das WLAN einfach nicht in den Griff bekommen: Das ist genau die Art von Problem, die ich vor Ort löse.</p>
+<p>Wenn Sie in Offenburg oder der Ortenau wohnen und das WLAN einfach nicht in den Griff bekommen: Genau dabei helfe ich vor Ort – die erste Einschätzung am Telefon ist kostenlos.</p>
 `,
     faq: [
       ["Welche Werte sind beim Speedtest normal?", "Per LAN-Kabel sollten Sie regelmäßig nah an die vertraglich zugesicherte Geschwindigkeit kommen. Per WLAN sind deutlich niedrigere Werte normal, vor allem durch Wände hindurch."],
@@ -274,7 +275,7 @@ export const seiten: Seite[] = [
     kurz: "Region Ortenau", teaser: "Breitbandausbau im Ortenaukreis", crumbs: [R, O],
     weiter: ["/ratgeber/glasfaser/", "/ratgeber/mobilfunk/"],
     inhalt: `
-<p class="lead">Der Ortenaukreis ist einer der flächengrößten Landkreise in Baden-Württemberg – mit dichten Städten in der Rheinebene und weit verzweigten Schwarzwaldtälern. Entsprechend unterschiedlich ist die Internetversorgung. Als IT-Dienstleister aus Offenburg sehe ich das jeden Tag: Zwischen zwei Nachbarorten können Welten liegen.</p>
+<p class="lead">Der Ortenaukreis ist einer der flächengrößten Landkreise in Baden-Württemberg – mit dichten Städten in der Rheinebene und weit verzweigten Schwarzwaldtälern. Entsprechend unterschiedlich ist die Internetversorgung. Zwischen zwei Nachbarorten können dabei Welten liegen.</p>
 
 <h2>Wie der Ausbau organisiert ist</h2>
 <p>Für den geförderten Ausbau haben die Kommunen die <strong>Breitband Ortenau GmbH &amp; Co. KG</strong> gegründet. Sie übernimmt für die beteiligten Städte und Gemeinden die Rolle der Infrastrukturträgerin, baut also das Netz dort, wo sich ein Ausbau für private Unternehmen allein nicht rechnet. Den Betrieb und die Vermarktung der Internetanschlüsse im geförderten Landkreisnetz übernimmt Vodafone als Partner.</p>
@@ -296,8 +297,10 @@ export const seiten: Seite[] = [
 <div class="karten">
   <a class="karte" href="/ratgeber/ortenau/offenburg/"><strong>Offenburg</strong><span>Kreisstadt, Bahnknoten, Sitz von Technik-Lanz</span></a>
   <a class="karte" href="/ratgeber/ortenau/oberkirch/"><strong>Oberkirch</strong><span>Renchtal: geförderter Ausbau in mehreren Phasen</span></a>
+  <a class="karte" href="/ratgeber/ortenau/kehl/"><strong>Kehl</strong><span>Telekom-Ausbau in den Ortsteilen bis 2028</span></a>
+  <a class="karte" href="/ratgeber/ortenau/lahr/"><strong>Lahr</strong><span>Telekom baut seit 2025 in Kernstadt und drei Stadtteilen</span></a>
 </div>
-<!-- TODO weitere Ortsseiten: Lahr, Kehl, Achern, Gengenbach, Ettenheim, Haslach, Hausach, Wolfach – erst mit belegten Fakten (Gemeinde-Website / Breitband Ortenau) anlegen. -->
+<!-- TODO weitere Ortsseiten: Achern, Gengenbach, Ettenheim, Haslach, Hausach, Wolfach – erst mit belegten Fakten (Gemeinde-Website / Breitband Ortenau) anlegen. -->
 
 <h2>Mobilfunk in Tal und Ebene</h2>
 <p>In der Rheinebene ist die Mobilfunkversorgung meist gut. In den engen Schwarzwaldtälern – Kinzigtal, Renchtal, Harmersbachtal – hängt der Empfang dagegen stark vom Netz und vom genauen Standort ab. Wer dort wohnt oder pendelt, sollte das Netz nach eigener Erfahrung wählen und nicht nur nach dem Preis. Mehr dazu im <a href="/ratgeber/mobilfunk/">Mobilfunk-Ratgeber</a>.</p>
@@ -317,7 +320,7 @@ export const seiten: Seite[] = [
     kurz: "Offenburg", teaser: "Kreisstadt, Bahnknoten, Sitz von Technik-Lanz", crumbs: [R, O, { name: "Offenburg", path: "/ratgeber/ortenau/offenburg/" }],
     weiter: ["/ratgeber/ortenau/", "/ratgeber/glasfaser/", "/ratgeber/mobilfunk/"],
     inhalt: `
-<p class="lead">Offenburg ist nicht nur die Kreisstadt der Ortenau, sondern auch mein eigener Standort. Viele meiner Kunden kommen aus der Kernstadt und den Ortsteilen – deshalb kenne ich die typischen Fragen hier besonders gut.</p>
+<p class="lead">Offenburg ist nicht nur die Kreisstadt der Ortenau, sondern auch mein eigener Standort. Hier bin ich am schnellsten vor Ort – und kenne die Stadt mit ihren Ortschaften aus eigener Erfahrung.</p>
 
 <h2>Glasfaser in Offenburg: wer baut aus?</h2>
 <p>In Offenburg treffen mehrere Ausbauwege aufeinander. Die Telekom ist in der Stadt seit Langem aktiv: Bereits 2011 kündigte sie an, gemeinsam mit der Stadt und Wohnungsunternehmen rund 13.000 Haushalte in der Oststadt, im Nordwesten und im Südwesten an ihr Glasfasernetz anzubinden. Heute betreibt sie eine eigene Ausbauseite für Offenburg mit Adressprüfung.</p>
@@ -337,8 +340,11 @@ export const seiten: Seite[] = [
 <h2>Homeoffice in Offenburg</h2>
 <p>Viele Offenburger arbeiten zumindest teilweise von zu Hause, etwa für Arbeitgeber in Straßburg, Karlsruhe oder Freiburg. Für Videokonferenzen zählt vor allem der Upload. Wer noch über VDSL angebunden ist, sollte prüfen, ob in der eigenen Straße schon Glasfaser angeboten wird – der Unterschied im Upload ist enorm.</p>
 
-<div class="box"><h3>Hilfe vor Ort</h3>
-<p>Router einrichten, WLAN im ganzen Haus, Netzwerk für Praxis oder Büro: Als IT-Dienstleister mit Sitz in Offenburg komme ich auch persönlich vorbei.</p></div>
+<h2>Festnetznummer und Vorwahl 0781</h2>
+<p>Offenburg hat die Vorwahl 0781. Wechseln Sie den Anbieter oder steigen Sie auf Glasfaser um, können Sie Ihre Festnetznummer innerhalb des Ortsnetzes mitnehmen – auch bei einem Umzug innerhalb von Offenburg. Wichtig: die Rufnummernmitnahme im Auftrag ausdrücklich angeben.</p>
+
+<div class="box"><h3>Hilfe vor Ort in Offenburg</h3>
+<p>Router einrichten, WLAN im ganzen Haus, PC-Hilfe: Als IT-Dienstleister mit Sitz in Offenburg komme ich persönlich vorbei. Die erste Einschätzung am Telefon ist kostenlos, werktags melde ich mich innerhalb von 24 Stunden. <a href="/it-hilfe/">Mehr zur IT-Hilfe</a></p></div>
 
 {{rechner:dsl}}
 `,
@@ -375,6 +381,12 @@ export const seiten: Seite[] = [
 <h2>Ortsteile im Tal und auf der Höhe</h2>
 <p>Zu Oberkirch gehören neben der Kernstadt mehrere Ortsteile, darunter Bottenau, Butschbach, Haslach, Nußbach, Ödsbach, Ringelbach, Stadelhofen, Tiergarten und Zusenhofen. <!-- TODO: Ortsteilliste mit oberkirch.de abgleichen --> Gerade bei Höfen und Streulagen in den Seitentälern sind die Wege lang – genau dort schafft der geförderte Ausbau den größten Fortschritt, weil sich ein Ausbau allein auf Unternehmensrechnung kaum lohnt.</p>
 
+<h2>Festnetznummer und Vorwahl 07802</h2>
+<p>Oberkirch hat die Vorwahl 07802. Beim Umstieg auf Glasfaser oder einem Anbieterwechsel bleibt Ihre Festnetznummer erhalten, wenn Sie die Rufnummernmitnahme im Auftrag angeben und im selben Ortsnetz bleiben.</p>
+
+<h2>Hilfe bei der Einrichtung</h2>
+<p>Oberkirch gehört zu meinem Einsatzgebiet rund um Offenburg. Ist der Glasfaseranschluss da, richte ich Router und WLAN bei Ihnen ein – die erste Einschätzung am Telefon ist kostenlos. <a href="/it-hilfe/">Mehr zur IT-Hilfe</a></p>
+
 <h2>Mobilfunk im Renchtal</h2>
 <p>Im Talboden ist der Empfang meist ordentlich, in Seitentälern und an Hanglagen schwankt er je nach Netz deutlich. Wer im Renchtal wohnt, sollte das Netz nach eigener Erfahrung auswählen und für das Homeoffice auf einen stabilen Festnetzanschluss setzen statt auf mobiles Internet.</p>
 
@@ -390,42 +402,272 @@ export const seiten: Seite[] = [
   // ───────────────────────── Startseite (Inhalt in src/app/page.tsx) ─────────────────────────
   {
     path: '/', typ: 'start', stand: STAND, prio: 1,
-    title: 'Internet, Handy & Fixkosten vergleichen – Technik-Lanz Offenburg',
-    description: 'DSL, Glasfaser und Handytarife verständlich erklärt und fair verglichen – vom IT-Betrieb aus Offenburg. Dazu Strom, Gas und Reise über unser Partnerportal WebGuard Pro.',
-    h1: 'Schneller surfen, günstiger telefonieren – mit Rat vom IT-Profi',
+    title: 'IT-Hilfe Offenburg: PC, WLAN & Router – und Internet vergleichen',
+    description: 'PC-Hilfe, WLAN und Router einrichten in Offenburg und Umgebung. Kostenlose telefonische Ersteinschätzung, Rückmeldung in 24 h (Mo–Fr). Dazu DSL, Glasfaser & Handytarife vergleichen.',
+    h1: 'IT-Hilfe in Offenburg – und der passende Internet- und Handytarif',
+    faq: [
+      ['Wer hilft beim WLAN einrichten in Offenburg?', 'Technik-Lanz von Daniel Lanz aus Offenburg richtet WLAN, Router und PCs vor Ort ein – in Offenburg und im Umkreis von etwa 15 bis 20 Kilometern. Die erste Einschätzung am Telefon ist kostenlos, eine Rückmeldung kommt werktags innerhalb von 24 Stunden.'],
+      ['Was kostet IT-Hilfe bei Technik-Lanz?', 'Die telefonische Ersteinschätzung (10–15 Minuten) ist kostenlos. Danach gibt es ein transparentes Angebot vorab: Abrechnung nach Aufwand oder ein vereinbarter Festpreis.'],
+      ['In welchen Orten ist Technik-Lanz vor Ort?', 'In Offenburg und im direkten Umkreis, zum Beispiel Oberkirch, Appenweier, Willstätt, Gengenbach, Schutterwald und Neuried. Kehl und Lahr nach Absprache.'],
+      ['Wie finde ich heraus, ob es an meiner Adresse Glasfaser gibt?', 'Über die Verfügbarkeitsprüfung der Anbieter oder einen Tarifvergleich mit Ihrer Adresse. Für Offenburg, Oberkirch, Kehl und Lahr gibt es eigene Ratgeberseiten zum Ausbaustand.'],
+    ],
     crumbs: [], inhalt: '',
   },
 
-  // ───────────────────────── IT-Hilfe ─────────────────────────
+  // ───────────────────────── Kehl ─────────────────────────
   {
-    path: '/it-hilfe/', typ: 'artikel', stand: STAND, prio: 0.6,
-    title: 'IT-Hilfe in Offenburg: Router, WLAN, Netzwerk & Websites | Technik-Lanz',
-    description: 'Router einrichten, WLAN im ganzen Haus, Netzwerk für Büro und Praxis, Websites: persönliche IT-Hilfe von Technik-Lanz in Offenburg und der Ortenau.',
-    h1: 'IT-Hilfe vor Ort in Offenburg und der Ortenau',
-    kurz: 'IT-Hilfe vor Ort', teaser: 'Router, WLAN, Netzwerk, Websites', crumbs: [{ name: 'IT-Hilfe', path: '/it-hilfe/' }],
-    weiter: ['/ratgeber/internetgeschwindigkeit-messen/', '/ratgeber/glasfaser/'],
+    path: '/ratgeber/ortenau/kehl/', typ: 'artikel', stand: STAND, prio: 0.7,
+    title: 'Glasfaser in Kehl: Telekom-Ausbau in den Ortsteilen bis 2028 | Technik-Lanz',
+    description: 'Glasfaser in Kehl: Kernstadt und Insel sind erschlossen, seit Mai 2026 baut die Telekom in Bodersweier, Kork, Goldscheuer und weiteren Ortsteilen. Stand, Tipps, Vergleich.',
+    h1: 'Glasfaser und Internet in Kehl',
+    kurz: 'Kehl', teaser: 'Telekom-Ausbau in den Ortsteilen bis 2028', crumbs: [R, O, { name: 'Kehl', path: '/ratgeber/ortenau/kehl/' }],
+    weiter: ['/ratgeber/ortenau/', '/ratgeber/glasfaser/', '/ratgeber/mobilfunk/'],
     inhalt: `
-<p class="lead">Der neue Tarif ist gebucht, aber das WLAN reicht nicht bis ins Kinderzimmer? Der Router steht im Keller, und im Büro bricht die Videokonferenz ab? Dafür gibt es Technik-Lanz: persönliche IT-Hilfe aus Offenburg.</p>
+<p class="lead">Kehl liegt direkt am Rhein gegenüber von Straßburg – und gehört beim Glasfaserausbau zu den Städten in der Ortenau, in denen sich gerade besonders viel tut. Nach der Kernstadt sind jetzt die Ortsteile an der Reihe.</p>
 
-<h2>Wobei ich helfe</h2>
+<div class="antwort"><p class="antwort-frage">Gibt es in Kehl Glasfaser?</p>
+<p>Ja. In Kehl hat die Telekom bereits die Kernstadt und den Bereich „Insel“ mit Glasfaser erschlossen. Seit Mai 2026 baut sie in den Ortsteilen Bodersweier, Goldscheuer mit Marlen, Kittersburg, Hohnhurst, Kork, Neumühl, Odelshofen, Querbach und Sundheim aus. Laut Stadt Kehl sollen rund 10.500 weitere Haushalte erreicht werden, Abschluss geplant bis Ende 2028.</p></div>
+
+<h2>Ausbau in mehreren Etappen</h2>
+<ul>
+  <li><strong>Ab 2020:</strong> geförderter Ausbau durch die Telekom in Auenheim, Leutesheim und Zierolshofen (rund 2.500 Haushalte).</li>
+  <li><strong>Ab 2022:</strong> eigenwirtschaftlicher Ausbau der Telekom in der Kernstadt und auf der „Insel“.</li>
+  <li><strong>Seit Mai 2026:</strong> Ausbau in den übrigen Ortsteilen, begonnen mit einem Spatenstich in Bodersweier. Laut Stadt Kehl rund 10.500 zusätzliche Haushalte, Fertigstellung bis Ende 2028 geplant.</li>
+</ul>
+<p>Die Stadt Kehl informiert auf ihrer Website über den Ausbau. Ob Ihre Adresse schon versorgt ist oder in welchem Bauabschnitt sie liegt, zeigt die Verfügbarkeitsprüfung der Telekom.</p>
+
+{{stoerer:dsl|Wohnen Sie in Kehl? Der Vergleich zeigt, welche Internettarife an Ihrer Adresse schon buchbar sind – auch DSL und Kabel als Übergang.}}
+
+<h2>Was das für Sie bedeutet</h2>
+<p>Liegt Ihre Straße in einem Ortsteil, der gerade ausgebaut wird, lohnt sich der Blick auf die Vertragslaufzeit: Wer jetzt einen neuen DSL-Vertrag über 24 Monate abschließt, kann womöglich nicht sofort auf Glasfaser umsteigen, wenn der Anschluss fertig ist. Ein Tarif mit kurzer Laufzeit hält Ihnen die Tür offen.</p>
+
+<h2>Grenznah: Mobilfunk in Kehl</h2>
+<p>Direkt am Rhein bucht sich das Smartphone gelegentlich ins französische Netz ein. Innerhalb der EU surfen Sie dort zu Inlandskonditionen – wer aber Probleme mit der Verbindung hat, sollte in den Einstellungen das deutsche Netz fest auswählen. Mehr dazu im <a href="/ratgeber/mobilfunk/">Mobilfunk-Ratgeber</a>.</p>
+
+<h2>Festnetznummer und Vorwahl 07851</h2>
+<p>Kehl hat die Vorwahl 07851. Bei einem Anbieterwechsel oder dem Umstieg auf Glasfaser können Sie Ihre Festnetznummer mitnehmen, solange Sie im selben Ortsnetz bleiben. Geben Sie die Rufnummernmitnahme im Auftrag ausdrücklich an.</p>
+
+<h2>Hilfe bei der Einrichtung</h2>
+<p>Ich sitze in Offenburg. Für Kehl biete ich die Einrichtung von Router und WLAN wegen der Fahrtzeit nach Absprache an – die erste Einschätzung am Telefon ist kostenlos. Mehr unter <a href="/it-hilfe/">IT-Hilfe</a>.</p>
+
+{{rechner:dsl}}
+`,
+    faq: [
+      ['Wann bekommt mein Ortsteil in Kehl Glasfaser?', 'Die Telekom baut seit Mai 2026 in Bodersweier, Goldscheuer mit Marlen, Kittersburg, Hohnhurst, Kork, Neumühl, Odelshofen, Querbach und Sundheim aus. Die Fertigstellung ist laut Stadt Kehl bis Ende 2028 geplant. Den Stand für Ihre Adresse zeigt die Verfügbarkeitsprüfung der Telekom.'],
+      ['Ist die Kehler Kernstadt schon mit Glasfaser versorgt?', 'Laut Telekom und Stadt Kehl sind Kernstadt und der Bereich „Insel“ bereits ausgebaut. Ob Ihre Adresse buchbar ist, zeigt die Verfügbarkeitsprüfung.'],
+      ['Kann ich meine Kehler Festnetznummer behalten?', 'Ja, beim Anbieterwechsel innerhalb des Ortsnetzes 07851 können Sie Ihre Rufnummer mitnehmen. Geben Sie das im Auftrag an.'],
+    ],
+  },
+
+  // ───────────────────────── Lahr ─────────────────────────
+  {
+    path: '/ratgeber/ortenau/lahr/', typ: 'artikel', stand: STAND, prio: 0.7,
+    title: 'Glasfaser in Lahr: Telekom-Ausbau und Stand in den Stadtteilen | Technik-Lanz',
+    description: 'Glasfaser in Lahr/Schwarzwald: Die Telekom baut seit 2025 in Kernstadt, Kippenheimweiler, Langenwinkel und Hugsweier aus. Hintergrund, Stand und Tipps für den Tarif.',
+    h1: 'Glasfaser und Internet in Lahr',
+    kurz: 'Lahr', teaser: 'Telekom-Ausbau seit 2025', crumbs: [R, O, { name: 'Lahr', path: '/ratgeber/ortenau/lahr/' }],
+    weiter: ['/ratgeber/ortenau/', '/ratgeber/ortenau/offenburg/', '/ratgeber/glasfaser/'],
+    inhalt: `
+<p class="lead">Lahr hat beim Glasfaserausbau eine bewegte Geschichte hinter sich: Ein Anbieter stieg aus, ein anderer sprang ein. Inzwischen wird gebaut – aber nicht überall gleichzeitig.</p>
+
+<div class="antwort"><p class="antwort-frage">Wie ist der Stand beim Glasfaserausbau in Lahr?</p>
+<p>In Lahr baut die Deutsche Telekom seit Februar 2025 eigenwirtschaftlich Glasfaser in Teilen der Kernstadt sowie in Kippenheimweiler, Langenwinkel und Hugsweier aus; als Ziel hatte sie Ende 2027 genannt. Für die übrigen Gebiete ist ein geförderter Ausbau vorgesehen. Ob Ihre Adresse dabei ist, zeigt die Verfügbarkeitsprüfung der Telekom. (Stand der Quellen: 2025)</p></div>
+<!-- TODO: Aktuellen Stand 2026 (Gemeinderatsbeschluss geförderter Ausbau, Deutsche Glasfaser) bei lahr.de prüfen. -->
+
+<h2>Wie es dazu kam</h2>
+<ul>
+  <li><strong>Anfang 2024:</strong> Die Deutsche Glasfaser stieg aus dem geplanten Ausbau in Lahr aus.</li>
+  <li><strong>Danach:</strong> Die Telekom kündigte an, Teile von Lahr eigenwirtschaftlich auszubauen.</li>
+  <li><strong>Februar 2025:</strong> Start der Telekom-Arbeiten in Teilen der Kernstadt; Kippenheimweiler, Langenwinkel und Hugsweier folgen.</li>
+  <li><strong>Übrige Gebiete:</strong> Hierfür ist ein geförderter Ausbau vorgesehen. Die Gesamtkosten wurden mit rund 40 Millionen Euro angegeben, bei einem städtischen Eigenanteil von etwa vier Millionen Euro.</li>
+</ul>
+<p>Die Stadt Lahr informiert auf ihrer Website unter „Telekommunikation“ über den Ausbau und verweist für die Adressprüfung auf die Telekom.</p>
+
+{{stoerer:dsl|Welche Tarife sind an Ihrer Lahrer Adresse heute schon verfügbar? Der Vergleich zeigt es – auch für Straßen, in denen Glasfaser noch kommt.}}
+
+<h2>Tipp für Stadtteile ohne Glasfaser-Termin</h2>
+<p>Liegt Ihr Stadtteil noch nicht im Ausbau, ist ein DSL- oder Kabeltarif mit kurzer Laufzeit die flexibelste Lösung. So können Sie wechseln, sobald Glasfaser verfügbar ist. Worauf Sie bei DSL achten sollten, erklärt der <a href="/ratgeber/dsl/">DSL-Ratgeber</a>.</p>
+
+<h2>Festnetznummer und Vorwahl 07821</h2>
+<p>Lahr hat die Vorwahl 07821. Beim Wechsel zu Glasfaser oder zu einem anderen Anbieter können Sie Ihre Festnetznummer innerhalb des Ortsnetzes mitnehmen.</p>
+
+<h2>Hilfe bei der Einrichtung</h2>
+<p>Technik-Lanz sitzt in Offenburg. In Lahr helfe ich bei Router- und WLAN-Einrichtung wegen der Fahrtzeit nach Absprache – die erste Einschätzung am Telefon ist kostenlos. Mehr unter <a href="/it-hilfe/">IT-Hilfe</a>. Zu Strom und Gas in Lahr gibt es eine eigene Seite bei <a href="https://webguard-pro.de/region-ortenau/lahr/">WebGuard Pro</a>.</p>
+
+{{rechner:dsl}}
+`,
+    faq: [
+      ['Wo baut die Telekom in Lahr Glasfaser?', 'Laut Stadt Lahr seit Februar 2025 in Teilen der Kernstadt sowie in Kippenheimweiler, Langenwinkel und Hugsweier. Für die übrigen Gebiete ist ein geförderter Ausbau vorgesehen.'],
+      ['Warum hat Lahr später Glasfaser bekommen als andere Städte?', 'Die Deutsche Glasfaser ist Anfang 2024 aus dem geplanten Ausbau ausgestiegen. Danach hat die Telekom angekündigt, Teile der Stadt eigenwirtschaftlich auszubauen.'],
+      ['Kann ich in Lahr meine Festnetznummer behalten?', 'Ja, innerhalb des Ortsnetzes 07821 können Sie Ihre Rufnummer beim Anbieterwechsel mitnehmen.'],
+    ],
+  },
+
+  // ───────────────────────── IT-Hilfe (Leistungsseiten) ─────────────────────────
+  {
+    path: '/it-hilfe/', typ: 'hub', stand: STAND, prio: 0.9, service: 'IT-Service vor Ort',
+    title: 'IT-Hilfe Offenburg: PC, WLAN & Router vor Ort | Technik-Lanz',
+    description: 'IT-Hilfe in Offenburg und Umgebung: PC-Hilfe, WLAN einrichten, Router und Drucker. Kostenlose telefonische Ersteinschätzung, Rückmeldung innerhalb 24 h (Mo–Fr).',
+    h1: 'IT-Hilfe in Offenburg: PC, WLAN und Router – persönlich vor Ort',
+    kurz: 'IT-Hilfe vor Ort', teaser: 'PC, WLAN, Router, Drucker in Offenburg', crumbs: [{ name: 'IT-Hilfe', path: '/it-hilfe/' }],
+    weiter: ['/it-hilfe/pc-hilfe-offenburg/', '/it-hilfe/wlan-einrichten-offenburg/', '/it-hilfe/router-einrichten-offenburg/'],
+    inhalt: `
+<p class="lead">Der PC ist langsam, das WLAN reicht nicht bis ins Kinderzimmer, der neue Router will nicht? Technik-Lanz ist Ihr persönlicher IT-Ansprechpartner in Offenburg – für Privathaushalte, Vereine und kleine Büros.</p>
+
+<div class="antwort"><p class="antwort-frage">Wer hilft in Offenburg bei PC-, WLAN- und Router-Problemen?</p>
+<p>Technik-Lanz von Daniel Lanz aus Offenburg (Vogelbeerweg 5) hilft vor Ort in Offenburg und im Umkreis von etwa 15 bis 20 Kilometern bei PC-Problemen, WLAN-Einrichtung, Routern und Druckern. Die erste Einschätzung am Telefon (10–15 Minuten) ist kostenlos, eine Rückmeldung kommt werktags innerhalb von 24 Stunden.</p></div>
+
+{{kontakt}}
+
+<h2>Leistungen</h2>
 <div class="karten">
-  <div class="karte"><strong>Router &amp; Anschluss</strong><span>Einrichten nach Anbieterwechsel, Glasfaser-Modem, Telefonie, Rufnummern</span></div>
-  <div class="karte"><strong>WLAN im ganzen Haus</strong><span>Mesh-Systeme, Access Points, LAN-Verkabelung, Funklöcher beseitigen</span></div>
-  <div class="karte"><strong>Netzwerk für Büro &amp; Praxis</strong><span>Router, Switches, Gastnetz, Drucker, Datensicherung</span></div>
-  <div class="karte"><strong>Websites</strong><span>Moderne, schnelle Websites für kleine Unternehmen und Vereine</span></div>
+  <a class="karte" href="/it-hilfe/pc-hilfe-offenburg/"><strong>PC-Hilfe</strong><span>Windows einrichten, langsamer PC, Drucker, Datensicherung, Smartphone und Tablet</span></a>
+  <a class="karte" href="/it-hilfe/wlan-einrichten-offenburg/"><strong>WLAN einrichten</strong><span>Mesh-WLAN, Access Points, Funklöcher im ganzen Haus beseitigen</span></a>
+  <a class="karte" href="/it-hilfe/router-einrichten-offenburg/"><strong>Router einrichten</strong><span>Anbieterwechsel, Glasfaser-Modem, Telefonie, Gastnetz</span></a>
+  <div class="karte"><strong>Websites</strong><span>Schlanke, schnelle Websites für kleine Unternehmen und Vereine</span></div>
 </div>
 
 <h2>So läuft es ab</h2>
 <ol>
-  <li><strong>Kurz anrufen oder schreiben</strong> und das Problem schildern.</li>
-  <li><strong>Einschätzung:</strong> Vieles lässt sich schon am Telefon klären. Wenn nicht, vereinbaren wir einen Termin.</li>
-  <li><strong>Vor Ort oder per Fernwartung</strong> – in Offenburg und der Ortenau.</li>
+  <li><strong>Anrufen oder schreiben:</strong> Schildern Sie kurz das Problem. Werktags (Mo–Fr) melde ich mich innerhalb von 24 Stunden.</li>
+  <li><strong>Kostenlose Ersteinschätzung am Telefon:</strong> In 10 bis 15 Minuten klären wir, was los ist – manches lässt sich dabei schon lösen.</li>
+  <li><strong>Transparentes Angebot vorab:</strong> Abrechnung nach Aufwand oder zu einem Festpreis, den wir nach dem Gespräch vereinbaren. Keine Überraschungen auf der Rechnung.</li>
+  <li><strong>Termin vor Ort oder Fernwartung</strong> – so, wie es für Sie am einfachsten ist.</li>
 </ol>
 
-<h2>Kontakt</h2>
-<p>Telefon: <a href="tel:+491742638614">+49 174 263 8614</a><br>E-Mail: <a href="mailto:info@technik-lanz.de">info@technik-lanz.de</a></p>
-<p>Neuer Internetvertrag nötig? Im <a href="/ratgeber/glasfaser/">Glasfaser-Ratgeber</a> und im <a href="/ratgeber/dsl/">DSL-Ratgeber</a> erkläre ich, worauf es ankommt.</p>
+<h2>Einsatzgebiet</h2>
+<p>Vor Ort bin ich in <strong>Offenburg</strong> und im direkten Umkreis von etwa 15 bis 20 Kilometern: Oberkirch, Appenweier, Willstätt, Gengenbach, Schutterwald, Neuried und die Offenburger Ortschaften. <strong>Kehl und Lahr</strong> sind wegen der Fahrtzeit nach Absprache möglich. Vieles lässt sich außerdem per Fernwartung erledigen.</p>
 `,
+    faq: [
+      ['Was kostet die IT-Hilfe von Technik-Lanz?', 'Die erste Einschätzung am Telefon (10–15 Minuten) ist kostenlos. Danach erhalten Sie ein transparentes Angebot vorab: Abrechnung nach Aufwand oder ein vereinbarter Festpreis.'],
+      ['Wie schnell bekomme ich eine Rückmeldung?', 'An Werktagen (Montag bis Freitag) innerhalb von 24 Stunden.'],
+      ['Kommen Sie auch nach Kehl oder Lahr?', 'Der Schwerpunkt liegt auf Offenburg und dem Umkreis von etwa 15 bis 20 Kilometern. Kehl und Lahr sind wegen der Fahrtzeit nach Absprache möglich.'],
+      ['Helfen Sie auch per Fernwartung?', 'Ja, viele Probleme an PC und Router lassen sich per Fernwartung lösen. Ob das bei Ihnen passt, klären wir in der kostenlosen Ersteinschätzung.'],
+    ],
+  },
+  {
+    path: '/it-hilfe/pc-hilfe-offenburg/', typ: 'artikel', stand: STAND, prio: 0.9, service: 'PC-Hilfe',
+    title: 'PC-Hilfe Offenburg: Windows, Drucker, Datensicherung | Technik-Lanz',
+    description: 'PC-Hilfe in Offenburg vor Ort: Windows einrichten, langsamen PC beschleunigen, Drucker, Datensicherung, Smartphone und Tablet. Kostenlose telefonische Ersteinschätzung.',
+    h1: 'PC-Hilfe in Offenburg: Windows, Drucker, Datensicherung',
+    kurz: 'PC-Hilfe Offenburg', teaser: 'Windows, Drucker, langsamer PC, Datensicherung',
+    crumbs: [{ name: 'IT-Hilfe', path: '/it-hilfe/' }, { name: 'PC-Hilfe', path: '/it-hilfe/pc-hilfe-offenburg/' }],
+    weiter: ['/it-hilfe/wlan-einrichten-offenburg/', '/it-hilfe/router-einrichten-offenburg/', '/ratgeber/internetgeschwindigkeit-messen/'],
+    inhalt: `
+<p class="lead">Der Computer startet ewig, der Drucker druckt nicht, das neue Notebook muss eingerichtet werden? PC-Hilfe von Technik-Lanz gibt es in Offenburg und Umgebung direkt bei Ihnen zu Hause – verständlich erklärt und ohne Fachchinesisch.</p>
+
+<div class="antwort"><p class="antwort-frage">Wer hilft in Offenburg, wenn der PC Probleme macht?</p>
+<p>Technik-Lanz aus Offenburg bietet PC-Hilfe vor Ort: Windows einrichten, langsame Computer beschleunigen, Drucker anschließen, Datensicherung einrichten sowie Smartphones und Tablets einrichten. Die erste Einschätzung am Telefon ist kostenlos; danach gibt es ein transparentes Angebot vorab – nach Aufwand oder zum vereinbarten Festpreis.</p></div>
+
+{{kontakt}}
+
+<h2>Wobei ich bei PC und Co. helfe</h2>
+<ul>
+  <li><strong>Windows einrichten:</strong> neuer PC oder Notebook, Benutzerkonten, Updates, wichtige Programme, Übernahme der Daten vom alten Gerät.</li>
+  <li><strong>Langsamer PC:</strong> Ursachen finden – überfüllte Festplatte, Autostart-Programme, veraltete Hardware – und beheben. Oft bringt eine SSD statt Festplatte am meisten.</li>
+  <li><strong>Drucker:</strong> einrichten per WLAN oder USB, Scannen auf den PC, Druck vom Handy.</li>
+  <li><strong>Datensicherung:</strong> automatische Sicherung auf externe Festplatte oder NAS, damit Fotos und Dokumente bei einem Defekt nicht verloren sind.</li>
+  <li><strong>Smartphone und Tablet:</strong> Einrichtung, Datenübernahme vom alten Gerät, E-Mail-Konten, WhatsApp-Sicherung.</li>
+  <li><strong>E-Mail und Konten:</strong> Postfächer einrichten, Passwörter sicher verwalten.</li>
+</ul>
+
+<h2>Typische Fragen vorab</h2>
+<p><strong>Lohnt sich die Reparatur noch?</strong> Das klären wir in der kostenlosen Ersteinschätzung. Bei sehr alten Geräten ist ein neues manchmal günstiger als stundenlange Fehlersuche – das sage ich Ihnen ehrlich.</p>
+<p><strong>Was ist mit meinen Daten?</strong> Bevor ich etwas verändere, sichern wir gemeinsam die wichtigen Daten. Zugangsdaten notiere ich nicht und gebe sie nicht weiter.</p>
+
+<h2>Einsatzgebiet</h2>
+<p>Vor Ort bin ich in <strong>Offenburg</strong> und im direkten Umkreis von etwa 15 bis 20 Kilometern: Oberkirch, Appenweier, Willstätt, Gengenbach, Schutterwald, Neuried und die Offenburger Ortschaften. <strong>Kehl und Lahr</strong> sind wegen der Fahrtzeit nach Absprache möglich. Vieles lässt sich außerdem per Fernwartung erledigen.</p>
+`,
+    faq: [
+      ['Kommt die PC-Hilfe nach Hause?', 'Ja, in Offenburg und im Umkreis von etwa 15 bis 20 Kilometern komme ich zu Ihnen. Kehl und Lahr nach Absprache. Manches geht auch per Fernwartung.'],
+      ['Was kostet die PC-Hilfe?', 'Die telefonische Ersteinschätzung (10–15 Minuten) ist kostenlos. Danach bekommen Sie vorab ein transparentes Angebot – nach Aufwand oder zu einem vereinbarten Festpreis.'],
+      ['Können Sie meinen langsamen PC schneller machen?', 'Oft ja. Häufige Ursachen sind volle Festplatten, viele Autostart-Programme oder eine alte Festplatte statt SSD. Was bei Ihrem Gerät sinnvoll ist, klären wir vorab.'],
+      ['Richten Sie auch Smartphones und Tablets ein?', 'Ja, inklusive Datenübernahme vom alten Gerät und Einrichtung von E-Mail-Konten.'],
+    ],
+  },
+  {
+    path: '/it-hilfe/wlan-einrichten-offenburg/', typ: 'artikel', stand: STAND, prio: 0.9, service: 'WLAN einrichten',
+    title: 'WLAN einrichten in Offenburg: Mesh & Funklöcher beheben | Technik-Lanz',
+    description: 'WLAN einrichten in Offenburg: Funklöcher beseitigen, Mesh-WLAN und Access Points im ganzen Haus. Kostenlose telefonische Ersteinschätzung, Rückmeldung in 24 h (Mo–Fr).',
+    h1: 'WLAN einrichten in Offenburg: stabiles Internet im ganzen Haus',
+    kurz: 'WLAN einrichten', teaser: 'Mesh-WLAN, Access Points, Funklöcher',
+    crumbs: [{ name: 'IT-Hilfe', path: '/it-hilfe/' }, { name: 'WLAN einrichten', path: '/it-hilfe/wlan-einrichten-offenburg/' }],
+    weiter: ['/it-hilfe/router-einrichten-offenburg/', '/ratgeber/internetgeschwindigkeit-messen/', '/ratgeber/glasfaser/'],
+    inhalt: `
+<p class="lead">Im Wohnzimmer geht alles, im Obergeschoss bricht das Video ab? Das liegt selten am Tarif, sondern meist am WLAN. Ich plane und richte in Offenburg und Umgebung WLAN so ein, dass es dort ankommt, wo Sie es brauchen.</p>
+
+<div class="antwort"><p class="antwort-frage">Wer hilft beim WLAN einrichten in Offenburg?</p>
+<p>Technik-Lanz aus Offenburg richtet WLAN in Häusern, Wohnungen und kleinen Büros ein: Router richtig platzieren, Mesh-Systeme oder per Kabel angebundene Access Points einrichten und Funklöcher beseitigen. Die erste Einschätzung am Telefon ist kostenlos, eine Rückmeldung gibt es werktags innerhalb von 24 Stunden.</p></div>
+
+{{kontakt}}
+
+<h2>Warum das WLAN nicht überall ankommt</h2>
+<ul>
+  <li><strong>Standort des Routers:</strong> Im Keller, im Schrank oder hinter dem Fernseher verliert das Signal viel Reichweite.</li>
+  <li><strong>Bauweise:</strong> Stahlbeton, Fußbodenheizung und dicke Altbauwände dämpfen das Funksignal stark.</li>
+  <li><strong>Repeater am falschen Platz:</strong> Ein Repeater, der selbst kaum Empfang hat, halbiert die Geschwindigkeit eher.</li>
+  <li><strong>Alte Geräte:</strong> Ältere WLAN-Standards bremsen das ganze Netz.</li>
+</ul>
+
+<h2>So richte ich Ihr WLAN ein</h2>
+<ol>
+  <li><strong>Messen:</strong> Wo ist das Signal stark, wo bricht es ein?</li>
+  <li><strong>Planen:</strong> Mesh-System, Access Point mit LAN-Kabel oder Powerline – je nach Haus und Budget.</li>
+  <li><strong>Einrichten:</strong> ein WLAN-Name für das ganze Haus, sichere Passwörter, auf Wunsch ein Gastnetz.</li>
+  <li><strong>Prüfen:</strong> Abschlussmessung in allen wichtigen Räumen.</li>
+</ol>
+<p>Sie wollen erst selbst prüfen, ob es am WLAN oder am Anschluss liegt? Dazu habe ich eine Anleitung geschrieben: <a href="/ratgeber/internetgeschwindigkeit-messen/">Internetgeschwindigkeit richtig messen</a>.</p>
+
+<h2>Einsatzgebiet</h2>
+<p>Vor Ort bin ich in <strong>Offenburg</strong> und im direkten Umkreis von etwa 15 bis 20 Kilometern: Oberkirch, Appenweier, Willstätt, Gengenbach, Schutterwald, Neuried und die Offenburger Ortschaften. <strong>Kehl und Lahr</strong> sind wegen der Fahrtzeit nach Absprache möglich. Vieles lässt sich außerdem per Fernwartung erledigen.</p>
+`,
+    faq: [
+      ['Was hilft gegen Funklöcher im WLAN?', 'Meist ein besserer Router-Standort und ein Mesh-System oder per Kabel angebundene Access Points. Repeater helfen nur, wenn sie selbst guten Empfang haben.'],
+      ['Brauche ich für besseres WLAN einen neuen Tarif?', 'In vielen Fällen nicht. Wenn das Internet per LAN-Kabel schnell ist, aber per WLAN langsam, liegt das Problem im Heimnetz.'],
+      ['Was kostet es, das WLAN einrichten zu lassen?', 'Die Ersteinschätzung am Telefon ist kostenlos. Danach erhalten Sie ein transparentes Angebot vorab – nach Aufwand oder als vereinbarter Festpreis. Geräte wie Mesh-Systeme kommen gegebenenfalls hinzu.'],
+    ],
+  },
+  {
+    path: '/it-hilfe/router-einrichten-offenburg/', typ: 'artikel', stand: STAND, prio: 0.9, service: 'Router einrichten',
+    title: 'Router einrichten in Offenburg: Anbieterwechsel & Glasfaser | Technik-Lanz',
+    description: 'Router einrichten in Offenburg: nach Anbieterwechsel, für Glasfaser, Telefonie und Gastnetz. Kostenlose telefonische Ersteinschätzung, Rückmeldung in 24 h (Mo–Fr).',
+    h1: 'Router einrichten in Offenburg: nach Wechsel, für Glasfaser, mit Telefonie',
+    kurz: 'Router einrichten', teaser: 'Anbieterwechsel, Glasfaser, Telefonie',
+    crumbs: [{ name: 'IT-Hilfe', path: '/it-hilfe/' }, { name: 'Router einrichten', path: '/it-hilfe/router-einrichten-offenburg/' }],
+    weiter: ['/it-hilfe/wlan-einrichten-offenburg/', '/ratgeber/glasfaser/', '/ratgeber/dsl/'],
+    inhalt: `
+<p class="lead">Neuer Anbieter, neuer Router, und am Umstellungstag geht nichts mehr? Ich richte Router in Offenburg und Umgebung ein – mit Internet, Telefonie und WLAN, damit nach dem Wechsel alles sofort läuft.</p>
+
+<div class="antwort"><p class="antwort-frage">Wer richtet in Offenburg einen Router ein?</p>
+<p>Technik-Lanz aus Offenburg richtet Router nach einem Anbieterwechsel oder für einen neuen Glasfaseranschluss ein: Zugangsdaten, Telefonie mit Rufnummernübernahme, WLAN und Gastnetz. Die erste Einschätzung am Telefon ist kostenlos, eine Rückmeldung kommt werktags innerhalb von 24 Stunden.</p></div>
+
+{{kontakt}}
+
+<h2>Wann sich Hilfe lohnt</h2>
+<ul>
+  <li><strong>Anbieterwechsel:</strong> neue Zugangsdaten, Telefonie, Rufnummern – am Umstellungstag soll alles laufen.</li>
+  <li><strong>Glasfaser-Anschluss:</strong> Glasfaser-Modem (ONT) und Router richtig verbinden, WLAN dorthin bringen, wo es gebraucht wird.</li>
+  <li><strong>Eigener Router:</strong> Sie dürfen einen eigenen Router verwenden. Ich richte ihn für Ihren Anschluss ein.</li>
+  <li><strong>Telefonie:</strong> Festnetztelefone und Telefonanlagen am Router anmelden.</li>
+  <li><strong>Sicherheit:</strong> Firmware aktualisieren, Standardpasswörter ändern, Gastnetz für Besucher.</li>
+</ul>
+
+<h2>Gut vorbereitet zum Termin</h2>
+<ul>
+  <li>Zugangsdaten bzw. Auftragsbestätigung des Anbieters</li>
+  <li>Datum der Freischaltung</li>
+  <li>Bisherige WLAN-Daten, wenn sie gleich bleiben sollen</li>
+</ul>
+<p>Sie suchen noch einen passenden Tarif? In meinen Ratgebern zu <a href="/ratgeber/glasfaser/">Glasfaser</a> und <a href="/ratgeber/dsl/">DSL &amp; Kabel</a> erkläre ich, worauf es ankommt.</p>
+
+<h2>Einsatzgebiet</h2>
+<p>Vor Ort bin ich in <strong>Offenburg</strong> und im direkten Umkreis von etwa 15 bis 20 Kilometern: Oberkirch, Appenweier, Willstätt, Gengenbach, Schutterwald, Neuried und die Offenburger Ortschaften. <strong>Kehl und Lahr</strong> sind wegen der Fahrtzeit nach Absprache möglich. Vieles lässt sich außerdem per Fernwartung erledigen.</p>
+`,
+    faq: [
+      ['Können Sie meinen Router am Tag der Umstellung einrichten?', 'Wenn Sie früh genug Bescheid geben, planen wir den Termin passend zur Freischaltung. Werktags melde ich mich innerhalb von 24 Stunden.'],
+      ['Darf ich einen eigenen Router verwenden?', 'Ja, in Deutschland gilt die Routerfreiheit. Wichtig ist, dass der Router zu Ihrem Anschluss passt, etwa zu Glasfaser oder Kabel.'],
+      ['Nehmen Sie auch die Telefonie in Betrieb?', 'Ja, inklusive Anmeldung der Telefone und Prüfung, ob die übernommenen Rufnummern funktionieren.'],
+    ],
   },
 
   // ───────────────────────── Rechtliches ─────────────────────────
@@ -517,7 +759,8 @@ export const seiteFuer = (path: string) => seiten.find((x) => x.path === path)
 export const ICON: Record<string, string> = {
   '/ratgeber/': 'ratgeber', '/ratgeber/glasfaser/': 'glasfaser', '/ratgeber/dsl/': 'dsl', '/ratgeber/mobilfunk/': 'handy',
   '/ratgeber/internetgeschwindigkeit-messen/': 'tacho', '/ratgeber/ortenau/': 'region',
-  '/ratgeber/ortenau/offenburg/': 'region', '/ratgeber/ortenau/oberkirch/': 'region', '/it-hilfe/': 'werkzeug',
+  '/ratgeber/ortenau/offenburg/': 'region', '/ratgeber/ortenau/oberkirch/': 'region', '/ratgeber/ortenau/kehl/': 'region', '/ratgeber/ortenau/lahr/': 'region',
+  '/it-hilfe/': 'werkzeug', '/it-hilfe/pc-hilfe-offenburg/': 'monitor', '/it-hilfe/wlan-einrichten-offenburg/': 'dsl', '/it-hilfe/router-einrichten-offenburg/': 'werkzeug',
 }
 
 export const KERNPUNKTE: Record<string, string[]> = {
@@ -550,5 +793,30 @@ export const KERNPUNKTE: Record<string, string[]> = {
     'Nach Phase 4 soll Oberkirch vollständig mit Glasfaser versorgt sein.',
     'Im geförderten Netz ist Vodafone Partner für Betrieb und Vermarktung.',
     'Fristen für den kostenlosen Hausanschluss beachten.',
+  ],
+  '/ratgeber/ortenau/kehl/': [
+    'Kernstadt und „Insel“ sind laut Telekom bereits mit Glasfaser erschlossen.',
+    'Seit Mai 2026 Ausbau in neun Ortsteilen, Abschluss geplant bis Ende 2028.',
+    'Im Ausbaugebiet lieber kurze Vertragslaufzeiten wählen.',
+  ],
+  '/ratgeber/ortenau/lahr/': [
+    'Die Telekom baut seit Februar 2025 in Kernstadt, Kippenheimweiler, Langenwinkel und Hugsweier.',
+    'Die Deutsche Glasfaser ist Anfang 2024 ausgestiegen.',
+    'Für die übrigen Gebiete ist ein geförderter Ausbau vorgesehen.',
+  ],
+  '/it-hilfe/pc-hilfe-offenburg/': [
+    'Vor Ort in Offenburg und im Umkreis von 15–20 km, Kehl und Lahr nach Absprache.',
+    'Kostenlose telefonische Ersteinschätzung (10–15 Minuten).',
+    'Transparentes Angebot vorab: nach Aufwand oder vereinbarter Festpreis.',
+  ],
+  '/it-hilfe/wlan-einrichten-offenburg/': [
+    'Funklöcher liegen meist am WLAN, nicht am Tarif.',
+    'Mesh oder Access Points je nach Haus und Budget.',
+    'Rückmeldung werktags innerhalb von 24 Stunden.',
+  ],
+  '/it-hilfe/router-einrichten-offenburg/': [
+    'Einrichtung passend zum Freischalttermin des neuen Anbieters.',
+    'Internet, Telefonie, WLAN und Gastnetz in einem Termin.',
+    'Kostenlose telefonische Ersteinschätzung vorab.',
   ],
 }

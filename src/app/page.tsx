@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
-import { SchemaScript, Karte } from '@/components/SeitenAnsicht'
+import { SchemaScript, Karte, Kontakt } from '@/components/SeitenAnsicht'
 import { seiteFuer, WEBGUARD } from '@/content/seiten'
 
 const s = seiteFuer('/')!
@@ -17,7 +17,7 @@ const INTERN = [
   { path: '/ratgeber/glasfaser/', icon: 'glasfaser', name: 'Glasfaser', text: 'Echte Glasfaser finden und buchen' },
   { path: '/ratgeber/dsl/', icon: 'dsl', name: 'DSL & Kabel', text: 'Mehr Tempo oder weniger zahlen' },
   { path: '/ratgeber/mobilfunk/', icon: 'handy', name: 'Handytarif', text: 'SIM-only, Netz, Datenvolumen' },
-  { path: '/ratgeber/internetgeschwindigkeit-messen/', icon: 'tacho', name: 'Speedtest', text: 'Kommt an, was Sie bezahlen?' },
+  { path: '/it-hilfe/', icon: 'werkzeug', name: 'IT-Hilfe vor Ort', text: 'PC, WLAN, Router in Offenburg' },
 ]
 const PARTNER = [
   { path: '/strom/', icon: 'strom', name: 'Strom' },
@@ -27,7 +27,7 @@ const PARTNER = [
   { path: '/pauschalreise/', icon: 'pauschalreise', name: 'Pauschalreise' },
   { path: '/mietwagen/', icon: 'mietwagen', name: 'Mietwagen' },
 ]
-const VERTRAUEN = ['Kostenlos und unverbindlich', 'Ratgeber vom IT-Profi', 'Rechner laden erst nach Ihrer Zustimmung', 'Persönlich erreichbar in Offenburg']
+const VERTRAUEN = ['Ersteinschätzung am Telefon kostenlos', 'Rückmeldung in 24 h (Mo–Fr)', 'Transparentes Angebot vorab', 'Persönlich vor Ort in Offenburg']
 
 export default function Startseite() {
   return (
@@ -36,15 +36,15 @@ export default function Startseite() {
       <section className="hero">
         <div className="hero-in">
           <div className="hero-text">
-            <p className="kicker"><Icon name="region" size={16} /> IT-Betrieb aus Offenburg</p>
-            <h1>Schneller surfen, günstiger telefonieren – <span className="hervor">mit Rat vom IT-Profi</span></h1>
+            <p className="kicker"><Icon name="region" size={16} /> IT-Hilfe aus 77656 Offenburg</p>
+            <h1>IT-Hilfe in Offenburg – <span className="hervor">und der passende Internettarif</span></h1>
             <p className="hero-lead">
-              Ich richte jeden Tag Router, WLAN und Anschlüsse ein. Hier erkläre ich, welcher Internet- und Handytarif
-              wirklich passt – und Sie vergleichen die Angebote an Ihrer Adresse direkt.
+              PC langsam, WLAN lückenhaft, neuer Router? Ich helfe vor Ort in Offenburg und Umgebung. Und wenn ein neuer
+              Internet- oder Handytarif fällig ist, vergleichen Sie hier die Angebote für Ihre Adresse.
             </p>
             <div className="hero-cta">
-              <Link className="btn btn-gross" href="/ratgeber/glasfaser/#vergleich">Internet vergleichen <Icon name="pfeil" size={18} /></Link>
-              <Link className="btn btn-hell btn-gross" href="/ratgeber/mobilfunk/#vergleich">Handytarife</Link>
+              <a className="btn btn-gross" href="tel:+491742638614"><Icon name="handy" size={18} /> Kostenlose Ersteinschätzung</a>
+              <Link className="btn btn-hell btn-gross" href="/ratgeber/glasfaser/#vergleich">Internet vergleichen</Link>
             </div>
           </div>
           <div className="hero-wahl" id="vergleichen">
@@ -93,7 +93,7 @@ export default function Startseite() {
             <div className="grund">
               <span className="badge"><Icon name="werkzeug" size={22} /></span>
               <strong>Wissen aus der Praxis</strong>
-              <p>Ich sehe jeden Tag, was hinter der Werbung steckt: echte Glasfaser oder nur VDSL, gutes WLAN oder Funkloch.</p>
+              <p>Aus der Praxis mit Routern, WLAN und PCs weiß ich, was hinter der Werbung steckt: echte Glasfaser oder nur VDSL, gutes WLAN oder Funkloch.</p>
             </div>
             <div className="grund">
               <span className="badge"><Icon name="euro" size={22} /></span>
@@ -134,6 +134,8 @@ export default function Startseite() {
             <div className="orte">
               <Link href="/ratgeber/ortenau/offenburg/">Offenburg</Link>
               <Link href="/ratgeber/ortenau/oberkirch/">Oberkirch</Link>
+              <Link href="/ratgeber/ortenau/kehl/">Kehl</Link>
+              <Link href="/ratgeber/ortenau/lahr/">Lahr</Link>
               <Link href="/ratgeber/ortenau/" className="orte-alle">Breitband in der Ortenau <Icon name="pfeil" size={16} /></Link>
             </div>
           </div>
@@ -150,14 +152,28 @@ export default function Startseite() {
         <div className="block-in it-band">
           <div>
             <h2 style={{ marginTop: 0 }}>Tarif gebucht – und jetzt?</h2>
-            <p>Der beste Tarif nützt nichts, wenn das WLAN nicht bis ins Wohnzimmer reicht. Als IT-Dienstleister in Offenburg richte ich Router, Mesh-WLAN und Netzwerke ein – zu Hause, im Büro und in der Praxis.</p>
+            <p>Der beste Tarif nützt nichts, wenn das WLAN nicht bis ins Wohnzimmer reicht. Als IT-Dienstleister in Offenburg richte ich Router, WLAN und PCs ein – zu Hause und im kleinen Büro.</p>
             <Link className="btn" href="/it-hilfe/">IT-Hilfe vor Ort <Icon name="pfeil" size={18} /></Link>
           </div>
           <ul className="it-liste">
-            <li><span className="badge"><Icon name="dsl" size={20} /></span>Router und Glasfaser-Modem einrichten</li>
-            <li><span className="badge"><Icon name="glasfaser" size={20} /></span>WLAN im ganzen Haus</li>
-            <li><span className="badge"><Icon name="werkzeug" size={20} /></span>Netzwerk für Büro und Praxis</li>
+            <li><span className="badge"><Icon name="monitor" size={20} /></span><Link href="/it-hilfe/pc-hilfe-offenburg/">PC-Hilfe: Windows, Drucker, Datensicherung</Link></li>
+            <li><span className="badge"><Icon name="dsl" size={20} /></span><Link href="/it-hilfe/wlan-einrichten-offenburg/">WLAN einrichten im ganzen Haus</Link></li>
+            <li><span className="badge"><Icon name="werkzeug" size={20} /></span><Link href="/it-hilfe/router-einrichten-offenburg/">Router einrichten nach Anbieterwechsel</Link></li>
           </ul>
+        </div>
+      </section>
+
+      <section className="block">
+        <div className="block-in schmal">
+          <h2 className="block-titel">Einsatzgebiet und häufige Fragen</h2>
+          <div className="antwort">
+            <p className="antwort-frage">Wer hilft in Offenburg bei PC, WLAN und Router?</p>
+            <p>Technik-Lanz von Daniel Lanz (Vogelbeerweg 5, 77656 Offenburg) hilft vor Ort in Offenburg und im Umkreis von etwa 15 bis 20 Kilometern – Oberkirch, Appenweier, Willstätt, Gengenbach, Schutterwald und Neuried. Kehl und Lahr nach Absprache. Die erste Einschätzung am Telefon ist kostenlos, eine Rückmeldung kommt werktags innerhalb von 24 Stunden.</p>
+          </div>
+          <section className="faq">
+            {s.faq!.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+          </section>
+          <Kontakt />
         </div>
       </section>
 

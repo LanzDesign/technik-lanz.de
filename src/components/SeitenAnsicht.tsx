@@ -29,8 +29,8 @@ function Rechner({ sparte }: { sparte: string }) {
       <div className="rechner-kopf">
         <span className="badge"><Icon name={sparte} size={20} /></span>
         <div>
-          <h2>{TITEL[sparte]} vergleichen</h2>
-          <p>Kostenlos und unverbindlich</p>
+          <h2>Welche {TITEL[sparte]} gibt es für Sie?</h2>
+          <p>Kostenlos, unverbindlich, in wenigen Minuten – Sie entscheiden erst danach</p>
         </div>
       </div>
       {code ? (
@@ -46,10 +46,10 @@ function Rechner({ sparte }: { sparte: string }) {
               </ul>
               {link && (
                 <a className="btn btn-gross" href={link} rel="sponsored nofollow noopener" target="_blank">
-                  {TITEL[sparte]} vergleichen <Icon name="pfeil" size={18} />
+                  Verfügbare Tarife anzeigen <Icon name="pfeil" size={18} />
                 </a>
               )}
-              {link && <p className="klein">Der Vergleich öffnet sich in einem neuen Tab bei CHECK24.</p>}
+              {link && <p className="klein">Öffnet den Vergleich von CHECK24 in einem neuen Tab. Erst dort geben Sie Ihre Daten ein.</p>}
             </div>
             {kurz && <div className="schnell-widget"><ConsentEmbed code={kurz} titel={`Schnellvergleich für ${TITEL[sparte]}`} klein /></div>}
           </div>
@@ -135,6 +135,26 @@ function direktlinks(html: string) {
   })
 }
 
+export function Kontakt() {
+  return (
+    <aside className="kontakt" id="kontakt" aria-label="Kontakt">
+      <div className="kontakt-text">
+        <p className="kontakt-titel">Kostenlose Ersteinschätzung am Telefon</p>
+        <ul className="haken">
+          <li><Icon name="check" size={18} />10–15 Minuten, kostenlos und unverbindlich</li>
+          <li><Icon name="check" size={18} />Rückmeldung innerhalb von 24 Stunden (Mo–Fr)</li>
+          <li><Icon name="check" size={18} />Transparentes Angebot vorab – nach Aufwand oder vereinbartem Festpreis</li>
+        </ul>
+      </div>
+      <div className="kontakt-knoepfe">
+        <a className="btn btn-gross" href="tel:+491742638614"><Icon name="handy" size={18} /> 0174 263 8614</a>
+        <a className="btn btn-line" href="mailto:info@technik-lanz.de?subject=Anfrage%20IT-Hilfe">E-Mail schreiben</a>
+        <p className="klein">Daniel Lanz · Technik-Lanz · Offenburg</p>
+      </div>
+    </aside>
+  )
+}
+
 function ImpressumHinweise() {
   const codes = Array.from(new Set(Object.keys(TITEL).map((k) => WMD[k]?.impressum).filter(Boolean))) as string[]
   if (!codes.length) return <Kommentar text="impressum-hinweise" />
@@ -173,6 +193,7 @@ function Inhalt({ html }: { html: string }) {
           case 'banner': return <Banner key={i} sparte={sparte} />
           case 'impressum': return <ImpressumHinweise key={i} />
           case 'widerruf': return <Widerruf key={i} />
+          case 'kontakt': return <Kontakt key={i} />
           default: return null
         }
       })}
@@ -197,6 +218,11 @@ function schema(s: Seite) {
   })
   else if (s.typ === 'start') g.push({ '@type': 'WebSite', name: 'Technik-Lanz', url: SITE + '/', inLanguage: 'de-DE', publisher })
   else g.push({ '@type': 'WebPage', name: s.h1, url: SITE + s.path, inLanguage: 'de-DE' })
+  if (s.service) g.push({
+    '@type': 'Service', name: `${s.service} in Offenburg`, serviceType: s.service, description: s.description, url: SITE + s.path,
+    provider: { '@type': 'ProfessionalService', name: BETRIEB.name, '@id': SITE + '/#betrieb' },
+    areaServed: ['Offenburg', 'Oberkirch', 'Appenweier', 'Willstätt', 'Gengenbach', 'Schutterwald', 'Neuried'].map((n) => ({ '@type': 'City', name: n })),
+  })
   if (s.faq?.length) g.push({
     '@type': 'FAQPage',
     mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
@@ -283,8 +309,8 @@ export default function SeitenAnsicht({ s }: { s: Seite }) {
               <span className="avatar avatar-gross" aria-hidden="true">DL</span>
               <div>
                 <p className="autorbox-name">{BETRIEB.inhaber}</p>
-                <p>IT-Dienstleister in Offenburg. Ich richte jeden Tag Router, WLAN und Netzwerke ein und schreibe diese Ratgeber
-                  selbst – damit Sie Verträge verstehen, bevor Sie sie abschließen. <a href="/it-hilfe/">IT-Hilfe vor Ort</a></p>
+                <p>IT-Dienstleister in Offenburg. Aus der Praxis mit Routern, WLAN und PCs weiß ich, wo es typischerweise hakt.
+                  Diese Ratgeber schreibe ich selbst – damit Sie Verträge verstehen, bevor Sie sie abschließen. <a href="/it-hilfe/">IT-Hilfe vor Ort</a></p>
               </div>
             </aside>
           )}

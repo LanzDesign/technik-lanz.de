@@ -58,10 +58,10 @@ export default function ConsentEmbed({ code, titel, klein = false }: { code: str
       {!aktiv && (
         <div className="wm-platz">
           <p>
-            Der {titel} wird von einem externen Anbieter geladen. Dabei können Cookies gesetzt und Daten an den
-            Anbieter übertragen werden (siehe <a href="/datenschutz/#vergleichsrechner">Datenschutz</a>).
+            <strong>Ein Klick genügt:</strong> Der {titel} wird erst jetzt vom Anbieter geladen – zum Schutz Ihrer Daten.
+            Dabei können Cookies gesetzt werden (<a href="/datenschutz/#vergleichsrechner">Datenschutz</a>).
           </p>
-          <button type="button" className="btn" onClick={laden}>Rechner laden</button>
+          <button type="button" className="btn" onClick={laden}>Vergleich jetzt starten</button>
           <label>
             <input type="checkbox" checked={immer} onChange={(e) => setImmer(e.target.checked)} /> Externe
             Vergleichsrechner künftig automatisch laden
