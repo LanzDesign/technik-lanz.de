@@ -34,7 +34,7 @@ Daniel Lanz, Technik-Lanz
 
 ## Fotos (wichtig für Vertrauen)
 - Ein freundliches Porträtfoto von Ihnen (Profilbild)
-- Logo <TL/> (Datei: public/logo.png)
+- Logo (L aus Ablauf-Knoten mit KI-Funke, Datei: public/logo.png, 512×512)
 - 3–5 echte Arbeitsfotos: Router-/WLAN-Installation, aufgeräumter Arbeitsplatz – **nur eigene Fotos, keine Stockbilder**
 
 ## Bewertungen – ehrlich aufbauen

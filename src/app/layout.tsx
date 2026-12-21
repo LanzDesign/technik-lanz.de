@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
+import Navigation from '@/components/Navigation'
 import ThemeToggle, { THEMA_SKRIPT } from '@/components/ThemeToggle'
 import Icon from '@/components/Icon'
 import { BETRIEB, WEBGUARD } from '@/content/seiten'
@@ -26,7 +27,12 @@ export const viewport: Viewport = {
 
 const Marke = ({ hell = false }: { hell?: boolean }) => (
   <Link href="/" className={`marke ${hell ? 'marke-hell' : ''}`}>
-    <span className="marke-zeichen" aria-hidden="true">&lt;TL/&gt;</span>
+    <svg className="marke-logo" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+      <rect width="64" height="64" rx="15" fill="#0d0f12" /><rect x=".75" y=".75" width="62.5" height="62.5" rx="14.3" fill="none" stroke="#343a44" strokeWidth="1.5" />
+      <path d="M20 16V43H36" fill="none" stroke="#ffb020" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="20" cy="16" r="4.5" fill="#ffb020" /><circle cx="20" cy="43" r="3" fill="#0d0f12" stroke="#ffb020" strokeWidth="2.5" /><circle cx="36" cy="43" r="4.5" fill="#ffb020" />
+      <path d="M46 14l2 5.2 5.2 2-5.2 2-2 5.2-2-5.2-5.2-2 5.2-2 2-5.2z" fill="#fff" />
+    </svg>
     <span><b>Technik-Lanz</b><small>KI, Automatisierung &amp; IT aus der Ortenau</small></span>
   </Link>
 )
@@ -69,16 +75,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="top">
           <div className="top-in">
             <Marke />
-            <nav aria-label="Hauptnavigation">
-              <Link href="/ki-automatisierung/">KI &amp; Automatisierung</Link>
-              <Link href="/ki-automatisierung-beispiele/">Beispiele</Link>
-              <Link href="/ki-automatisierung-ortenau/">Region</Link>
-              <Link href="/internet-handy/">Internet &amp; Handy</Link>
-              <Link href="/it-hilfe/">IT-Hilfe</Link>
-              <Link href="/faq/">FAQ</Link>
-            </nav>
-            <a className="btn btn-klein top-cta" href="/kontakt/">Erstgespräch</a>
-            <ThemeToggle />
+            <Navigation />
+            <span className="top-thema"><ThemeToggle /></span>
           </div>
         </header>
         <div id="inhalt">{children}</div>
