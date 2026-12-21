@@ -9,13 +9,13 @@ Anlegen unter https://business.google.com → „Unternehmen hinzufügen“.
 | Primäre Kategorie | Computer-Support und -Services (Google schlägt beim Tippen „Computer…“ die genaue Bezeichnung vor) |
 | Weitere Kategorien | Computerreparaturdienst, Webdesigner (nur wählen, was angeboten wird) |
 | Unternehmenstyp | **Einzugsgebiet-Unternehmen** („Ich liefere Waren und Dienstleistungen an meine Kunden aus“). Adresse Vogelbeerweg 5 wird zur Bestätigung angegeben, aber **ausgeblendet**, weil Kunden nicht zu Ihnen kommen. |
-| Einzugsgebiet | Offenburg, Oberkirch, Appenweier, Willstätt, Gengenbach, Schutterwald, Neuried (optional Kehl, Lahr – dort „nach Absprache“) |
+| Einzugsgebiet | Offenburg, Oberkirch, Appenweier, Willstätt, Gengenbach, Zell am Harmersbach, Schutterwald, Neuried (optional Kehl, Lahr – dort „nach Absprache“) |
 | Telefon | 0174 263 8614 |
 | Website | https://technik-lanz.de/it-hilfe/ (Leistungsseite statt Startseite – passt besser zur Suchanfrage) |
 | Öffnungszeiten | Nur eintragen, was Sie wirklich einhalten, z. B. Mo–Fr telefonisch erreichbar. Alternativ „Keine Öffnungszeiten“. |
 
 ## Unternehmensbeschreibung (max. 750 Zeichen – dieser Text hat ca. 640)
-Technik-Lanz ist Ihr persönlicher IT-Ansprechpartner in Offenburg. Daniel Lanz hilft Privathaushalten, Vereinen und kleinen Büros vor Ort bei PC-Problemen, beim WLAN einrichten und beim Router nach einem Anbieterwechsel – außerdem bei Druckern, Datensicherung sowie Smartphone und Tablet. Einsatzgebiet sind Offenburg und der Umkreis von etwa 15 bis 20 Kilometern, etwa Oberkirch, Appenweier, Willstätt, Gengenbach, Schutterwald und Neuried; Kehl und Lahr nach Absprache. Die erste Einschätzung am Telefon (10–15 Minuten) ist kostenlos. Werktags gibt es innerhalb von 24 Stunden eine Rückmeldung und vorab ein transparentes Angebot.
+Technik-Lanz ist Ihr persönlicher IT-Ansprechpartner in Offenburg. Daniel Lanz hilft Privathaushalten, Vereinen und kleinen Büros vor Ort bei PC-Problemen, beim WLAN einrichten und beim Router nach einem Anbieterwechsel – außerdem bei Druckern, Datensicherung sowie Smartphone und Tablet. Einsatzgebiet sind Offenburg und der Umkreis von etwa 15 bis 20 Kilometern, etwa Oberkirch, Appenweier, Willstätt, Gengenbach, Zell am Harmersbach, Schutterwald und Neuried; Kehl und Lahr nach Absprache. Die erste Einschätzung am Telefon (10–15 Minuten) ist kostenlos. Werktags gibt es innerhalb von 24 Stunden eine Rückmeldung und vorab ein transparentes Angebot.
 
 ## Leistungen (je Eintrag max. 300 Zeichen)
 1. **PC-Hilfe vor Ort** – Windows einrichten, langsamen PC beschleunigen, Programme und Updates, Datenübernahme vom alten Gerät. In Offenburg und Umgebung.

@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   authors: [{ name: 'Daniel Lanz' }],
   robots: { index: true, follow: true, 'max-image-preview': 'large' },
   openGraph: { siteName: 'Technik-Lanz', locale: 'de_DE', type: 'website', images: ['/logo.png'] },
+  twitter: { card: 'summary', images: ['/logo.png'] },
+  // Regionale Signale (wie bei huels-bodenbelaege.de)
+  other: { 'geo.region': 'DE-BW', 'geo.placename': 'Offenburg', 'geo.position': '48.4721;7.9416', ICBM: '48.4721, 7.9416' },
 }
 export const viewport: Viewport = {
   themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ffffff' }, { media: '(prefers-color-scheme: dark)', color: '#0d0f12' }],
@@ -24,28 +27,30 @@ export const viewport: Viewport = {
 const Marke = ({ hell = false }: { hell?: boolean }) => (
   <Link href="/" className={`marke ${hell ? 'marke-hell' : ''}`}>
     <span className="marke-zeichen" aria-hidden="true">&lt;TL/&gt;</span>
-    <span><b>Technik-Lanz</b><small>Internet, Handy &amp; IT aus Offenburg</small></span>
+    <span><b>Technik-Lanz</b><small>KI, Automatisierung &amp; IT aus der Ortenau</small></span>
   </Link>
 )
 
 // LocalBusiness mit Angaben aus dem Impressum (NAP)
-const ORTE = ['Offenburg', 'Oberkirch', 'Appenweier', 'Willstätt', 'Gengenbach', 'Schutterwald', 'Neuried', 'Kehl', 'Lahr']
+const ORTE = ['Offenburg', 'Lahr', 'Kehl', 'Achern', 'Oberkirch', 'Gengenbach', 'Ettenheim', 'Appenweier', 'Willstätt', 'Schutterwald', 'Neuried']
 const LOCAL_BUSINESS = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': 'https://technik-lanz.de/#betrieb',
-  name: 'Technik-Lanz', alternateName: 'Technik-Lanz – IT-Hilfe Offenburg', url: 'https://technik-lanz.de/',
-  description: 'IT-Hilfe vor Ort in Offenburg und Umgebung: PC-Hilfe, WLAN und Router einrichten, Drucker, Datensicherung, Smartphone und Tablet. Dazu Ratgeber und Vergleiche für Internet- und Handytarife.',
+  name: 'Technik-Lanz', alternateName: ['Technik-Lanz – KI & Automatisierung Ortenau', 'Technik-Lanz – IT-Hilfe Offenburg'], url: 'https://technik-lanz.de/',
+  description: 'KI-Beratung und Automatisierung für Unternehmen in Lahr, Offenburg und der Ortenau: Prozess-Check, Workflows, E-Mail- und Dokumentenautomatisierung, KI-Assistenten, Schulungen. Dazu IT-Hilfe vor Ort sowie Ratgeber und Vergleiche für Internet und Handytarife.',
   image: 'https://technik-lanz.de/logo.png', logo: 'https://technik-lanz.de/logo.png',
   telephone: '+49-174-263-8614', email: BETRIEB.email,
   founder: { '@type': 'Person', name: BETRIEB.inhaber },
   address: { '@type': 'PostalAddress', streetAddress: BETRIEB.strasse, postalCode: '77656', addressLocality: 'Offenburg', addressRegion: 'Baden-Württemberg', addressCountry: 'DE' },
   geo: { '@type': 'GeoCoordinates', latitude: 48.4721, longitude: 7.9416 },
   areaServed: [...ORTE.map((n) => ({ '@type': 'City', name: n })), { '@type': 'AdministrativeArea', name: 'Ortenaukreis' }],
-  knowsAbout: ['WLAN einrichten', 'Mesh-WLAN', 'Router einrichten', 'Glasfaser', 'DSL', 'PC-Hilfe', 'Windows', 'Datensicherung', 'Drucker einrichten', 'Smartphone einrichten'],
+  knowsAbout: ['KI-Beratung', 'Prozessautomatisierung', 'Workflow-Automatisierung', 'KI-Schulung', 'Datenschutz bei KI', 'WLAN einrichten', 'Mesh-WLAN', 'Router einrichten', 'Glasfaser', 'DSL', 'PC-Hilfe', 'Windows', 'Datensicherung', 'Drucker einrichten', 'Smartphone einrichten'],
   hasOfferCatalog: {
-    '@type': 'OfferCatalog', name: 'IT-Hilfe vor Ort',
+    '@type': 'OfferCatalog', name: 'KI, Automatisierung und IT-Hilfe',
     itemListElement: [
+      ['KI-Beratung', '/ki-beratung/'], ['Prozessautomatisierung', '/prozessautomatisierung/'], ['E-Mails und Dokumente automatisieren', '/dokumente-e-mails-automatisieren/'],
+      ['KI-Assistent und Chatbot', '/ki-assistent-chatbot/'], ['KI-Schulung', '/ki-schulung/'],
       ['PC-Hilfe', '/it-hilfe/pc-hilfe-offenburg/'], ['WLAN einrichten', '/it-hilfe/wlan-einrichten-offenburg/'],
-      ['Router einrichten', '/it-hilfe/router-einrichten-offenburg/'], ['Kostenlose telefonische Ersteinschätzung', '/it-hilfe/'],
+      ['Router einrichten', '/it-hilfe/router-einrichten-offenburg/'], ['Kostenlose telefonische Ersteinschätzung', '/kontakt/'],
     ].map(([n, u]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, url: 'https://technik-lanz.de' + u } })),
   },
   contactPoint: { '@type': 'ContactPoint', telephone: '+49-174-263-8614', email: BETRIEB.email, contactType: 'customer service', availableLanguage: ['de'], areaServed: 'DE' },
@@ -65,12 +70,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="top-in">
             <Marke />
             <nav aria-label="Hauptnavigation">
-              <Link href="/ratgeber/glasfaser/">Glasfaser</Link>
-              <Link href="/ratgeber/dsl/">DSL</Link>
-              <Link href="/ratgeber/mobilfunk/">Handy</Link>
-              <Link href="/ratgeber/ortenau/">Ortenau</Link>
+              <Link href="/ki-automatisierung/">KI &amp; Automatisierung</Link>
+              <Link href="/ki-automatisierung-beispiele/">Beispiele</Link>
+              <Link href="/ki-automatisierung-ortenau/">Region</Link>
+              <Link href="/internet-handy/">Internet &amp; Handy</Link>
               <Link href="/it-hilfe/">IT-Hilfe</Link>
+              <Link href="/faq/">FAQ</Link>
             </nav>
+            <a className="btn btn-klein top-cta" href="/kontakt/">Erstgespräch</a>
             <ThemeToggle />
           </div>
         </header>
@@ -94,32 +101,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <ThemeToggle />
             </div>
             <div>
-              <p className="fuss-titel">Ratgeber</p>
+              <p className="fuss-titel">KI &amp; Automatisierung</p>
               <ul>
-                <li><Link href="/ratgeber/glasfaser/">Glasfaser</Link></li><li><Link href="/ratgeber/dsl/">DSL &amp; Kabel</Link></li>
-                <li><Link href="/ratgeber/mobilfunk/">Mobilfunk</Link></li><li><Link href="/ratgeber/internetgeschwindigkeit-messen/">Speedtest</Link></li>
-                <li><Link href="/ratgeber/">Alle Ratgeber</Link></li>
+                <li><Link href="/ki-beratung/">KI-Beratung</Link></li><li><Link href="/prozessautomatisierung/">Prozessautomatisierung</Link></li>
+                <li><Link href="/dokumente-e-mails-automatisieren/">E-Mails &amp; Dokumente</Link></li><li><Link href="/ki-assistent-chatbot/">KI-Assistent &amp; Chatbot</Link></li>
+                <li><Link href="/ki-schulung/">KI-Schulung</Link></li><li><Link href="/ki-datenschutz/">KI &amp; Datenschutz</Link></li>
+                <li><Link href="/ki-automatisierung-kosten/">Kosten</Link></li>
               </ul>
             </div>
             <div>
-              <p className="fuss-titel">Region Ortenau</p>
+              <p className="fuss-titel">Region</p>
               <ul>
-                <li><Link href="/ratgeber/ortenau/">Breitband Ortenau</Link></li><li><Link href="/ratgeber/ortenau/offenburg/">Offenburg</Link></li>
-                <li><Link href="/ratgeber/ortenau/oberkirch/">Oberkirch</Link></li><li><Link href="/ratgeber/ortenau/kehl/">Kehl</Link></li>
-                <li><Link href="/ratgeber/ortenau/lahr/">Lahr</Link></li>
+                <li><Link href="/ki-automatisierung-lahr/">KI &amp; Automatisierung Lahr</Link></li><li><Link href="/ki-automatisierung-offenburg/">KI &amp; Automatisierung Offenburg</Link></li>
+                <li><Link href="/ki-automatisierung-ortenau/">KI Beratung Ortenau</Link></li><li><Link href="/ki-fuer-handwerksbetriebe/">KI für Handwerk</Link></li>
+                <li><Link href="/ki-fuer-buero-und-dienstleister/">KI für Büros</Link></li>
               </ul>
             </div>
             <div>
-              <p className="fuss-titel">IT-Hilfe</p>
+              <p className="fuss-titel">Internet, Handy &amp; IT</p>
               <ul>
-                <li><Link href="/it-hilfe/pc-hilfe-offenburg/">PC-Hilfe Offenburg</Link></li>
-                <li><Link href="/it-hilfe/wlan-einrichten-offenburg/">WLAN einrichten</Link></li>
-                <li><Link href="/it-hilfe/router-einrichten-offenburg/">Router einrichten</Link></li>
-                <li><a href={`${WEBGUARD}/`}>Strom, Gas &amp; Reise ↗</a></li>
+                <li><Link href="/internet-handy/">Internet &amp; Handy vergleichen</Link></li><li><Link href="/ratgeber/glasfaser/">Glasfaser</Link></li>
+                <li><Link href="/ratgeber/mobilfunk/">Handytarife</Link></li><li><Link href="/ratgeber/ortenau/">Breitband Ortenau</Link></li>
+                <li><Link href="/it-hilfe/">IT-Hilfe Offenburg</Link></li><li><a href={`${WEBGUARD}/`}>Strom, Gas &amp; Reise ↗</a></li>
+                <li><Link href="/ueber-uns/">Über mich</Link></li><li><Link href="/kontakt/">Kontakt</Link></li>
               </ul>
             </div>
           </div>
-          <p className="fuss-unten">© {new Date().getFullYear()} Technik-Lanz, Offenburg · <Link href="/impressum/">Impressum</Link> · <Link href="/datenschutz/">Datenschutz</Link> · <Link href="/werbehinweis/">Werbehinweis</Link> · Alle Ratgebertexte sind eigene Inhalte. Vergleichsrechner powered by TARIFCHECK24 GmbH.</p>
+          <p className="fuss-unten">© {new Date().getFullYear()} Technik-Lanz, Offenburg · <Link href="/impressum/">Impressum</Link> · <Link href="/datenschutz/">Datenschutz</Link> · <Link href="/werbehinweis/">Werbehinweis</Link> · Alle Texte sind eigene Inhalte. Vergleichsrechner powered by TARIFCHECK24 GmbH.</p>
         </footer>
       </body>
     </html>

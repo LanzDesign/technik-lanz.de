@@ -1,37 +1,15 @@
 // Inhalte von technik-lanz.de. Alle Texte selbst geschrieben – nichts aus Vergleichsrechnern oder von Vergleichsportalen übernehmen.
-// Platzhalter: {{rechner:dsl}}  {{stoerer:dsl|Text}}  {{link:dsl|Linktext}}
+// Platzhalter: {{rechner:dsl}}  {{stoerer:dsl|Text}}  {{link:dsl|Linktext}}  {{kontakt}}  {{kontakt:ki}}
 // Unbelegte Fakten: als <!-- TODO ... --> markieren, nicht sichtbar behaupten.
-
-export const SITE = 'https://technik-lanz.de'
-export const STAND = '2026-12-02'
-export const BETRIEB = {
-  name: 'Technik-Lanz', inhaber: 'Daniel Lanz', ort: 'Offenburg',
-  strasse: 'Vogelbeerweg 5', plzOrt: '77656 Offenburg', telefon: '+49 174 263 8614', email: 'info@technik-lanz.de',
-}
-export const WEBGUARD = 'https://webguard-pro.de'
-
-export type Crumb = { name: string; path: string }
-export type Seite = {
-  path: string
-  typ: 'start' | 'hub' | 'artikel' | 'recht'
-  title: string
-  description: string
-  h1: string
-  kurz?: string
-  teaser?: string
-  crumbs: Crumb[]
-  stand: string
-  prio?: number
-  inhalt: string
-  faq?: [string, string][]
-  weiter?: string[]
-  service?: string
-}
+import { kiSeiten } from './ki'
+export * from './basis'
+import { STAND, type Crumb, type Seite } from './basis'
 
 const R: Crumb = { name: 'Ratgeber', path: '/ratgeber/' }
 const O: Crumb = { name: 'Region Ortenau', path: '/ratgeber/ortenau/' }
 
 export const seiten: Seite[] = [
+  ...kiSeiten,
   // ───────────────────────── Hub ─────────────────────────
   {
     path: "/ratgeber/", typ: "hub", stand: STAND, prio: 0.8,
@@ -401,15 +379,17 @@ export const seiten: Seite[] = [
 
   // ───────────────────────── Startseite (Inhalt in src/app/page.tsx) ─────────────────────────
   {
-    path: '/', typ: 'start', stand: STAND, prio: 1,
-    title: 'IT-Hilfe Offenburg: PC, WLAN & Router – und Internet vergleichen',
-    description: 'PC-Hilfe, WLAN und Router einrichten in Offenburg und Umgebung. Kostenlose telefonische Ersteinschätzung, Rückmeldung in 24 h (Mo–Fr). Dazu DSL, Glasfaser & Handytarife vergleichen.',
-    h1: 'IT-Hilfe in Offenburg – und der passende Internet- und Handytarif',
+    path: '/', typ: 'start', stand: '2026-12-21', prio: 1,
+    title: 'KI & Automatisierung Ortenau – Lahr, Offenburg | Technik-Lanz',
+    description: 'KI-Beratung und Automatisierung für Betriebe in Lahr, Offenburg und der Ortenau: Routinearbeit abgeben, Prozesse verschlanken. Erstgespräch kostenlos.',
+    h1: 'KI und Automatisierung für Unternehmen in Lahr, Offenburg und der Ortenau',
     faq: [
-      ['Wer hilft beim WLAN einrichten in Offenburg?', 'Technik-Lanz von Daniel Lanz aus Offenburg richtet WLAN, Router und PCs vor Ort ein – in Offenburg und im Umkreis von etwa 15 bis 20 Kilometern. Die erste Einschätzung am Telefon ist kostenlos, eine Rückmeldung kommt werktags innerhalb von 24 Stunden.'],
-      ['Was kostet IT-Hilfe bei Technik-Lanz?', 'Die telefonische Ersteinschätzung (10–15 Minuten) ist kostenlos. Danach gibt es ein transparentes Angebot vorab: Abrechnung nach Aufwand oder ein vereinbarter Festpreis.'],
-      ['In welchen Orten ist Technik-Lanz vor Ort?', 'In Offenburg und im direkten Umkreis, zum Beispiel Oberkirch, Appenweier, Willstätt, Gengenbach, Schutterwald und Neuried. Kehl und Lahr nach Absprache.'],
-      ['Wie finde ich heraus, ob es an meiner Adresse Glasfaser gibt?', 'Über die Verfügbarkeitsprüfung der Anbieter oder einen Tarifvergleich mit Ihrer Adresse. Für Offenburg, Oberkirch, Kehl und Lahr gibt es eigene Ratgeberseiten zum Ausbaustand.'],
+      ['Was bietet Technik-Lanz an?', 'KI-Beratung, Prozessautomatisierung, E-Mail- und Dokumentenautomatisierung, KI-Assistenten und KI-Schulungen für Unternehmen in Lahr, Offenburg und der Ortenau. Dazu weiterhin IT-Hilfe vor Ort sowie Ratgeber und Vergleiche für Internet und Handytarife.'],
+      ['Für welche Betriebe lohnt sich KI-Automatisierung?', 'Für kleine und mittlere Betriebe, Handwerk, Büros und Dienstleister mit wiederkehrenden Aufgaben wie Anfragen, Angeboten, Rechnungen oder Terminen. Ob es sich bei Ihnen lohnt, klärt das kostenlose Erstgespräch.'],
+      ['Was kostet das Erstgespräch?', 'Nichts. Die telefonische Ersteinschätzung (10–15 Minuten) ist kostenlos und unverbindlich. Danach gibt es ein transparentes Angebot vorab, nach Aufwand oder als Festpreis.'],
+      ['Wo ist Technik-Lanz tätig?', 'Sitz ist Offenburg. Termine vor Ort sind in Offenburg, Lahr und im gesamten Ortenaukreis möglich, vieles läuft zusätzlich per Videocall und Fernzugriff.'],
+      ['Wie gehen Sie mit dem Datenschutz um?', 'Personenbezogene Daten gehören nur in geeignete Dienste mit Vertrag zur Auftragsverarbeitung. Bei sensiblen Daten bevorzuge ich Lösungen in der EU oder auf eigenen Servern. Das ersetzt keine Rechtsberatung.'],
+      ['Gibt es noch IT-Hilfe und die Tarifvergleiche?', 'Ja. PC-Hilfe, WLAN und Router in Offenburg und Umgebung sowie Ratgeber und Vergleiche für Glasfaser, DSL und Handytarife bleiben bestehen.'],
     ],
     crumbs: [], inhalt: '',
   },
@@ -536,7 +516,7 @@ export const seiten: Seite[] = [
 </ol>
 
 <h2>Einsatzgebiet</h2>
-<p>Vor Ort bin ich in <strong>Offenburg</strong> und im direkten Umkreis von etwa 15 bis 20 Kilometern: Oberkirch, Appenweier, Willstätt, Gengenbach, Schutterwald, Neuried und die Offenburger Ortschaften. <strong>Kehl und Lahr</strong> sind wegen der Fahrtzeit nach Absprache möglich. Vieles lässt sich außerdem per Fernwartung erledigen.</p>
+<p>Vor Ort bin ich in <strong>Offenburg</strong> und im direkten Umkreis von etwa 15 bis 20 Kilometern: Oberkirch, Appenweier, Willstätt, Gengenbach, Zell am Harmersbach, Schutterwald, Neuried und die Offenburger Ortschaften. <strong>Kehl und Lahr</strong> sind wegen der Fahrtzeit nach Absprache möglich. Vieles lässt sich außerdem per Fernwartung erledigen.</p>
 `,
     faq: [
       ['Was kostet die IT-Hilfe von Technik-Lanz?', 'Die erste Einschätzung am Telefon (10–15 Minuten) ist kostenlos. Danach erhalten Sie ein transparentes Angebot vorab: Abrechnung nach Aufwand oder ein vereinbarter Festpreis.'],
@@ -576,7 +556,7 @@ export const seiten: Seite[] = [
 <p><strong>Was ist mit meinen Daten?</strong> Bevor ich etwas verändere, sichern wir gemeinsam die wichtigen Daten. Zugangsdaten notiere ich nicht und gebe sie nicht weiter.</p>
 
 <h2>Einsatzgebiet</h2>
-<p>Vor Ort bin ich in <strong>Offenburg</strong> und im direkten Umkreis von etwa 15 bis 20 Kilometern: Oberkirch, Appenweier, Willstätt, Gengenbach, Schutterwald, Neuried und die Offenburger Ortschaften. <strong>Kehl und Lahr</strong> sind wegen der Fahrtzeit nach Absprache möglich. Vieles lässt sich außerdem per Fernwartung erledigen.</p>
+<p>Vor Ort bin ich in <strong>Offenburg</strong> und im direkten Umkreis von etwa 15 bis 20 Kilometern: Oberkirch, Appenweier, Willstätt, Gengenbach, Zell am Harmersbach, Schutterwald, Neuried und die Offenburger Ortschaften. <strong>Kehl und Lahr</strong> sind wegen der Fahrtzeit nach Absprache möglich. Vieles lässt sich außerdem per Fernwartung erledigen.</p>
 `,
     faq: [
       ['Kommt die PC-Hilfe nach Hause?', 'Ja, in Offenburg und im Umkreis von etwa 15 bis 20 Kilometern komme ich zu Ihnen. Kehl und Lahr nach Absprache. Manches geht auch per Fernwartung.'],
@@ -619,7 +599,7 @@ export const seiten: Seite[] = [
 <p>Sie wollen erst selbst prüfen, ob es am WLAN oder am Anschluss liegt? Dazu habe ich eine Anleitung geschrieben: <a href="/ratgeber/internetgeschwindigkeit-messen/">Internetgeschwindigkeit richtig messen</a>.</p>
 
 <h2>Einsatzgebiet</h2>
-<p>Vor Ort bin ich in <strong>Offenburg</strong> und im direkten Umkreis von etwa 15 bis 20 Kilometern: Oberkirch, Appenweier, Willstätt, Gengenbach, Schutterwald, Neuried und die Offenburger Ortschaften. <strong>Kehl und Lahr</strong> sind wegen der Fahrtzeit nach Absprache möglich. Vieles lässt sich außerdem per Fernwartung erledigen.</p>
+<p>Vor Ort bin ich in <strong>Offenburg</strong> und im direkten Umkreis von etwa 15 bis 20 Kilometern: Oberkirch, Appenweier, Willstätt, Gengenbach, Zell am Harmersbach, Schutterwald, Neuried und die Offenburger Ortschaften. <strong>Kehl und Lahr</strong> sind wegen der Fahrtzeit nach Absprache möglich. Vieles lässt sich außerdem per Fernwartung erledigen.</p>
 `,
     faq: [
       ['Was hilft gegen Funklöcher im WLAN?', 'Meist ein besserer Router-Standort und ein Mesh-System oder per Kabel angebundene Access Points. Repeater helfen nur, wenn sie selbst guten Empfang haben.'],
@@ -661,7 +641,7 @@ export const seiten: Seite[] = [
 <p>Sie suchen noch einen passenden Tarif? In meinen Ratgebern zu <a href="/ratgeber/glasfaser/">Glasfaser</a> und <a href="/ratgeber/dsl/">DSL &amp; Kabel</a> erkläre ich, worauf es ankommt.</p>
 
 <h2>Einsatzgebiet</h2>
-<p>Vor Ort bin ich in <strong>Offenburg</strong> und im direkten Umkreis von etwa 15 bis 20 Kilometern: Oberkirch, Appenweier, Willstätt, Gengenbach, Schutterwald, Neuried und die Offenburger Ortschaften. <strong>Kehl und Lahr</strong> sind wegen der Fahrtzeit nach Absprache möglich. Vieles lässt sich außerdem per Fernwartung erledigen.</p>
+<p>Vor Ort bin ich in <strong>Offenburg</strong> und im direkten Umkreis von etwa 15 bis 20 Kilometern: Oberkirch, Appenweier, Willstätt, Gengenbach, Zell am Harmersbach, Schutterwald, Neuried und die Offenburger Ortschaften. <strong>Kehl und Lahr</strong> sind wegen der Fahrtzeit nach Absprache möglich. Vieles lässt sich außerdem per Fernwartung erledigen.</p>
 `,
     faq: [
       ['Können Sie meinen Router am Tag der Umstellung einrichten?', 'Wenn Sie früh genug Bescheid geben, planen wir den Termin passend zur Freischaltung. Werktags melde ich mich innerhalb von 24 Stunden.'],
@@ -678,7 +658,7 @@ export const seiten: Seite[] = [
     h1: 'Werbehinweis und Transparenz',
     crumbs: [{ name: 'Werbehinweis', path: '/werbehinweis/' }],
     inhalt: `
-<p>Die Ratgeber auf technik-lanz.de finanzieren sich über Affiliate-Werbung. Ich binde Vergleichsrechner, Banner und Links aus dem Partnerprogramm von CHECK24 ein. Kommt über eines dieser Werbemittel ein verifizierter Vertragsabschluss oder eine verifizierte Anfrage zustande, erhalte ich eine Provision. Für Sie entstehen dadurch keine Mehrkosten.</p>
+<p>Die Ratgeber und Vergleiche zu Internet und Mobilfunk auf technik-lanz.de finanzieren sich über Affiliate-Werbung. Die Seiten zu KI und Automatisierung enthalten keine Werbung. Ich binde Vergleichsrechner, Banner und Links aus dem Partnerprogramm von CHECK24 ein. Kommt über eines dieser Werbemittel ein verifizierter Vertragsabschluss oder eine verifizierte Anfrage zustande, erhalte ich eine Provision. Für Sie entstehen dadurch keine Mehrkosten.</p>
 <h2>Meine Grundsätze</h2>
 <ul>
   <li>Alle Ratgebertexte schreibe ich selbst. Werbemittel sind als Anzeige gekennzeichnet.</li>
@@ -760,6 +740,7 @@ export const ICON: Record<string, string> = {
   '/ratgeber/': 'ratgeber', '/ratgeber/glasfaser/': 'glasfaser', '/ratgeber/dsl/': 'dsl', '/ratgeber/mobilfunk/': 'handy',
   '/ratgeber/internetgeschwindigkeit-messen/': 'tacho', '/ratgeber/ortenau/': 'region',
   '/ratgeber/ortenau/offenburg/': 'region', '/ratgeber/ortenau/oberkirch/': 'region', '/ratgeber/ortenau/kehl/': 'region', '/ratgeber/ortenau/lahr/': 'region',
+  '/internet-handy/': 'dsl',
   '/it-hilfe/': 'werkzeug', '/it-hilfe/pc-hilfe-offenburg/': 'monitor', '/it-hilfe/wlan-einrichten-offenburg/': 'dsl', '/it-hilfe/router-einrichten-offenburg/': 'werkzeug',
 }
 

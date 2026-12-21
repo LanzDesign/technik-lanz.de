@@ -1,0 +1,27 @@
+# Technik-Lanz
+
+> Technik-Lanz (Daniel Lanz, Offenburg) bietet KI-Beratung und Automatisierung für kleine und mittlere Unternehmen in Lahr, Offenburg und der Ortenau an, dazu IT-Hilfe vor Ort sowie Ratgeber und Vergleiche für Internet- und Handytarife.
+
+Sitz: Vogelbeerweg 5, 77656 Offenburg · Telefon: +49 174 263 8614 · E-Mail: info@technik-lanz.de
+Das erste Gespräch am Telefon (10–15 Minuten) ist kostenlos, Rückmeldung werktags innerhalb von 24 Stunden.
+
+## KI und Automatisierung
+- [Übersicht KI & Automatisierung](https://technik-lanz.de/ki-automatisierung/): Leistungen, Ablauf, Einsatzgebiet
+- [KI-Beratung](https://technik-lanz.de/ki-beratung/): Prozess-Check, Prioritäten, Werkzeugauswahl
+- [Prozessautomatisierung](https://technik-lanz.de/prozessautomatisierung/): Workflows für wiederkehrende Abläufe
+- [E-Mails und Dokumente automatisieren](https://technik-lanz.de/dokumente-e-mails-automatisieren/)
+- [KI-Assistent und Chatbot](https://technik-lanz.de/ki-assistent-chatbot/)
+- [KI-Schulung](https://technik-lanz.de/ki-schulung/)
+- [KI und Datenschutz](https://technik-lanz.de/ki-datenschutz/): praktische Regeln, keine Rechtsberatung
+- [12 Beispiele für Automatisierung](https://technik-lanz.de/ki-automatisierung-beispiele/)
+- [Kosten und Wirtschaftlichkeit](https://technik-lanz.de/ki-automatisierung-kosten/)
+
+## Region
+- [KI & Automatisierung Lahr](https://technik-lanz.de/ki-automatisierung-lahr/)
+- [KI & Automatisierung Offenburg](https://technik-lanz.de/ki-automatisierung-offenburg/)
+- [KI-Beratung Ortenau](https://technik-lanz.de/ki-automatisierung-ortenau/)
+
+## Weitere Angebote
+- [IT-Hilfe Offenburg](https://technik-lanz.de/it-hilfe/): PC, WLAN, Router
+- [Internet & Handy vergleichen](https://technik-lanz.de/internet-handy/): Ratgeber und Vergleich über CHECK24 (Affiliate, siehe Werbehinweis)
+- [FAQ](https://technik-lanz.de/faq/)

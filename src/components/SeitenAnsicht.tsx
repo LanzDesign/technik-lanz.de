@@ -135,11 +135,12 @@ function direktlinks(html: string) {
   })
 }
 
-export function Kontakt() {
+export function Kontakt({ variante = 'it' }: { variante?: string }) {
+  const ki = variante === 'ki'
   return (
     <aside className="kontakt" id="kontakt" aria-label="Kontakt">
       <div className="kontakt-text">
-        <p className="kontakt-titel">Kostenlose Ersteinschätzung am Telefon</p>
+        <p className="kontakt-titel">{ki ? 'Kostenloses Erstgespräch zu KI und Automatisierung' : 'Kostenlose Ersteinschätzung am Telefon'}</p>
         <ul className="haken">
           <li><Icon name="check" size={18} />10–15 Minuten, kostenlos und unverbindlich</li>
           <li><Icon name="check" size={18} />Rückmeldung innerhalb von 24 Stunden (Mo–Fr)</li>
@@ -148,7 +149,7 @@ export function Kontakt() {
       </div>
       <div className="kontakt-knoepfe">
         <a className="btn btn-gross" href="tel:+491742638614"><Icon name="handy" size={18} /> 0174 263 8614</a>
-        <a className="btn btn-line" href="mailto:info@technik-lanz.de?subject=Anfrage%20IT-Hilfe">E-Mail schreiben</a>
+        <a className="btn btn-line" href={`mailto:info@technik-lanz.de?subject=${ki ? 'Anfrage%20KI%20und%20Automatisierung' : 'Anfrage%20IT-Hilfe'}`}>E-Mail schreiben</a>
         <p className="klein">Daniel Lanz · Technik-Lanz · Offenburg</p>
       </div>
     </aside>
@@ -193,7 +194,7 @@ function Inhalt({ html }: { html: string }) {
           case 'banner': return <Banner key={i} sparte={sparte} />
           case 'impressum': return <ImpressumHinweise key={i} />
           case 'widerruf': return <Widerruf key={i} />
-          case 'kontakt': return <Kontakt key={i} />
+          case 'kontakt': return <Kontakt key={i} variante={sparte} />
           default: return null
         }
       })}
@@ -216,13 +217,17 @@ function schema(s: Seite) {
     mainEntityOfPage: SITE + s.path, datePublished: s.stand, dateModified: s.stand,
     author: { '@type': 'Person', name: BETRIEB.inhaber, url: SITE + '/' }, publisher,
   })
-  else if (s.typ === 'start') g.push({ '@type': 'WebSite', name: 'Technik-Lanz', url: SITE + '/', inLanguage: 'de-DE', publisher })
-  else g.push({ '@type': 'WebPage', name: s.h1, url: SITE + s.path, inLanguage: 'de-DE' })
-  if (s.service) g.push({
-    '@type': 'Service', name: `${s.service} in Offenburg`, serviceType: s.service, description: s.description, url: SITE + s.path,
-    provider: { '@type': 'ProfessionalService', name: BETRIEB.name, '@id': SITE + '/#betrieb' },
-    areaServed: ['Offenburg', 'Oberkirch', 'Appenweier', 'Willstätt', 'Gengenbach', 'Schutterwald', 'Neuried'].map((n) => ({ '@type': 'City', name: n })),
-  })
+  else if (s.typ === 'start') g.push({ '@type': 'WebSite', '@id': SITE + '/#website', name: 'Technik-Lanz', url: SITE + '/', inLanguage: 'de-DE', publisher })
+  else g.push({ '@type': s.path === '/faq/' ? 'FAQPage' : s.path === '/kontakt/' ? 'ContactPage' : s.path === '/ueber-uns/' ? 'AboutPage' : 'WebPage', name: s.h1, url: SITE + s.path, inLanguage: 'de-DE', isPartOf: { '@id': SITE + '/#website' } })
+  if (s.service) {
+    const ki = !s.path.startsWith('/it-hilfe')
+    g.push({
+      '@type': 'Service', name: `${s.service} in ${s.gebiet ?? 'Offenburg'}`, serviceType: s.service, description: s.description, url: SITE + s.path,
+      provider: { '@type': 'ProfessionalService', name: BETRIEB.name, '@id': SITE + '/#betrieb' },
+      areaServed: (ki ? ['Lahr', 'Offenburg', 'Kehl', 'Achern', 'Oberkirch', 'Gengenbach', 'Ettenheim'] : ['Offenburg', 'Oberkirch', 'Appenweier', 'Willstätt', 'Gengenbach', 'Zell am Harmersbach', 'Schutterwald', 'Neuried'])
+        .map((n) => ({ '@type': 'City', name: n })).concat(ki ? [{ '@type': 'AdministrativeArea', name: 'Ortenaukreis' }] : []),
+    })
+  }
   if (s.faq?.length) g.push({
     '@type': 'FAQPage',
     mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
@@ -238,7 +243,7 @@ export function Karte({ path }: { path: string }) {
   const z = seiten.find((x) => x.path === path)!
   return (
     <Link className="karte" href={path}>
-      <span className="badge"><Icon name={ICON[path] ?? 'ratgeber'} size={20} /></span>
+      <span className="badge"><Icon name={z.icon ?? ICON[path] ?? 'ratgeber'} size={20} /></span>
       <strong>{z.kurz ?? z.h1}</strong>
       <span>{z.teaser}</span>
     </Link>
@@ -250,7 +255,9 @@ export default function SeitenAnsicht({ s }: { s: Seite }) {
   const hatWerbung = /\{\{(rechner|kurzrechner|stoerer|banner|link):/.test(s.inhalt)
   const hatRechner = /\{\{rechner:/.test(s.inhalt)
   const { lead, rest, toc } = aufbereiten(s.inhalt)
-  const kern = KERNPUNKTE[s.path]
+  const kern = s.kern ?? KERNPUNKTE[s.path]
+  const symbol = s.icon ?? ICON[s.path]
+  const istKi = !/^\/(ratgeber|it-hilfe|internet-handy|werbehinweis)/.test(s.path)
   const recht = s.typ === 'recht'
   const mitSeitenleiste = !recht && toc.length >= 3
 
@@ -267,15 +274,16 @@ export default function SeitenAnsicht({ s }: { s: Seite }) {
             </ol></nav>
           )}
           <div className="kopf-titel">
-            {ICON[s.path] && <span className="badge badge-gross"><Icon name={ICON[s.path]} size={28} /></span>}
+            {symbol && <span className="badge badge-gross"><Icon name={symbol} size={28} /></span>}
             <h1>{s.h1}</h1>
           </div>
           {lead && <p className="lead" dangerouslySetInnerHTML={{ __html: lead }} />}
           {!recht && (
             <div className="kopf-meta">
-              <span className="autor"><span className="avatar" aria-hidden="true">DL</span>{BETRIEB.inhaber}, IT-Dienstleister in Offenburg</span>
+              <span className="autor"><span className="avatar" aria-hidden="true">DL</span>{BETRIEB.inhaber}, Technik-Lanz Offenburg</span>
               <span className="datum">Aktualisiert am {s.stand.split('-').reverse().join('.')}</span>
               {hatRechner && <a className="btn" href="#vergleich">Jetzt vergleichen <Icon name="pfeil" size={18} /></a>}
+              {!hatRechner && istKi && <a className="btn" href="/kontakt/">Erstgespräch anfragen <Icon name="pfeil" size={18} /></a>}
             </div>
           )}
         </div>
@@ -309,8 +317,13 @@ export default function SeitenAnsicht({ s }: { s: Seite }) {
               <span className="avatar avatar-gross" aria-hidden="true">DL</span>
               <div>
                 <p className="autorbox-name">{BETRIEB.inhaber}</p>
-                <p>IT-Dienstleister in Offenburg. Aus der Praxis mit Routern, WLAN und PCs weiß ich, wo es typischerweise hakt.
-                  Diese Ratgeber schreibe ich selbst – damit Sie Verträge verstehen, bevor Sie sie abschließen. <a href="/it-hilfe/">IT-Hilfe vor Ort</a></p>
+                {istKi ? (
+                  <p>IT-Dienstleister aus Offenburg. Ich helfe Betrieben in Lahr, Offenburg und der Ortenau, Routinearbeit mit KI und
+                    Automatisierung zu verkleinern – verständlich erklärt und mit Blick auf den Datenschutz. <a href="/ki-automatisierung/">KI &amp; Automatisierung</a> · <a href="/kontakt/">Kontakt</a></p>
+                ) : (
+                  <p>IT-Dienstleister in Offenburg. Aus der Praxis mit Routern, WLAN und PCs weiß ich, wo es typischerweise hakt.
+                    Diese Ratgeber schreibe ich selbst – damit Sie Verträge verstehen, bevor Sie sie abschließen. <a href="/it-hilfe/">IT-Hilfe vor Ort</a></p>
+                )}
               </div>
             </aside>
           )}
@@ -331,13 +344,19 @@ export default function SeitenAnsicht({ s }: { s: Seite }) {
                 {s.faq?.length ? <li><a href="#haeufige-fragen">Häufige Fragen</a></li> : null}
               </ol>
             </nav>
-            {hatRechner && (
+            {hatRechner ? (
               <div className="leiste-cta">
                 <p><strong>Direkt zum Vergleich</strong></p>
                 <p>Kostenlos, unverbindlich, in wenigen Minuten.</p>
                 <a className="btn btn-block" href="#vergleich">Jetzt vergleichen</a>
               </div>
-            )}
+            ) : istKi ? (
+              <div className="leiste-cta">
+                <p><strong>Kostenloses Erstgespräch</strong></p>
+                <p>10–15 Minuten am Telefon, unverbindlich.</p>
+                <a className="btn btn-block" href="tel:+491742638614">0174 263 8614</a>
+              </div>
+            ) : null}
           </aside>
         )}
       </div>
