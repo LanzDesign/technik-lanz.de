@@ -348,11 +348,22 @@ th { background: var(--bg-2); color: var(--text); font-weight: 600; }
 .mobil-menue nav a { padding: 16px 4px; font: 600 1.15rem var(--head); color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
 .mobil-menue nav a:active { color: var(--brand); }
 .mobil-menue .klein { text-align: center; margin: 0 !important; }
-@media (max-width: 860px) {
-  .top-in { gap: 10px; }
-  .nav-desk, .top-cta, .top-thema { display: none; }
-  .tel-knopf, .burger { display: inline-flex; }
-  .marke { min-width: 0; }
-  .marke small { display: none; }
+@media (max-width: 1000px) {
+  .top .top-in { gap: 10px; padding: 10px 14px; }
+  .top .nav-desk, .top .top-cta, .top .top-thema { display: none; }
+  .top .tel-knopf, .top .burger { display: inline-flex; flex: none; }
+  .top .marke { min-width: 0; gap: 9px; }
+  .top .marke b { white-space: nowrap; font-size: 1.05rem; }
+  .top .marke small { display: none; }
 }
-@media (min-width: 861px) { .mobil-menue { display: none; } }
+@media (min-width: 1001px) { .mobil-menue { display: none; } }
+
+.marke-logo { flex: none; display: block; border-radius: 10px; }
+.top .marke > span { min-width: 0; }
+.hero-in > * { min-width: 0; }
+img, svg { max-width: 100%; }
+
+.top .nav-desk { gap: 20px; }
+.top .nav-desk a { white-space: nowrap; }
+.top .marke small { white-space: nowrap; }
+@media (max-width: 1240px) { .top .marke small { display: none; } .top .top-thema { display: none; } }

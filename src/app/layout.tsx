@@ -27,11 +27,12 @@ export const viewport: Viewport = {
 
 const Marke = ({ hell = false }: { hell?: boolean }) => (
   <Link href="/" className={`marke ${hell ? 'marke-hell' : ''}`}>
-    <svg className="marke-logo" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+    <svg className="marke-logo" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
       <rect width="64" height="64" rx="15" fill="#0d0f12" /><rect x=".75" y=".75" width="62.5" height="62.5" rx="14.3" fill="none" stroke="#343a44" strokeWidth="1.5" />
-      <path d="M20 16V43H36" fill="none" stroke="#ffb020" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="20" cy="16" r="4.5" fill="#ffb020" /><circle cx="20" cy="43" r="3" fill="#0d0f12" stroke="#ffb020" strokeWidth="2.5" /><circle cx="36" cy="43" r="4.5" fill="#ffb020" />
-      <path d="M46 14l2 5.2 5.2 2-5.2 2-2 5.2-2-5.2-5.2-2 5.2-2 2-5.2z" fill="#fff" />
+      <path d="M32 10L51 21V43L32 54L13 43V21Z" fill="none" stroke="#ffb020" strokeWidth="2.6" strokeLinejoin="round" />
+      <g fill="#ffb020"><circle cx="32" cy="10" r="3.6" /><circle cx="51" cy="43" r="3.6" /><circle cx="13" cy="43" r="3.6" /></g>
+      <g fill="#0d0f12" stroke="#ffb020" strokeWidth="2.2"><circle cx="51" cy="21" r="2.8" /><circle cx="32" cy="54" r="2.8" /><circle cx="13" cy="21" r="2.8" /></g>
+      <path d="M32 20l3.4 8.6L44 32l-8.6 3.4L32 44l-3.4-8.6L20 32l8.6-3.4z" fill="#fff" />
     </svg>
     <span><b>Technik-Lanz</b><small>KI, Automatisierung &amp; IT aus der Ortenau</small></span>
   </Link>
