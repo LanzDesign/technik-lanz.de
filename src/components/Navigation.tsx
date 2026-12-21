@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import Icon from './Icon'
 
@@ -38,14 +39,15 @@ export default function Navigation() {
       <button type="button" className="burger" aria-expanded={offen} aria-controls="mobil-menue" aria-label={offen ? 'Menü schließen' : 'Menü öffnen'} onClick={() => setOffen(!offen)}>
         <span /><span /><span />
       </button>
-      {offen && (
+      {offen && createPortal(
         <div id="mobil-menue" className="mobil-menue" role="dialog" aria-label="Menü">
           <nav aria-label="Mobile Navigation" onClick={() => setOffen(false)}>
             {LINKS.map(([p, t]) => <Link key={p} href={p}>{t}</Link>)}
           </nav>
           <a className="btn btn-gross btn-block" href="tel:+491742638614"><Icon name="handy" size={18} /> 0174 263 8614</a>
           <p className="klein">Kostenloses Erstgespräch · Rückmeldung in 24 h (Mo–Fr)</p>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   )

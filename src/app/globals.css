@@ -367,3 +367,4 @@ img, svg { max-width: 100%; }
 .top .nav-desk a { white-space: nowrap; }
 .top .marke small { white-space: nowrap; }
 @media (max-width: 1240px) { .top .marke small { display: none; } .top .top-thema { display: none; } }
+.mobil-menue { height: calc(100dvh - 65px); bottom: auto; }
