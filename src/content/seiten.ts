@@ -2,6 +2,8 @@
 // Platzhalter: {{rechner:dsl}}  {{stoerer:dsl|Text}}  {{link:dsl|Linktext}}  {{kontakt}}  {{kontakt:ki}}
 // Unbelegte Fakten: als <!-- TODO ... --> markieren, nicht sichtbar behaupten.
 import { kiSeiten } from './ki'
+import { softwareSeiten } from './software'
+import { ortsSeiten } from './orte'
 export * from './basis'
 import { STAND, type Crumb, type Seite } from './basis'
 
@@ -10,11 +12,13 @@ const O: Crumb = { name: 'Region Ortenau', path: '/ratgeber/ortenau/' }
 
 export const seiten: Seite[] = [
   ...kiSeiten,
+  ...softwareSeiten,
+  ...ortsSeiten,
   // ───────────────────────── Hub ─────────────────────────
   {
     path: "/ratgeber/", typ: "hub", stand: STAND, prio: 0.8,
-    title: "Ratgeber Internet & Mobilfunk – vom IT-Betrieb aus Offenburg",
-    description: "Glasfaser, DSL und Handytarife verständlich erklärt: Ratgeber von Technik-Lanz aus Offenburg mit Tipps aus der Praxis und Infos zum Breitbandausbau in der Ortenau.",
+    title: "Ratgeber Internet & Mobilfunk – vom IT-Betrieb aus Lahr",
+    description: "Glasfaser, DSL und Handytarife verständlich erklärt: Ratgeber von Technik-Lanz aus Lahr mit Tipps aus der Praxis und Infos zum Breitbandausbau in der Ortenau.",
     h1: "Ratgeber: Internet & Mobilfunk",
     kurz: "Ratgeber", crumbs: [R],
     inhalt: `
@@ -273,7 +277,7 @@ export const seiten: Seite[] = [
 <h2>Orte in der Ortenau</h2>
 <p>Für die folgenden Orte habe ich zusammengetragen, was sich zum Ausbau belegen lässt. Weitere Orte ergänze ich, sobald ich verlässliche Informationen habe – Ortsseiten ohne echten Inhalt gibt es hier bewusst nicht.</p>
 <div class="karten">
-  <a class="karte" href="/ratgeber/ortenau/offenburg/"><strong>Offenburg</strong><span>Kreisstadt, Bahnknoten, Sitz von Technik-Lanz</span></a>
+  <a class="karte" href="/ratgeber/ortenau/offenburg/"><strong>Offenburg</strong><span>Kreisstadt, Bahnknoten, Einsatzort von Technik-Lanz</span></a>
   <a class="karte" href="/ratgeber/ortenau/oberkirch/"><strong>Oberkirch</strong><span>Renchtal: geförderter Ausbau in mehreren Phasen</span></a>
   <a class="karte" href="/ratgeber/ortenau/kehl/"><strong>Kehl</strong><span>Telekom-Ausbau in den Ortsteilen bis 2028</span></a>
   <a class="karte" href="/ratgeber/ortenau/lahr/"><strong>Lahr</strong><span>Telekom baut seit 2025 in Kernstadt und drei Stadtteilen</span></a>
@@ -295,10 +299,10 @@ export const seiten: Seite[] = [
     title: "Glasfaser und Internet in Offenburg: Anbieter, Ausbau, Tipps vor Ort",
     description: "Internet in Offenburg: Welche Anbieter in der Kreisstadt Glasfaser bauen, was Pendler am Bahnknoten beachten sollten und wie Sie die Verfügbarkeit prüfen.",
     h1: "Internet und Glasfaser in Offenburg",
-    kurz: "Offenburg", teaser: "Kreisstadt, Bahnknoten, Sitz von Technik-Lanz", crumbs: [R, O, { name: "Offenburg", path: "/ratgeber/ortenau/offenburg/" }],
+    kurz: "Offenburg", teaser: "Kreisstadt, Bahnknoten, Einsatzort von Technik-Lanz", crumbs: [R, O, { name: "Offenburg", path: "/ratgeber/ortenau/offenburg/" }],
     weiter: ["/ratgeber/ortenau/", "/ratgeber/glasfaser/", "/ratgeber/mobilfunk/"],
     inhalt: `
-<p class="lead">Offenburg ist nicht nur die Kreisstadt der Ortenau, sondern auch mein eigener Standort. Hier bin ich am schnellsten vor Ort – und kenne die Stadt mit ihren Ortschaften aus eigener Erfahrung.</p>
+<p class="lead">Offenburg ist die Kreisstadt der Ortenau und eines meiner wichtigsten Einsatzorte. Ich sitze in Lahr und komme zu Ihnen nach Offenburg – die Stadt mit ihren Ortschaften kenne ich aus der Praxis.</p>
 
 <h2>Glasfaser in Offenburg: wer baut aus?</h2>
 <p>In Offenburg treffen mehrere Ausbauwege aufeinander. Die Telekom ist in der Stadt seit Langem aktiv: Bereits 2011 kündigte sie an, gemeinsam mit der Stadt und Wohnungsunternehmen rund 13.000 Haushalte in der Oststadt, im Nordwesten und im Südwesten an ihr Glasfasernetz anzubinden. Heute betreibt sie eine eigene Ausbauseite für Offenburg mit Adressprüfung.</p>
@@ -322,7 +326,7 @@ export const seiten: Seite[] = [
 <p>Offenburg hat die Vorwahl 0781. Wechseln Sie den Anbieter oder steigen Sie auf Glasfaser um, können Sie Ihre Festnetznummer innerhalb des Ortsnetzes mitnehmen – auch bei einem Umzug innerhalb von Offenburg. Wichtig: die Rufnummernmitnahme im Auftrag ausdrücklich angeben.</p>
 
 <div class="box"><h3>Hilfe vor Ort in Offenburg</h3>
-<p>Router einrichten, WLAN im ganzen Haus, PC-Hilfe: Als IT-Dienstleister mit Sitz in Offenburg komme ich persönlich vorbei. Die erste Einschätzung am Telefon ist kostenlos, werktags melde ich mich innerhalb von 24 Stunden. <a href="/it-hilfe/">Mehr zur IT-Hilfe</a></p></div>
+<p>Router einrichten, WLAN im ganzen Haus, PC-Hilfe: Als IT-Dienstleister mit Sitz in Lahr komme ich nach Offenburg persönlich vorbei. Die erste Einschätzung am Telefon ist kostenlos, werktags melde ich mich innerhalb von 24 Stunden. <a href="/it-hilfe/">Mehr zur IT-Hilfe</a></p></div>
 
 {{rechner:dsl}}
 `,
@@ -380,14 +384,14 @@ export const seiten: Seite[] = [
   // ───────────────────────── Startseite (Inhalt in src/app/page.tsx) ─────────────────────────
   {
     path: '/', typ: 'start', stand: '2026-12-21', prio: 1,
-    title: 'KI & Automatisierung Ortenau – Lahr, Offenburg | Technik-Lanz',
-    description: 'KI-Beratung und Automatisierung für Betriebe in Lahr, Offenburg und der Ortenau: Routinearbeit abgeben, Prozesse verschlanken. Erstgespräch kostenlos.',
-    h1: 'KI und Automatisierung für Unternehmen in Lahr, Offenburg und der Ortenau',
+    title: 'Technik-Lanz: Software & KI-Automatisierung in Lahr, Offenburg',
+    description: 'Entwicklungspartner aus Lahr: individuelle Software, Webanwendungen mit Python, Django und React sowie KI-Automatisierung für die Ortenau. Erstgespräch kostenlos.',
+    h1: 'Individuelle Software und KI-Automatisierung für Unternehmen in Lahr, Offenburg und der Ortenau',
     faq: [
-      ['Was bietet Technik-Lanz an?', 'KI-Beratung, Prozessautomatisierung, E-Mail- und Dokumentenautomatisierung, KI-Assistenten und KI-Schulungen für Unternehmen in Lahr, Offenburg und der Ortenau. Dazu weiterhin IT-Hilfe vor Ort sowie Ratgeber und Vergleiche für Internet und Handytarife.'],
+      ['Was bietet Technik-Lanz an?', 'Individuelle Softwareentwicklung und Webanwendungen (Python, Django, React) sowie KI-Beratung, Prozessautomatisierung, E-Mail- und Dokumentenautomatisierung, KI-Assistenten und KI-Schulungen für Unternehmen in Lahr, Offenburg und der Ortenau. Dazu weiterhin IT-Hilfe vor Ort sowie Ratgeber und Vergleiche für Internet und Handytarife.'],
       ['Für welche Betriebe lohnt sich KI-Automatisierung?', 'Für kleine und mittlere Betriebe, Handwerk, Büros und Dienstleister mit wiederkehrenden Aufgaben wie Anfragen, Angeboten, Rechnungen oder Terminen. Ob es sich bei Ihnen lohnt, klärt das kostenlose Erstgespräch.'],
       ['Was kostet das Erstgespräch?', 'Nichts. Die telefonische Ersteinschätzung (10–15 Minuten) ist kostenlos und unverbindlich. Danach gibt es ein transparentes Angebot vorab, nach Aufwand oder als Festpreis.'],
-      ['Wo ist Technik-Lanz tätig?', 'Sitz ist Offenburg. Termine vor Ort sind in Offenburg, Lahr und im gesamten Ortenaukreis möglich, vieles läuft zusätzlich per Videocall und Fernzugriff.'],
+      ['Wo ist Technik-Lanz tätig?', 'Sitz ist Lahr. Termine vor Ort sind in Offenburg, Lahr und im gesamten Ortenaukreis möglich, vieles läuft zusätzlich per Videocall und Fernzugriff.'],
       ['Wie gehen Sie mit dem Datenschutz um?', 'Personenbezogene Daten gehören nur in geeignete Dienste mit Vertrag zur Auftragsverarbeitung. Bei sensiblen Daten bevorzuge ich Lösungen in der EU oder auf eigenen Servern. Das ersetzt keine Rechtsberatung.'],
       ['Gibt es noch IT-Hilfe und die Tarifvergleiche?', 'Ja. PC-Hilfe, WLAN und Router in Offenburg und Umgebung sowie Ratgeber und Vergleiche für Glasfaser, DSL und Handytarife bleiben bestehen.'],
     ],
@@ -495,7 +499,7 @@ export const seiten: Seite[] = [
 <p class="lead">Der PC ist langsam, das WLAN reicht nicht bis ins Kinderzimmer, der neue Router will nicht? Technik-Lanz ist Ihr persönlicher IT-Ansprechpartner in Offenburg – für Privathaushalte, Vereine und kleine Büros.</p>
 
 <div class="antwort"><p class="antwort-frage">Wer hilft in Offenburg bei PC-, WLAN- und Router-Problemen?</p>
-<p>Technik-Lanz von Daniel Lanz aus Offenburg (Vogelbeerweg 5) hilft vor Ort in Offenburg und im Umkreis von etwa 15 bis 20 Kilometern bei PC-Problemen, WLAN-Einrichtung, Routern und Druckern. Die erste Einschätzung am Telefon (10–15 Minuten) ist kostenlos, eine Rückmeldung kommt werktags innerhalb von 24 Stunden.</p></div>
+<p>Technik-Lanz von Daniel Lanz (Sitz: Kaiserstuhlblick 3, 77933 Lahr) hilft vor Ort in Offenburg und im Umkreis von etwa 15 bis 20 Kilometern bei PC-Problemen, WLAN-Einrichtung, Routern und Druckern. Die erste Einschätzung am Telefon (10–15 Minuten) ist kostenlos, eine Rückmeldung kommt werktags innerhalb von 24 Stunden.</p></div>
 
 {{kontakt}}
 
@@ -537,7 +541,7 @@ export const seiten: Seite[] = [
 <p class="lead">Der Computer startet ewig, der Drucker druckt nicht, das neue Notebook muss eingerichtet werden? PC-Hilfe von Technik-Lanz gibt es in Offenburg und Umgebung direkt bei Ihnen zu Hause – verständlich erklärt und ohne Fachchinesisch.</p>
 
 <div class="antwort"><p class="antwort-frage">Wer hilft in Offenburg, wenn der PC Probleme macht?</p>
-<p>Technik-Lanz aus Offenburg bietet PC-Hilfe vor Ort: Windows einrichten, langsame Computer beschleunigen, Drucker anschließen, Datensicherung einrichten sowie Smartphones und Tablets einrichten. Die erste Einschätzung am Telefon ist kostenlos; danach gibt es ein transparentes Angebot vorab – nach Aufwand oder zum vereinbarten Festpreis.</p></div>
+<p>Technik-Lanz aus Lahr bietet PC-Hilfe vor Ort: Windows einrichten, langsame Computer beschleunigen, Drucker anschließen, Datensicherung einrichten sowie Smartphones und Tablets einrichten. Die erste Einschätzung am Telefon ist kostenlos; danach gibt es ein transparentes Angebot vorab – nach Aufwand oder zum vereinbarten Festpreis.</p></div>
 
 {{kontakt}}
 
@@ -577,7 +581,7 @@ export const seiten: Seite[] = [
 <p class="lead">Im Wohnzimmer geht alles, im Obergeschoss bricht das Video ab? Das liegt selten am Tarif, sondern meist am WLAN. Ich plane und richte in Offenburg und Umgebung WLAN so ein, dass es dort ankommt, wo Sie es brauchen.</p>
 
 <div class="antwort"><p class="antwort-frage">Wer hilft beim WLAN einrichten in Offenburg?</p>
-<p>Technik-Lanz aus Offenburg richtet WLAN in Häusern, Wohnungen und kleinen Büros ein: Router richtig platzieren, Mesh-Systeme oder per Kabel angebundene Access Points einrichten und Funklöcher beseitigen. Die erste Einschätzung am Telefon ist kostenlos, eine Rückmeldung gibt es werktags innerhalb von 24 Stunden.</p></div>
+<p>Technik-Lanz aus Lahr richtet WLAN in Häusern, Wohnungen und kleinen Büros ein: Router richtig platzieren, Mesh-Systeme oder per Kabel angebundene Access Points einrichten und Funklöcher beseitigen. Die erste Einschätzung am Telefon ist kostenlos, eine Rückmeldung gibt es werktags innerhalb von 24 Stunden.</p></div>
 
 {{kontakt}}
 
@@ -619,7 +623,7 @@ export const seiten: Seite[] = [
 <p class="lead">Neuer Anbieter, neuer Router, und am Umstellungstag geht nichts mehr? Ich richte Router in Offenburg und Umgebung ein – mit Internet, Telefonie und WLAN, damit nach dem Wechsel alles sofort läuft.</p>
 
 <div class="antwort"><p class="antwort-frage">Wer richtet in Offenburg einen Router ein?</p>
-<p>Technik-Lanz aus Offenburg richtet Router nach einem Anbieterwechsel oder für einen neuen Glasfaseranschluss ein: Zugangsdaten, Telefonie mit Rufnummernübernahme, WLAN und Gastnetz. Die erste Einschätzung am Telefon ist kostenlos, eine Rückmeldung kommt werktags innerhalb von 24 Stunden.</p></div>
+<p>Technik-Lanz aus Lahr richtet Router nach einem Anbieterwechsel oder für einen neuen Glasfaseranschluss ein: Zugangsdaten, Telefonie mit Rufnummernübernahme, WLAN und Gastnetz. Die erste Einschätzung am Telefon ist kostenlos, eine Rückmeldung kommt werktags innerhalb von 24 Stunden.</p></div>
 
 {{kontakt}}
 
@@ -677,11 +681,11 @@ export const seiten: Seite[] = [
     crumbs: [{ name: 'Impressum', path: '/impressum/' }],
     inhalt: `
 <h2>Angaben gemäß § 5 DDG</h2>
-<p>${'Technik-Lanz'}<br>Inhaber: Daniel Lanz<br>Vogelbeerweg 5<br>77656 Offenburg<br>Deutschland</p>
+<p>${'Technik-Lanz'}<br>Inhaber: Daniel Lanz<br>Kaiserstuhlblick 3<br>77933 Lahr<br>Deutschland</p>
 <h2>Kontakt</h2>
 <p>Telefon: <a href="tel:+491742638614">+49 174 263 8614</a><br>E-Mail: <a href="mailto:info@technik-lanz.de">info@technik-lanz.de</a></p>
 <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-<p>Daniel Lanz, Vogelbeerweg 5, 77656 Offenburg</p>
+<p>Daniel Lanz, Kaiserstuhlblick 3, 77933 Lahr</p>
 <h2 id="vergleichsrechner">Hinweise zu Vergleichsrechnern</h2>
 <p>Die Vergleichsrechner auf dieser Website werden bereitgestellt von der TARIFCHECK24 GmbH, Zollstr. 11b, 21465 Wentorf bei Hamburg (powered by TARIFCHECK24 GmbH).</p>
 {{impressum}}
@@ -701,7 +705,7 @@ export const seiten: Seite[] = [
     crumbs: [{ name: 'Datenschutz', path: '/datenschutz/' }],
     inhalt: `
 <h2>1. Verantwortlicher</h2>
-<p>Technik-Lanz, Inhaber Daniel Lanz, Vogelbeerweg 5, 77656 Offenburg<br>E-Mail: <a href="mailto:info@technik-lanz.de">info@technik-lanz.de</a>, Telefon: +49 174 263 8614</p>
+<p>Technik-Lanz, Inhaber Daniel Lanz, Kaiserstuhlblick 3, 77933 Lahr<br>E-Mail: <a href="mailto:info@technik-lanz.de">info@technik-lanz.de</a>, Telefon: +49 174 263 8614</p>
 
 <h2>2. Hosting und Server-Logfiles</h2>
 <p>Diese Website wird auf einem eigenen Server in einem Rechenzentrum in Deutschland betrieben. Beim Aufruf werden technisch notwendige Daten verarbeitet (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem). Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO zur sicheren und stabilen Bereitstellung der Website. Server-Logfiles werden nach kurzer Zeit gelöscht.</p>
@@ -725,8 +729,8 @@ export const seiten: Seite[] = [
 <h3>Provision</h3>
 <p>Kommt über ein Werbemittel ein verifizierter Vertragsabschluss oder eine verifizierte Anfrage zustande, erhalten wir eine Provision. Personenbezogene Daten von Ihnen erhalten wir dabei nicht.</p>
 
-<h2>5. Kontakt per E-Mail oder Telefon</h2>
-<p>Wenn Sie uns kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO) und löschen sie, sobald sie nicht mehr erforderlich sind.</p>
+<h2>5. Anfrageformular, E-Mail und Telefon</h2>
+<p>Wenn Sie das Anfrageformular nutzen, verarbeiten wir die Angaben (Name, Unternehmen, E-Mail-Adresse, gewünschte Leistung, Projektbeschreibung, optional Budget und Projektstart) ausschließlich, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Die Eingaben werden per HTTPS an einen eigenen Server in Deutschland übertragen, dort geprüft und per E-Mail an uns weitergeleitet. Eine Bestätigung senden wir an die von Ihnen angegebene Adresse. Zum Schutz vor Missbrauch wird Ihre IP-Adresse kurzzeitig im Arbeitsspeicher gezählt (Begrenzung der Anfragen pro Stunde) und nicht dauerhaft gespeichert. Anfragen löschen wir, sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Gleiches gilt für Anfragen per E-Mail oder Telefon.</p>
 
 <h2>6. Ihre Rechte</h2>
 <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, eine erteilte Einwilligung jederzeit zu widerrufen. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, etwa beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</p>

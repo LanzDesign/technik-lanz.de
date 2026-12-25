@@ -6,14 +6,15 @@ import Link from 'next/link'
 import Icon from './Icon'
 
 const LINKS: [string, string][] = [
-  ['/ki-automatisierung/', 'KI & Automatisierung'],
-  ['/ki-automatisierung-beispiele/', 'Beispiele'],
-  ['/ki-automatisierung-ortenau/', 'Region'],
-  ['/internet-handy/', 'Internet & Handy'],
-  ['/it-hilfe/', 'IT-Hilfe'],
-  ['/faq/', 'FAQ'],
+  ['/', 'Startseite'],
+  ['/#leistungen', 'Leistungen'],
+  ['/ki-automatisierung/', 'KI-Automatisierung'],
+  ['/projekte/', 'Projekte'],
+  ['/ueber-uns/', 'Über mich'],
   ['/kontakt/', 'Kontakt'],
 ]
+// Zusätzlich im mobilen Menü
+const WEITERE: [string, string][] = [['/internet-handy/', 'Internet & Handy'], ['/it-hilfe/', 'IT-Hilfe'], ['/faq/', 'FAQ']]
 
 // Desktop: Textleiste. Mobil: Telefon-Knopf + Hamburger-Menü mit großen Tippflächen.
 export default function Navigation() {
@@ -34,7 +35,7 @@ export default function Navigation() {
       <nav className="nav-desk" aria-label="Hauptnavigation">
         {LINKS.filter(([p]) => p !== '/kontakt/').map(([p, t]) => <Link key={p} href={p}>{t}</Link>)}
       </nav>
-      <a className="btn btn-klein top-cta" href="/kontakt/">Erstgespräch</a>
+      <a className="btn btn-klein top-cta" href="/kontakt/">Projekt besprechen</a>
       <a className="tel-knopf" href="tel:+491742638614" aria-label="Anrufen: 0174 263 8614"><Icon name="handy" size={20} /></a>
       <button type="button" className="burger" aria-expanded={offen} aria-controls="mobil-menue" aria-label={offen ? 'Menü schließen' : 'Menü öffnen'} onClick={() => setOffen(!offen)}>
         <span /><span /><span />
@@ -42,7 +43,7 @@ export default function Navigation() {
       {offen && createPortal(
         <div id="mobil-menue" className="mobil-menue" role="dialog" aria-label="Menü">
           <nav aria-label="Mobile Navigation" onClick={() => setOffen(false)}>
-            {LINKS.map(([p, t]) => <Link key={p} href={p}>{t}</Link>)}
+            {[...LINKS, ...WEITERE].map(([p, t]) => <Link key={p} href={p}>{t}</Link>)}
           </nav>
           <a className="btn btn-gross btn-block" href="tel:+491742638614"><Icon name="handy" size={18} /> 0174 263 8614</a>
           <p className="klein">Kostenloses Erstgespräch · Rückmeldung in 24 h (Mo–Fr)</p>

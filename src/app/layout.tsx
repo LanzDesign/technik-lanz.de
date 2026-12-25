@@ -4,6 +4,7 @@ import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import Navigation from '@/components/Navigation'
 import ThemeToggle, { THEMA_SKRIPT } from '@/components/ThemeToggle'
 import Icon from '@/components/Icon'
+import Reveal from '@/components/Reveal'
 import { BETRIEB, WEBGUARD } from '@/content/seiten'
 import './globals.css'
 
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: 'Technik-Lanz', locale: 'de_DE', type: 'website', images: ['/logo.png'] },
   twitter: { card: 'summary', images: ['/logo.png'] },
   // Regionale Signale (wie bei huels-bodenbelaege.de)
-  other: { 'geo.region': 'DE-BW', 'geo.placename': 'Offenburg', 'geo.position': '48.4721;7.9416', ICBM: '48.4721, 7.9416' },
+  other: { 'geo.region': 'DE-BW', 'geo.placename': 'Lahr', 'geo.position': '48.3494;7.8855', ICBM: '48.3494, 7.8855' },
 }
 export const viewport: Viewport = {
   themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ffffff' }, { media: '(prefers-color-scheme: dark)', color: '#0d0f12' }],
@@ -39,22 +40,22 @@ const Marke = ({ hell = false }: { hell?: boolean }) => (
 )
 
 // LocalBusiness mit Angaben aus dem Impressum (NAP)
-const ORTE = ['Offenburg', 'Lahr', 'Kehl', 'Achern', 'Oberkirch', 'Gengenbach', 'Ettenheim', 'Appenweier', 'Willstätt', 'Schutterwald', 'Neuried']
+const ORTE = ['Offenburg', 'Lahr', 'Kehl', 'Achern', 'Oberkirch', 'Gengenbach', 'Ettenheim', 'Appenweier', 'Willstätt', 'Schutterwald', 'Neuried', 'Friesenheim', 'Hohberg', 'Kippenheim', 'Mahlberg', 'Schwanau', 'Seelbach', 'Haslach im Kinzigtal']
 const LOCAL_BUSINESS = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': 'https://technik-lanz.de/#betrieb',
-  name: 'Technik-Lanz', alternateName: ['Technik-Lanz – KI & Automatisierung Ortenau', 'Technik-Lanz – IT-Hilfe Offenburg'], url: 'https://technik-lanz.de/',
-  description: 'KI-Beratung und Automatisierung für Unternehmen in Lahr, Offenburg und der Ortenau: Prozess-Check, Workflows, E-Mail- und Dokumentenautomatisierung, KI-Assistenten, Schulungen. Dazu IT-Hilfe vor Ort sowie Ratgeber und Vergleiche für Internet und Handytarife.',
+  name: 'Technik-Lanz', alternateName: ['Technik-Lanz – Softwareentwicklung & KI-Automatisierung', 'Technik-Lanz – KI & Automatisierung Ortenau', 'Technik-Lanz – IT-Hilfe Offenburg'], url: 'https://technik-lanz.de/',
+  description: 'Unabhängiger Entwicklungspartner für individuelle Softwareentwicklung, Webanwendungen (Python, Django, React) und KI-Automatisierung für Unternehmen in Lahr, Offenburg und der Ortenau: Prozess-Check, Workflows, E-Mail- und Dokumentenautomatisierung, KI-Assistenten, Schulungen. Dazu IT-Hilfe vor Ort sowie Ratgeber und Vergleiche für Internet und Handytarife.',
   image: 'https://technik-lanz.de/logo.png', logo: 'https://technik-lanz.de/logo.png',
   telephone: '+49-174-263-8614', email: BETRIEB.email,
-  founder: { '@type': 'Person', name: BETRIEB.inhaber },
-  address: { '@type': 'PostalAddress', streetAddress: BETRIEB.strasse, postalCode: '77656', addressLocality: 'Offenburg', addressRegion: 'Baden-Württemberg', addressCountry: 'DE' },
-  geo: { '@type': 'GeoCoordinates', latitude: 48.4721, longitude: 7.9416 },
+  founder: { '@type': 'Person', name: BETRIEB.inhaber, jobTitle: 'Inhaber und Softwareentwickler', url: 'https://technik-lanz.de/ueber-uns/' },
+  address: { '@type': 'PostalAddress', streetAddress: BETRIEB.strasse, postalCode: BETRIEB.plz, addressLocality: BETRIEB.ort, addressRegion: 'Baden-Württemberg', addressCountry: 'DE' },
+  geo: { '@type': 'GeoCoordinates', latitude: 48.3494, longitude: 7.8855 },
   areaServed: [...ORTE.map((n) => ({ '@type': 'City', name: n })), { '@type': 'AdministrativeArea', name: 'Ortenaukreis' }],
-  knowsAbout: ['KI-Beratung', 'Prozessautomatisierung', 'Workflow-Automatisierung', 'KI-Schulung', 'Datenschutz bei KI', 'WLAN einrichten', 'Mesh-WLAN', 'Router einrichten', 'Glasfaser', 'DSL', 'PC-Hilfe', 'Windows', 'Datensicherung', 'Drucker einrichten', 'Smartphone einrichten'],
+  knowsAbout: ['Individuelle Softwareentwicklung', 'Webanwendungen', 'Python', 'Django', 'React', 'KI-Agenten', 'KI-Beratung', 'Prozessautomatisierung', 'Workflow-Automatisierung', 'KI-Schulung', 'Datenschutz bei KI', 'WLAN einrichten', 'Mesh-WLAN', 'Router einrichten', 'Glasfaser', 'DSL', 'PC-Hilfe', 'Windows', 'Datensicherung', 'Drucker einrichten', 'Smartphone einrichten'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog', name: 'KI, Automatisierung und IT-Hilfe',
     itemListElement: [
-      ['KI-Beratung', '/ki-beratung/'], ['Prozessautomatisierung', '/prozessautomatisierung/'], ['E-Mails und Dokumente automatisieren', '/dokumente-e-mails-automatisieren/'],
+      ['Individuelle Softwareentwicklung', '/softwareentwicklung/'], ['KI-Beratung', '/ki-beratung/'], ['Prozessautomatisierung', '/prozessautomatisierung/'], ['E-Mails und Dokumente automatisieren', '/dokumente-e-mails-automatisieren/'],
       ['KI-Assistent und Chatbot', '/ki-assistent-chatbot/'], ['KI-Schulung', '/ki-schulung/'],
       ['PC-Hilfe', '/it-hilfe/pc-hilfe-offenburg/'], ['WLAN einrichten', '/it-hilfe/wlan-einrichten-offenburg/'],
       ['Router einrichten', '/it-hilfe/router-einrichten-offenburg/'], ['Kostenlose telefonische Ersteinschätzung', '/kontakt/'],
@@ -81,17 +82,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
         <div id="inhalt">{children}</div>
-
-        <section className="vers" aria-label="Bibelvers">
-          <div className="vers-in">
-            <Icon name="herz" size={28} />
-            <blockquote>„Also hat Gott die Welt geliebt, daß er seinen eingeborenen Sohn gab, auf daß alle, die an ihn glauben, nicht verloren werden, sondern das ewige Leben haben.“</blockquote>
-            <cite>Johannes 3,16 · Lutherbibel 1912</cite>
-            <div><span className="liebt">Jesus liebt dich.</span></div>
-          </div>
-        </section>
+        <Reveal />
 
         <footer className="fuss">
+          <section className="vers" aria-label="Bibelvers">
+            <div className="vers-in">
+              <Icon name="herz" size={28} />
+              <blockquote>„Also hat Gott die Welt geliebt, daß er seinen eingeborenen Sohn gab, auf daß alle, die an ihn glauben, nicht verloren werden, sondern das ewige Leben haben.“</blockquote>
+              <cite>Johannes 3,16 · Lutherbibel 1912</cite>
+              <div><span className="liebt">Jesus liebt dich.</span></div>
+            </div>
+          </section>
           <div className="fuss-in">
             <div className="fuss-marke">
               <Marke hell />
@@ -100,8 +101,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <ThemeToggle />
             </div>
             <div>
-              <p className="fuss-titel">KI &amp; Automatisierung</p>
+              <p className="fuss-titel">Software, KI &amp; Automatisierung</p>
               <ul>
+                <li><Link href="/softwareentwicklung/">Softwareentwicklung</Link></li><li><Link href="/beispiele-ausprobieren/">Beispiele ausprobieren</Link></li><li><Link href="/ki-agenten-mittelstand/">KI-Agenten</Link></li>
                 <li><Link href="/ki-beratung/">KI-Beratung</Link></li><li><Link href="/prozessautomatisierung/">Prozessautomatisierung</Link></li>
                 <li><Link href="/dokumente-e-mails-automatisieren/">E-Mails &amp; Dokumente</Link></li><li><Link href="/ki-assistent-chatbot/">KI-Assistent &amp; Chatbot</Link></li>
                 <li><Link href="/ki-schulung/">KI-Schulung</Link></li><li><Link href="/ki-datenschutz/">KI &amp; Datenschutz</Link></li>
@@ -112,7 +114,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p className="fuss-titel">Region</p>
               <ul>
                 <li><Link href="/ki-automatisierung-lahr/">KI &amp; Automatisierung Lahr</Link></li><li><Link href="/ki-automatisierung-offenburg/">KI &amp; Automatisierung Offenburg</Link></li>
-                <li><Link href="/ki-automatisierung-ortenau/">KI Beratung Ortenau</Link></li><li><Link href="/ki-fuer-handwerksbetriebe/">KI für Handwerk</Link></li>
+                <li><Link href="/ki-automatisierung-friesenheim/">Friesenheim</Link></li><li><Link href="/ki-automatisierung-ettenheim/">Ettenheim</Link></li>
+                <li><Link href="/ki-automatisierung-kehl/">Kehl</Link></li><li><Link href="/ki-automatisierung-oberkirch/">Oberkirch</Link></li>
+                <li><Link href="/ki-automatisierung-ortenau/">Alle Orte der Ortenau</Link></li><li><Link href="/ki-fuer-handwerksbetriebe/">KI für Handwerk</Link></li>
                 <li><Link href="/ki-fuer-buero-und-dienstleister/">KI für Büros</Link></li>
               </ul>
             </div>
@@ -126,7 +130,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </ul>
             </div>
           </div>
-          <p className="fuss-unten">© {new Date().getFullYear()} Technik-Lanz, Offenburg · <Link href="/impressum/">Impressum</Link> · <Link href="/datenschutz/">Datenschutz</Link> · <Link href="/werbehinweis/">Werbehinweis</Link> · Alle Texte sind eigene Inhalte. Vergleichsrechner powered by TARIFCHECK24 GmbH.</p>
+          <p className="fuss-unten">© {new Date().getFullYear()} Technik-Lanz, Lahr · <Link href="/impressum/">Impressum</Link> · <Link href="/datenschutz/">Datenschutz</Link> · <Link href="/werbehinweis/">Werbehinweis</Link> · Alle Texte sind eigene Inhalte. Vergleichsrechner powered by TARIFCHECK24 GmbH.</p>
         </footer>
       </body>
     </html>

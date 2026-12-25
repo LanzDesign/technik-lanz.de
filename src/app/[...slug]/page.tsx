@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import SeitenAnsicht from '@/components/SeitenAnsicht'
-import { seiten, seiteFuer } from '@/content/seiten'
+import { seiten, seiteFuer, kurzBeschreibung, OG_BILD } from '@/content/seiten'
 
 export const dynamicParams = false
 
@@ -16,9 +16,10 @@ export function generateMetadata({ params }: { params: { slug: string[] } }): Me
   if (!s) return {}
   return {
     title: { absolute: s.title },
-    description: s.description,
+    description: kurzBeschreibung(s.description),
     alternates: { canonical: s.path },
-    openGraph: { title: s.title, description: s.description, url: s.path, type: s.typ === 'artikel' ? 'article' : 'website' },
+    openGraph: { title: s.title, description: kurzBeschreibung(s.description), url: s.path, siteName: 'Technik-Lanz', locale: 'de_DE', images: [OG_BILD], type: s.typ === 'artikel' ? 'article' : 'website' },
+    twitter: { card: 'summary_large_image', title: s.title, description: kurzBeschreibung(s.description), images: [OG_BILD.url] },
   }
 }
 

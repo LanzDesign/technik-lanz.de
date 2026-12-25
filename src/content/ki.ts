@@ -1,6 +1,7 @@
 // KI- und Automatisierungsseiten von technik-lanz.de (Hauptangebot ab Dezember 2026).
 // Regeln: keine erfundenen Referenzen, Kundenzahlen, Preise oder Ergebnisse. Unbelegtes nur als <!-- TODO --> markieren.
 import { KI_STAND as D, type Crumb, type Seite } from './basis'
+import { ORTSLISTE } from './orte'
 
 const L: Crumb = { name: 'KI & Automatisierung', path: '/ki-automatisierung/' }
 const GEBIET = 'Lahr, Offenburg und Ortenau'
@@ -25,7 +26,7 @@ export const kiSeiten: Seite[] = [
 <p class="lead">Angebote schreiben, E-Mails sortieren, Rechnungen ablegen, Anfragen beantworten: In vielen Betrieben frisst Routinearbeit Stunden, die für Kunden und Aufträge fehlen. Ich helfe Unternehmen in Lahr, Offenburg und der gesamten Ortenau, diese Arbeit mit KI und Automatisierung zu verkleinern – pragmatisch, verständlich und mit Blick auf den Datenschutz.</p>
 
 <div class="antwort"><p class="antwort-frage">Wer bietet KI-Beratung und Automatisierung in der Ortenau an?</p>
-<p>Technik-Lanz von Daniel Lanz aus Offenburg berät Unternehmen in Lahr, Offenburg und im gesamten Ortenaukreis zu KI und Automatisierung: vom Prozess-Check über automatisierte Abläufe und KI-Assistenten bis zur Schulung des Teams. Das erste Gespräch am Telefon ist kostenlos, eine Rückmeldung kommt werktags innerhalb von 24 Stunden.</p></div>
+<p>Technik-Lanz von Daniel Lanz aus Lahr berät Unternehmen in Lahr, Offenburg und im gesamten Ortenaukreis zu KI und Automatisierung: vom Prozess-Check über automatisierte Abläufe und KI-Assistenten bis zur Schulung des Teams. Das erste Gespräch am Telefon ist kostenlos, eine Rückmeldung kommt werktags innerhalb von 24 Stunden.</p></div>
 
 {{kontakt:ki}}
 
@@ -46,11 +47,14 @@ export const kiSeiten: Seite[] = [
   <li><strong>Betrieb und Pflege:</strong> Ich erkläre Ihrem Team, wie alles funktioniert, und bleibe Ansprechpartner, wenn sich etwas ändert.</li>
 </ol>
 
+<h2>Wenn Standardwerkzeuge nicht reichen</h2>
+<p>Manche Abläufe lassen sich nicht mit fertigen Werkzeugen abbilden. Dann entwickle ich eine maßgeschneiderte Lösung: Webanwendung, Schnittstelle oder KI-Funktion in Ihrer Software. Mehr dazu unter ${link('/softwareentwicklung/', 'individuelle Softwareentwicklung')}.</p>
+
 <h2>Für wen ist das gedacht?</h2>
 <p>Für kleine und mittlere Unternehmen, Handwerksbetriebe, Büros, Kanzleien, Praxen-Verwaltungen und Selbstständige, die keine eigene IT-Abteilung haben. Mehr dazu auf den Seiten ${link('/ki-fuer-handwerksbetriebe/', 'KI für Handwerksbetriebe')} und ${link('/ki-fuer-buero-und-dienstleister/', 'KI für Büros und Dienstleister')}.</p>
 
 <h2 id="einsatzgebiet">Einsatzgebiet</h2>
-<p>Mein Sitz ist <strong>Offenburg</strong>. Beratung, Workshops und Einrichtung sind in <strong>${link('/ki-automatisierung-offenburg/', 'Offenburg')}</strong>, <strong>${link('/ki-automatisierung-lahr/', 'Lahr')}</strong> und im übrigen <strong>${link('/ki-automatisierung-ortenau/', 'Ortenaukreis')}</strong> möglich – vor Ort oder per Videocall. Vieles lässt sich ohnehin aus der Ferne einrichten, sodass auch Betriebe außerhalb der Ortenau ansprechbar sind.</p>
+<p>Mein Sitz ist <strong>Lahr</strong>. Beratung, Workshops und Einrichtung sind in <strong>${link('/ki-automatisierung-lahr/', 'Lahr')}</strong>, <strong>${link('/ki-automatisierung-offenburg/', 'Offenburg')}</strong> und im übrigen <strong>${link('/ki-automatisierung-ortenau/', 'Ortenaukreis')}</strong> möglich – vor Ort oder per Videocall. Vieles lässt sich ohnehin aus der Ferne einrichten, sodass auch Betriebe außerhalb der Ortenau ansprechbar sind.</p>
 `,
     faq: [
       ['Für welche Betriebe lohnt sich KI-Automatisierung?', 'Für Betriebe mit wiederkehrenden Aufgaben, die immer ähnlich ablaufen: Anfragen beantworten, Rechnungen erfassen, Angebote schreiben, Termine bestätigen. Je häufiger und gleichförmiger eine Aufgabe ist, desto eher lohnt sich Automatisierung.'],
@@ -500,17 +504,18 @@ export const kiSeiten: Seite[] = [
     title: 'KI & Automatisierung Lahr: Beratung für Betriebe | Technik-Lanz',
     description: 'KI-Beratung und Automatisierung für Unternehmen in Lahr und den Stadtteilen: Prozesse prüfen, Routine abgeben, Team schulen. Erstgespräch kostenlos.',
     h1: 'KI und Automatisierung in Lahr',
-    kurz: 'Lahr', teaser: 'KI-Beratung für Betriebe in Lahr und den Stadtteilen', crumbs: [L, { name: 'Lahr', path: '/ki-automatisierung-lahr/' }],
+    kurz: 'Lahr', teaser: 'Mein Sitz: KI-Beratung für Betriebe in Lahr und den Stadtteilen', crumbs: [L, { name: 'Lahr', path: '/ki-automatisierung-lahr/' }],
     weiter: ['/ki-automatisierung-offenburg/', '/ki-automatisierung-ortenau/', '/ki-beratung/'],
     inhalt: `
-<p class="lead">Lahr ist Große Kreisstadt im Ortenaukreis, etwa 25 Kilometer südlich von Offenburg – ein Standort mit Handwerk, Mittelstand, Handel und Dienstleistern. Für Betriebe hier biete ich KI-Beratung und Automatisierung an: Termine in Lahr oder per Videocall.</p>
+<p class="lead">Lahr ist Große Kreisstadt im Ortenaukreis, etwa 25 Kilometer südlich von Offenburg – ein Standort mit Handwerk, Mittelstand, Handel und Dienstleistern. Hier sitzt Technik-Lanz. Für Betriebe in Lahr biete ich KI-Beratung und Automatisierung an: Termine bei Ihnen vor Ort oder per Videocall.</p>
 
 <div class="antwort"><p class="antwort-frage">Gibt es KI-Beratung für Unternehmen in Lahr?</p>
-<p>Ja. Technik-Lanz aus Offenburg berät Unternehmen in Lahr und den Stadtteilen zu KI und Automatisierung: Prozess-Check, Workflows, E-Mail- und Dokumentenautomatisierung, KI-Assistenten und Team-Workshops. Das erste Gespräch am Telefon ist kostenlos, Rückmeldung werktags innerhalb von 24 Stunden.</p></div>
+<p>Ja. Technik-Lanz sitzt in Lahr (Kaiserstuhlblick 3, 77933 Lahr) und berät Unternehmen in Lahr und den Stadtteilen zu KI und Automatisierung: Prozess-Check, Workflows, E-Mail- und Dokumentenautomatisierung, KI-Assistenten und Team-Workshops. Das erste Gespräch am Telefon ist kostenlos, Rückmeldung werktags innerhalb von 24 Stunden.</p></div>
 
 {{kontakt:ki}}
 
-<h2>Was ich Betrieben in Lahr anbiete</h2>
+<h2>Was bietet Technik-Lanz Betrieben in Lahr an?</h2>
+<p class="direkt">KI-Beratung, Prozessautomatisierung, halbautomatische Bearbeitung von E-Mails und Dokumenten sowie KI-Schulungen für Ihr Team.</p>
 <ul>
   <li>${link('/ki-beratung/', 'KI-Beratung')}: wo lohnt sich KI in Ihrem Betrieb?</li>
   <li>${link('/prozessautomatisierung/', 'Prozessautomatisierung')}: Programme verbinden und Routine abgeben.</li>
@@ -518,14 +523,17 @@ export const kiSeiten: Seite[] = [
   <li>${link('/ki-schulung/', 'KI-Schulung')} für Ihr Team vor Ort.</li>
 </ul>
 
-<h2>Termine in Lahr und den Stadtteilen</h2>
-<p>Ob Innenstadt, Dinglingen, Kuhbach, Reichenbach, Sulz oder ein anderer Stadtteil: Für Gespräche und Workshops komme ich zu Ihnen. Die Fahrt aus Offenburg dauert etwa eine halbe Stunde. Wer lieber nicht warten möchte, bespricht den Prozess-Check per Videocall und die Einrichtung per Fernzugriff.</p>
+<h2>Kommt Technik-Lanz für Termine in die Lahrer Stadtteile?</h2>
+<p class="direkt">Ja. Technik-Lanz sitzt in Lahr und kommt für Gespräche, Prozess-Checks und Workshops direkt zu Ihnen.</p>
+<p>Ob Innenstadt, Dinglingen, Kuhbach, Reichenbach, Sulz oder ein anderer Stadtteil: Sie müssen nirgendwohin fahren. Wer lieber nicht warten möchte, bespricht den Prozess-Check per Videocall und die Einrichtung per Fernzugriff.</p>
 <!-- TODO Lokal-Fakten ergänzen, sobald belegt: Branchenschwerpunkte, Wirtschaftsförderung Lahr, Veranstaltungen (Gewerbeverein), Referenzen aus Lahr. Ortsvorwahl 07821. -->
 
-<h2>Unterstützung durch die Kammer</h2>
-<p>Die IHK Südlicher Oberrhein hat ihren Sitz in Lahr. Für Digitalisierungsfragen und aktuelle Förderprogramme ist sie – bzw. für Handwerksbetriebe die Handwerkskammer Freiburg – eine gute Anlaufstelle. Förderanträge müssen meist vor Projektbeginn gestellt werden. Mehr zu Kosten: ${link('/ki-automatisierung-kosten/', 'KI-Automatisierung Kosten')}.</p>
+<h2>Wo gibt es in Lahr Unterstützung bei Digitalisierung und Förderung?</h2>
+<p class="direkt">Die IHK Südlicher Oberrhein mit Sitz in Lahr und für Handwerksbetriebe die Handwerkskammer Freiburg sind gute Anlaufstellen für Digitalisierungsfragen und Förderprogramme.</p>
+<p>Förderanträge müssen meist vor Projektbeginn gestellt werden. Mehr zu Kosten: ${link('/ki-automatisierung-kosten/', 'KI-Automatisierung Kosten')}.</p>
 `,
     faq: [
+      ['Wo sitzt Technik-Lanz?', 'Technik-Lanz sitzt in Lahr (Kaiserstuhlblick 3, 77933 Lahr). Termine finden bei Ihnen vor Ort oder per Videocall statt.'],
       ['Kommen Sie für Termine nach Lahr?', 'Ja. Gespräche, Prozess-Checks und Workshops sind in Lahr und den Stadtteilen möglich, alternativ per Videocall.'],
       ['Was kostet das Erstgespräch?', 'Nichts. Die telefonische Ersteinschätzung (10–15 Minuten) ist kostenlos und unverbindlich.'],
       ['Arbeiten Sie auch mit Handwerksbetrieben in Lahr?', 'Ja. Besonders gut lassen sich Büro- und Verwaltungsabläufe automatisieren, siehe KI für Handwerksbetriebe.'],
@@ -534,19 +542,20 @@ export const kiSeiten: Seite[] = [
   {
     path: '/ki-automatisierung-offenburg/', typ: 'ort', stand: D, prio: 0.9, service: 'KI und Automatisierung', gebiet: 'Offenburg', icon: 'region',
     title: 'KI & Automatisierung Offenburg: Beratung & Umsetzung | Technik-Lanz',
-    description: 'KI-Beratung und Automatisierung für Unternehmen in Offenburg: Workflows, E-Mail- und Dokumentenautomatisierung, KI-Schulung. Persönlich vor Ort, Erstgespräch kostenlos.',
+    description: 'KI-Beratung und Automatisierung für Betriebe in Offenburg: Workflows, E-Mail- und Dokumentenautomatisierung, KI-Schulung. Vor Ort, Erstgespräch kostenlos.',
     h1: 'KI und Automatisierung in Offenburg',
-    kurz: 'Offenburg', teaser: 'Mein Standort: schnell vor Ort', crumbs: [L, { name: 'Offenburg', path: '/ki-automatisierung-offenburg/' }],
+    kurz: 'Offenburg', teaser: 'Persönlich bei Ihnen vor Ort', crumbs: [L, { name: 'Offenburg', path: '/ki-automatisierung-offenburg/' }],
     weiter: ['/ki-automatisierung-lahr/', '/ki-automatisierung-ortenau/', '/ki-beratung/'],
     inhalt: `
-<p class="lead">Offenburg ist meine Heimatbasis: Hier sitzt Technik-Lanz, hier bin ich am schnellsten bei Ihnen. Die Kreisstadt des Ortenaukreises ist Sitz des Landratsamts, Hochschulstandort und Verkehrsknoten – und Heimat vieler Betriebe, die ihren Büroalltag verschlanken möchten.</p>
+<p class="lead">Technik-Lanz sitzt in Lahr und kommt zu Ihnen nach Offenburg. Die Kreisstadt des Ortenaukreises ist Sitz des Landratsamts, Hochschulstandort und Verkehrsknoten – und Heimat vieler Betriebe, die ihren Büroalltag verschlanken möchten.</p>
 
 <div class="antwort"><p class="antwort-frage">Wer berät in Offenburg zu KI und Automatisierung?</p>
-<p>Technik-Lanz von Daniel Lanz (Vogelbeerweg 5, 77656 Offenburg) berät Unternehmen in Offenburg und den Ortschaften zu KI und Automatisierung: Prozess-Check, Workflows, KI-Assistenten, E-Mail- und Dokumentenautomatisierung sowie Team-Workshops. Erstgespräch kostenlos, Rückmeldung werktags innerhalb von 24 Stunden.</p></div>
+<p>Technik-Lanz von Daniel Lanz (Sitz: Kaiserstuhlblick 3, 77933 Lahr) berät Unternehmen in Offenburg und den Ortschaften zu KI und Automatisierung: Prozess-Check, Workflows, KI-Assistenten, E-Mail- und Dokumentenautomatisierung sowie Team-Workshops. Erstgespräch kostenlos, Rückmeldung werktags innerhalb von 24 Stunden.</p></div>
 
 {{kontakt:ki}}
 
-<h2>Leistungen für Betriebe in Offenburg</h2>
+<h2>Welche Leistungen gibt es für Betriebe in Offenburg?</h2>
+<p class="direkt">KI-Beratung, Prozessautomatisierung, KI-Assistenten und Schulungen, vor Ort bei Ihnen oder online.</p>
 <ul>
   <li>${link('/ki-beratung/', 'KI-Beratung')} mit Prozess-Check und Prioritätenliste.</li>
   <li>${link('/prozessautomatisierung/', 'Prozessautomatisierung')} für wiederkehrende Abläufe.</li>
@@ -554,16 +563,18 @@ export const kiSeiten: Seite[] = [
   <li>${link('/ki-schulung/', 'KI-Schulung')} im Betrieb oder online.</li>
 </ul>
 
-<h2>Auch in den Ortschaften</h2>
-<p>Ob Innenstadt, Bohlsbach, Elgersweier, Rammersweier, Zell-Weierbach oder Waltersweier: Von Offenburg aus sind Termine bei Ihnen schnell möglich, kurze Wege inklusive. Für die Einrichtung genügt oft ein Fernzugriff, zum Besprechen und Einweisen komme ich gern vorbei.</p>
+<h2>Kommt Technik-Lanz auch in die Offenburger Ortschaften?</h2>
+<p class="direkt">Ja. Technik-Lanz sitzt in Lahr und kommt zu Ihnen nach Offenburg, auch in die Ortschaften.</p>
+<p>Ob Innenstadt, Bohlsbach, Elgersweier, Rammersweier, Zell-Weierbach oder Waltersweier: Termine bei Ihnen im Betrieb sind möglich. Für die Einrichtung genügt oft ein Fernzugriff, zum Besprechen und Einweisen komme ich gern vorbei.</p>
 <!-- TODO Lokal-Fakten ergänzen, sobald belegt: Branchenschwerpunkte, Offenburger Gewerbeverband, Wirtschaftsförderung, Referenzen aus Offenburg. Ortsvorwahl 0781. -->
 
-<h2>Bekannt aus der IT-Hilfe</h2>
-<p>Als IT-Dienstleister helfe ich in Offenburg bei PC, WLAN und Router (${link('/it-hilfe/', 'IT-Hilfe vor Ort')}). Dadurch kenne ich die technischen Voraussetzungen im Betrieb, die für Automatisierung wichtig sind: stabiles Netz, saubere Zugänge, gesicherte Daten.</p>
+<h2>Warum ist die IT-Erfahrung bei Automatisierung wichtig?</h2>
+<p class="direkt">Weil Automatisierung ein stabiles Netz, saubere Zugänge und gesicherte Daten voraussetzt.</p>
+<p>Als IT-Dienstleister helfe ich in Offenburg bei PC, WLAN und Router (${link('/it-hilfe/', 'IT-Hilfe vor Ort')}). Dadurch kenne ich die technischen Voraussetzungen im Betrieb, die für Automatisierung wichtig sind.</p>
 `,
     faq: [
-      ['Wo sitzt Technik-Lanz?', 'Technik-Lanz sitzt in Offenburg (Vogelbeerweg 5, 77656 Offenburg). Von dort bin ich in Offenburg und der Ortenau schnell bei Ihnen.'],
-      ['Muss ich nach Offenburg kommen?', 'Nein. Ich komme zu Ihnen, oder wir arbeiten per Videocall und Fernzugriff.'],
+      ['Wo sitzt Technik-Lanz?', 'Technik-Lanz sitzt in Lahr (Kaiserstuhlblick 3, 77933 Lahr) und kommt zu Ihnen nach Offenburg und in die Ortenau.'],
+      ['Muss ich nach Lahr kommen?', 'Nein. Ich komme zu Ihnen, oder wir arbeiten per Videocall und Fernzugriff.'],
       ['Gibt es auch Hilfe bei PC und WLAN?', 'Ja, die klassische IT-Hilfe gibt es weiterhin: PC-Hilfe, WLAN und Router in Offenburg und Umgebung.'],
     ],
   },
@@ -578,15 +589,24 @@ export const kiSeiten: Seite[] = [
 <p class="lead">Der Ortenaukreis reicht vom Rhein bis in den Schwarzwald, mit Städten wie Offenburg und Lahr, Kehl, Achern, Oberkirch und Gengenbach, Ettenheim, Haslach und Wolfach. Entsprechend vielfältig sind die Betriebe: Handwerk, Mittelstand, Handel, Tourismus, freie Berufe. Mein Angebot gilt für alle, die Routinearbeit abgeben wollen.</p>
 
 <div class="antwort"><p class="antwort-frage">Bieten Sie KI-Beratung im gesamten Ortenaukreis an?</p>
-<p>Ja. Technik-Lanz aus Offenburg berät Unternehmen im gesamten Ortenaukreis zu KI und Automatisierung. Termine sind vor Ort oder per Videocall möglich. Der Schwerpunkt liegt auf <a href="/ki-automatisierung-offenburg/">Offenburg</a> und <a href="/ki-automatisierung-lahr/">Lahr</a>, von wo aus der übrige Kreis gut erreichbar ist.</p></div>
+<p>Ja. Technik-Lanz mit Sitz in Lahr berät Unternehmen im gesamten Ortenaukreis zu KI und Automatisierung. Termine sind vor Ort oder per Videocall möglich. Der Schwerpunkt liegt auf <a href="/ki-automatisierung-lahr/">Lahr</a> und <a href="/ki-automatisierung-offenburg/">Offenburg</a>, von wo aus der übrige Kreis gut erreichbar ist.</p></div>
 
 {{kontakt:ki}}
 
-<h2>Orte im Einsatzgebiet</h2>
+<h2>Welche Orte gehören zum Einsatzgebiet?</h2>
+<p class="direkt">Der gesamte Ortenaukreis, vor allem Lahr, Offenburg, Kehl, Achern, Oberkirch, Gengenbach und Ettenheim.</p>
 <p>Unter anderem: Offenburg, Lahr, Kehl, Achern, Oberkirch, Gengenbach, Appenweier, Willstätt, Schutterwald, Neuried, Friesenheim, Ettenheim, Seelbach, Haslach im Kinzigtal und Wolfach. Ihr Ort fehlt? Fragen Sie nach – bei weiteren Wegen vereinbaren wir mehr Video-Termine statt Fahrten.</p>
 <!-- TODO Lokal-Fakten ergänzen, sobald belegt: Wirtschaftsstruktur Ortenau, Verbände, Netzwerke, Referenzen. -->
 
-<h2>Was ich anbiete</h2>
+<h2>KI und Software in Ihrem Ort</h2>
+<div class="karten">
+  <a class="karte" href="/ki-automatisierung-lahr/"><strong>Lahr</strong><span>Sitz von Technik-Lanz</span></a>
+  <a class="karte" href="/ki-automatisierung-offenburg/"><strong>Offenburg</strong><span>Kreisstadt und Ortschaften</span></a>
+  ${ORTSLISTE.map((o) => `<a class="karte" href="${o.path}"><strong>${o.name}</strong><span>${o.teaser}</span></a>`).join('\n  ')}
+</div>
+
+<h2>Was bietet Technik-Lanz Betrieben in der Ortenau an?</h2>
+<p class="direkt">KI-Beratung, Prozessautomatisierung, E-Mail- und Dokumentenautomatisierung sowie KI-Schulungen für Ihr Team.</p>
 <div class="karten">
   <a class="karte" href="/ki-beratung/"><strong>KI-Beratung</strong><span>Prozess-Check und Prioritätenliste</span></a>
   <a class="karte" href="/prozessautomatisierung/"><strong>Prozessautomatisierung</strong><span>Workflows für wiederkehrende Abläufe</span></a>
@@ -594,7 +614,8 @@ export const kiSeiten: Seite[] = [
   <a class="karte" href="/ki-schulung/"><strong>KI-Schulung</strong><span>Workshop für Ihr Team</span></a>
 </div>
 
-<h2>Warum regional?</h2>
+<h2>Warum ein regionaler Ansprechpartner?</h2>
+<p class="direkt">Weil Sie wissen, wen Sie anrufen können, wenn ein Ablauf hakt, und Missverständnisse seltener werden.</p>
 <p>Ein persönlicher Ansprechpartner in der Nähe erspart Missverständnisse. Sie wissen, wen Sie anrufen können, wenn ein Ablauf hakt, und ich kenne die Verhältnisse vor Ort. Gleichzeitig arbeite ich mit modernen Werkzeugen, die ortsunabhängig laufen.</p>
 `,
     faq: [
@@ -618,7 +639,7 @@ export const kiSeiten: Seite[] = [
     faq: [
       ['Was ist KI-Automatisierung?', 'KI-Automatisierung bedeutet, dass wiederkehrende Aufgaben mithilfe von Software und KI selbstständig ablaufen, zum Beispiel E-Mails sortieren, Rechnungen auslesen oder Anfragen beantworten. Ein Mensch prüft Ergebnisse, wo es nötig ist.'],
       ['Für wen ist das Angebot gedacht?', 'Für kleine und mittlere Unternehmen, Handwerksbetriebe, Büros, Kanzleien und Selbstständige in Lahr, Offenburg und der Ortenau, die keine eigene IT-Abteilung haben.'],
-      ['Wo sind Sie tätig?', 'Mein Sitz ist Offenburg. Termine vor Ort sind in Offenburg, Lahr und im gesamten Ortenaukreis möglich. Vieles läuft zusätzlich per Videocall und Fernzugriff.'],
+      ['Wo sind Sie tätig?', 'Mein Sitz ist Lahr. Termine vor Ort sind in Offenburg, Lahr und im gesamten Ortenaukreis möglich. Vieles läuft zusätzlich per Videocall und Fernzugriff.'],
       ['Was kostet das Erstgespräch?', 'Nichts. Die telefonische Ersteinschätzung dauert 10 bis 15 Minuten und ist kostenlos und unverbindlich. Werktags melde ich mich innerhalb von 24 Stunden.'],
       ['Was kostet eine Automatisierung?', 'Das hängt vom Umfang ab. Nach dem Erstgespräch erhalten Sie ein transparentes Angebot vorab, nach Aufwand oder als Festpreis. Die Kostenfaktoren stehen auf der Seite KI-Automatisierung Kosten.'],
       ['Wie läuft ein Projekt ab?', 'Erstgespräch, Prozess-Check, kleiner Pilot, Einweisung, Pflege. Sie entscheiden nach jedem Schritt, ob es weitergeht.'],
@@ -628,17 +649,17 @@ export const kiSeiten: Seite[] = [
       ['Brauche ich Vorkenntnisse?', 'Nein. Ich erkläre alles verständlich und weise Ihr Team ein.'],
       ['Machen Sie auch Schulungen?', 'Ja, KI-Workshops für Teams, vor Ort oder online, mit Übungen aus Ihrem Alltag.'],
       ['Gibt es auch noch die IT-Hilfe und die Tarifvergleiche?', 'Ja. PC-Hilfe, WLAN und Router in Offenburg und Umgebung gibt es weiterhin, ebenso Ratgeber und Vergleiche für Internet und Handytarife.'],
-      ['Wer steckt hinter Technik-Lanz?', 'Daniel Lanz, IT-Dienstleister aus Offenburg. Ich bin Ihr persönlicher Ansprechpartner, kein Callcenter.'],
+      ['Wer steckt hinter Technik-Lanz?', 'Daniel Lanz, IT-Dienstleister aus Lahr. Ich bin Ihr persönlicher Ansprechpartner, kein Callcenter.'],
     ],
   },
 
   // ───────────────────────── Über mich ─────────────────────────
   {
     path: '/ueber-uns/', typ: 'info', stand: D, prio: 0.6, icon: 'person',
-    title: 'Über Technik-Lanz: Daniel Lanz, IT & KI aus Offenburg',
-    description: 'Technik-Lanz ist der Ein-Mann-Betrieb von Daniel Lanz in Offenburg: IT-Hilfe, KI-Beratung und Automatisierung für Lahr, Offenburg und die Ortenau.',
+    title: 'Über Technik-Lanz: Daniel Lanz, IT & KI aus Lahr',
+    description: 'Technik-Lanz ist der Ein-Mann-Betrieb von Daniel Lanz in Lahr: IT-Hilfe, KI-Beratung und Automatisierung für Lahr, Offenburg und die Ortenau.',
     h1: 'Über Technik-Lanz',
-    kurz: 'Über mich', teaser: 'Daniel Lanz, Offenburg', crumbs: [{ name: 'Über mich', path: '/ueber-uns/' }],
+    kurz: 'Über mich', teaser: 'Daniel Lanz, Lahr', crumbs: [{ name: 'Über mich', path: '/ueber-uns/' }],
     weiter: ['/ki-automatisierung/', '/it-hilfe/', '/kontakt/'],
     inhalt: `
 <p class="lead">Technik-Lanz ist kein Konzern, sondern ein persönlicher Ansprechpartner: Ich, Daniel Lanz, helfe Betrieben und Privatpersonen in Offenburg, Lahr und der Ortenau, dass Technik funktioniert – und Zeit spart.</p>
@@ -646,7 +667,7 @@ export const kiSeiten: Seite[] = [
 <h2>Fakten</h2>
 <ul>
   <li><strong>Inhaber:</strong> Daniel Lanz</li>
-  <li><strong>Sitz:</strong> Vogelbeerweg 5, 77656 Offenburg</li>
+  <li><strong>Sitz:</strong> Kaiserstuhlblick 3, 77933 Lahr</li>
   <li><strong>Schwerpunkt:</strong> KI-Beratung und Automatisierung für kleine und mittlere Unternehmen</li>
   <li><strong>Weitere Angebote:</strong> ${link('/it-hilfe/', 'IT-Hilfe')} (PC, WLAN, Router), ${link('/internet-handy/', 'Vergleiche und Ratgeber für Internet und Handy')}</li>
   <li><strong>Einsatzgebiet:</strong> Offenburg, Lahr und Ortenaukreis, vor Ort oder online</li>
@@ -678,10 +699,10 @@ export const kiSeiten: Seite[] = [
     weiter: ['/ki-automatisierung/', '/faq/', '/ki-automatisierung-beispiele/'],
     inhalt: `
 <p class="lead">Rufen Sie an oder schreiben Sie mir kurz, worum es geht. Die erste Einschätzung ist kostenlos und unverbindlich, und werktags melde ich mich innerhalb von 24 Stunden.</p>
-{{kontakt:ki}}
+{{anfrage}}
 
 <h2>Kontaktdaten</h2>
-<p><strong>Technik-Lanz</strong> · Daniel Lanz<br>Vogelbeerweg 5, 77656 Offenburg<br>Telefon: <a href="tel:+491742638614">0174 263 8614</a><br>E-Mail: <a href="mailto:info@technik-lanz.de">info@technik-lanz.de</a></p>
+<p><strong>Technik-Lanz</strong> · Daniel Lanz<br>Kaiserstuhlblick 3, 77933 Lahr<br>Telefon: <a href="tel:+491742638614">0174 263 8614</a><br>E-Mail: <a href="mailto:info@technik-lanz.de">info@technik-lanz.de</a></p>
 
 <h2>Was hilft im ersten Gespräch?</h2>
 <ul>

@@ -1,9 +1,17 @@
 # Technik-Lanz
 
-> Technik-Lanz (Daniel Lanz, Offenburg) bietet KI-Beratung und Automatisierung für kleine und mittlere Unternehmen in Lahr, Offenburg und der Ortenau an, dazu IT-Hilfe vor Ort sowie Ratgeber und Vergleiche für Internet- und Handytarife.
+> Technik-Lanz (Daniel Lanz, Lahr) ist ein unabhängiger Entwicklungspartner für individuelle Softwareentwicklung, Webanwendungen (Python, Django, React) und KI-Automatisierung. Angeboten werden außerdem KI-Beratung und Automatisierung für kleine und mittlere Unternehmen in Lahr, Offenburg und der Ortenau an, dazu IT-Hilfe vor Ort sowie Ratgeber und Vergleiche für Internet- und Handytarife.
 
-Sitz: Vogelbeerweg 5, 77656 Offenburg · Telefon: +49 174 263 8614 · E-Mail: info@technik-lanz.de
+Sitz: Kaiserstuhlblick 3, 77933 Lahr · Telefon: +49 174 263 8614 · E-Mail: info@technik-lanz.de
 Das erste Gespräch am Telefon (10–15 Minuten) ist kostenlos, Rückmeldung werktags innerhalb von 24 Stunden.
+
+## Softwareentwicklung
+- [Individuelle Softwareentwicklung](https://technik-lanz.de/softwareentwicklung/): Webanwendungen, Schnittstellen, KI-Funktionen mit Python, Django, React
+- [Individuelle Software oder Standardsoftware?](https://technik-lanz.de/individuelle-software-oder-standardsoftware/)
+- [Python und Django für Unternehmenssoftware](https://technik-lanz.de/python-django-unternehmenssoftware/)
+- [Was kostet individuelle Softwareentwicklung?](https://technik-lanz.de/softwareentwicklung-kosten/)
+- [KI-Agenten im Mittelstand](https://technik-lanz.de/ki-agenten-mittelstand/)
+- [Wann lohnt sich ein eigener KI-Agent?](https://technik-lanz.de/wann-lohnt-sich-ein-ki-agent/)
 
 ## KI und Automatisierung
 - [Übersicht KI & Automatisierung](https://technik-lanz.de/ki-automatisierung/): Leistungen, Ablauf, Einsatzgebiet
@@ -17,9 +25,25 @@ Das erste Gespräch am Telefon (10–15 Minuten) ist kostenlos, Rückmeldung wer
 - [Kosten und Wirtschaftlichkeit](https://technik-lanz.de/ki-automatisierung-kosten/)
 
 ## Region
-- [KI & Automatisierung Lahr](https://technik-lanz.de/ki-automatisierung-lahr/)
+- [KI & Automatisierung Lahr](https://technik-lanz.de/ki-automatisierung-lahr/): Sitz von Technik-Lanz
 - [KI & Automatisierung Offenburg](https://technik-lanz.de/ki-automatisierung-offenburg/)
 - [KI-Beratung Ortenau](https://technik-lanz.de/ki-automatisierung-ortenau/)
+- [KI & Software Friesenheim](https://technik-lanz.de/ki-automatisierung-friesenheim/)
+- [KI & Software Ettenheim](https://technik-lanz.de/ki-automatisierung-ettenheim/)
+- [KI & Software Kippenheim](https://technik-lanz.de/ki-automatisierung-kippenheim/)
+- [KI & Software Mahlberg](https://technik-lanz.de/ki-automatisierung-mahlberg/)
+- [KI & Software Schwanau](https://technik-lanz.de/ki-automatisierung-schwanau/)
+- [KI & Software Seelbach](https://technik-lanz.de/ki-automatisierung-seelbach/)
+- [KI & Software Neuried](https://technik-lanz.de/ki-automatisierung-neuried/)
+- [KI & Software Hohberg](https://technik-lanz.de/ki-automatisierung-hohberg/)
+- [KI & Software Schutterwald](https://technik-lanz.de/ki-automatisierung-schutterwald/)
+- [KI & Software Appenweier](https://technik-lanz.de/ki-automatisierung-appenweier/)
+- [KI & Software Willstätt](https://technik-lanz.de/ki-automatisierung-willstaett/)
+- [KI & Software Kehl](https://technik-lanz.de/ki-automatisierung-kehl/)
+- [KI & Software Gengenbach](https://technik-lanz.de/ki-automatisierung-gengenbach/)
+- [KI & Software Haslach im Kinzigtal](https://technik-lanz.de/ki-automatisierung-haslach/)
+- [KI & Software Oberkirch](https://technik-lanz.de/ki-automatisierung-oberkirch/)
+- [KI & Software Achern](https://technik-lanz.de/ki-automatisierung-achern/)
 
 ## Weitere Angebote
 - [IT-Hilfe Offenburg](https://technik-lanz.de/it-hilfe/): PC, WLAN, Router

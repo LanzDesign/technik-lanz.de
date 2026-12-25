@@ -8,7 +8,7 @@ Anlegen unter https://business.google.com → „Unternehmen hinzufügen“.
 | Name | Technik-Lanz (nur der echte Name – keine Suchbegriffe wie „IT-Hilfe Offenburg“ anhängen, das verstößt gegen die Google-Richtlinien) |
 | Primäre Kategorie | Computer-Support und -Services (Google schlägt beim Tippen „Computer…“ die genaue Bezeichnung vor) |
 | Weitere Kategorien | Computerreparaturdienst, Webdesigner (nur wählen, was angeboten wird) |
-| Unternehmenstyp | **Einzugsgebiet-Unternehmen** („Ich liefere Waren und Dienstleistungen an meine Kunden aus“). Adresse Vogelbeerweg 5 wird zur Bestätigung angegeben, aber **ausgeblendet**, weil Kunden nicht zu Ihnen kommen. |
+| Unternehmenstyp | **Einzugsgebiet-Unternehmen** („Ich liefere Waren und Dienstleistungen an meine Kunden aus“). Adresse Kaiserstuhlblick 3, 77933 Lahr wird zur Bestätigung angegeben, aber **ausgeblendet**, weil Kunden nicht zu Ihnen kommen. |
 | Einzugsgebiet | Offenburg, Oberkirch, Appenweier, Willstätt, Gengenbach, Zell am Harmersbach, Schutterwald, Neuried (optional Kehl, Lahr – dort „nach Absprache“) |
 | Telefon | 0174 263 8614 |
 | Website | https://technik-lanz.de/it-hilfe/ (Leistungsseite statt Startseite – passt besser zur Suchanfrage) |

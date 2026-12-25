@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import ConsentEmbed, { Widerruf } from './ConsentEmbed'
 import Icon from './Icon'
+import Anfrage from './Anfrage'
+import Demos from './Demos'
+import { ORTSLISTE } from '@/content/orte'
 import { seiten, SITE, BETRIEB, ICON, KERNPUNKTE, type Seite } from '@/content/seiten'
 import werbemittel from '@/werbemittel.json'
 
@@ -150,7 +153,7 @@ export function Kontakt({ variante = 'it' }: { variante?: string }) {
       <div className="kontakt-knoepfe">
         <a className="btn btn-gross" href="tel:+491742638614"><Icon name="handy" size={18} /> 0174 263 8614</a>
         <a className="btn btn-line" href={`mailto:info@technik-lanz.de?subject=${ki ? 'Anfrage%20KI%20und%20Automatisierung' : 'Anfrage%20IT-Hilfe'}`}>E-Mail schreiben</a>
-        <p className="klein">Daniel Lanz · Technik-Lanz · Offenburg</p>
+        <p className="klein">Daniel Lanz · Technik-Lanz · Lahr</p>
       </div>
     </aside>
   )
@@ -195,6 +198,8 @@ function Inhalt({ html }: { html: string }) {
           case 'impressum': return <ImpressumHinweise key={i} />
           case 'widerruf': return <Widerruf key={i} />
           case 'kontakt': return <Kontakt key={i} variante={sparte} />
+          case 'demos': return <Demos key={i} />
+          case 'anfrage': return <div key={i} className="kontakt-formular"><div className="anfrage-karte"><Anfrage /></div></div>
           default: return null
         }
       })}
@@ -215,19 +220,26 @@ function schema(s: Seite) {
   if (s.typ === 'artikel') g.push({
     '@type': 'Article', headline: s.h1, description: s.description, inLanguage: 'de-DE',
     mainEntityOfPage: SITE + s.path, datePublished: s.stand, dateModified: s.stand,
-    author: { '@type': 'Person', name: BETRIEB.inhaber, url: SITE + '/' }, publisher,
+    author: { '@type': 'Person', '@id': SITE + '/ueber-uns/#person', name: BETRIEB.inhaber, url: SITE + '/ueber-uns/', jobTitle: 'Inhaber und Softwareentwickler', worksFor: { '@type': 'ProfessionalService', '@id': SITE + '/#betrieb', name: BETRIEB.name }, knowsAbout: ['Softwareentwicklung', 'Python', 'Django', 'React', 'KI-Automatisierung', 'Prozessautomatisierung'], sameAs: ['https://github.com/LanzDesign', 'https://www.instagram.com/technik.lanz', 'https://www.youtube.com/@techniklanz'] }, publisher,
   })
   else if (s.typ === 'start') g.push({ '@type': 'WebSite', '@id': SITE + '/#website', name: 'Technik-Lanz', url: SITE + '/', inLanguage: 'de-DE', publisher })
-  else g.push({ '@type': s.path === '/faq/' ? 'FAQPage' : s.path === '/kontakt/' ? 'ContactPage' : s.path === '/ueber-uns/' ? 'AboutPage' : 'WebPage', name: s.h1, url: SITE + s.path, inLanguage: 'de-DE', isPartOf: { '@id': SITE + '/#website' } })
+  else g.push({ '@type': s.path === '/kontakt/' ? 'ContactPage' : s.path === '/ueber-uns/' ? 'AboutPage' : 'WebPage', name: s.h1, url: SITE + s.path, inLanguage: 'de-DE', isPartOf: { '@id': SITE + '/#website' } })
   if (s.service) {
     const ki = !s.path.startsWith('/it-hilfe')
     g.push({
       '@type': 'Service', name: `${s.service} in ${s.gebiet ?? 'Offenburg'}`, serviceType: s.service, description: s.description, url: SITE + s.path,
       provider: { '@type': 'ProfessionalService', name: BETRIEB.name, '@id': SITE + '/#betrieb' },
-      areaServed: (ki ? ['Lahr', 'Offenburg', 'Kehl', 'Achern', 'Oberkirch', 'Gengenbach', 'Ettenheim'] : ['Offenburg', 'Oberkirch', 'Appenweier', 'Willstätt', 'Gengenbach', 'Zell am Harmersbach', 'Schutterwald', 'Neuried'])
+      areaServed: ORTSLISTE.some((o) => o.path === s.path) ? [{ '@type': 'City', name: s.gebiet! }] : (ki ? ['Lahr', 'Offenburg', 'Kehl', 'Achern', 'Oberkirch', 'Gengenbach', 'Ettenheim'] : ['Offenburg', 'Oberkirch', 'Appenweier', 'Willstätt', 'Gengenbach', 'Zell am Harmersbach', 'Schutterwald', 'Neuried'])
         .map((n) => ({ '@type': 'City', name: n })).concat(ki ? [{ '@type': 'AdministrativeArea', name: 'Ortenaukreis' }] : []),
     })
   }
+  if (s.path === '/ueber-uns/') g.push({
+    '@type': 'Person', '@id': SITE + '/ueber-uns/#person', name: BETRIEB.inhaber, jobTitle: 'Inhaber und Softwareentwickler', url: SITE + '/ueber-uns/',
+    worksFor: { '@type': 'ProfessionalService', '@id': SITE + '/#betrieb', name: BETRIEB.name },
+    address: { '@type': 'PostalAddress', addressLocality: BETRIEB.ort, postalCode: BETRIEB.plz, addressCountry: 'DE' },
+    knowsAbout: ['Softwareentwicklung', 'Python', 'Django', 'React', 'KI-Automatisierung', 'Prozessautomatisierung'],
+    sameAs: ['https://github.com/LanzDesign', 'https://www.instagram.com/technik.lanz', 'https://www.youtube.com/@techniklanz'],
+  })
   if (s.faq?.length) g.push({
     '@type': 'FAQPage',
     mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
@@ -280,7 +292,7 @@ export default function SeitenAnsicht({ s }: { s: Seite }) {
           {lead && <p className="lead" dangerouslySetInnerHTML={{ __html: lead }} />}
           {!recht && (
             <div className="kopf-meta">
-              <span className="autor"><span className="avatar" aria-hidden="true">DL</span>{BETRIEB.inhaber}, Technik-Lanz Offenburg</span>
+              <span className="autor"><span className="avatar" aria-hidden="true">DL</span>{BETRIEB.inhaber}, Technik-Lanz Lahr</span>
               <span className="datum">Aktualisiert am {s.stand.split('-').reverse().join('.')}</span>
               {hatRechner && <a className="btn" href="#vergleich">Jetzt vergleichen <Icon name="pfeil" size={18} /></a>}
               {!hatRechner && istKi && <a className="btn" href="/kontakt/">Erstgespräch anfragen <Icon name="pfeil" size={18} /></a>}
@@ -318,10 +330,10 @@ export default function SeitenAnsicht({ s }: { s: Seite }) {
               <div>
                 <p className="autorbox-name">{BETRIEB.inhaber}</p>
                 {istKi ? (
-                  <p>IT-Dienstleister aus Offenburg. Ich helfe Betrieben in Lahr, Offenburg und der Ortenau, Routinearbeit mit KI und
+                  <p>IT-Dienstleister aus Lahr. Ich helfe Betrieben in Lahr, Offenburg und der Ortenau, Routinearbeit mit KI und
                     Automatisierung zu verkleinern – verständlich erklärt und mit Blick auf den Datenschutz. <a href="/ki-automatisierung/">KI &amp; Automatisierung</a> · <a href="/kontakt/">Kontakt</a></p>
                 ) : (
-                  <p>IT-Dienstleister in Offenburg. Aus der Praxis mit Routern, WLAN und PCs weiß ich, wo es typischerweise hakt.
+                  <p>IT-Dienstleister aus Lahr. Aus der Praxis mit Routern, WLAN und PCs weiß ich, wo es typischerweise hakt.
                     Diese Ratgeber schreibe ich selbst – damit Sie Verträge verstehen, bevor Sie sie abschließen. <a href="/it-hilfe/">IT-Hilfe vor Ort</a></p>
                 )}
               </div>
